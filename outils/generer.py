@@ -34,7 +34,7 @@ def page(titre, desc, corps, prefixe, canon):
 <meta property="og:url" content="https://etattentaculaire.lhumain.info/{canon}"><meta property="og:locale" content="fr_FR">
 <link rel="canonical" href="https://etattentaculaire.lhumain.info/{canon}">
 <style>{CSS}</style></head><body><main>
-<div class="top"><a href="{prefixe}"><b>État tentaculaire</b></a><a href="{prefixe}taille/">Taille</a><a href="{prefixe}medias/">Médias</a><a href="{prefixe}argent/">Argent</a></div>
+<div class="top"><a href="{prefixe}"><b>État tentaculaire</b></a><a href="{prefixe}taille/">Taille</a><a href="{prefixe}argent/">Dépenses</a><a href="{prefixe}medias/">Médias</a></div>
 {corps}
 <footer>Un projet de <a href="https://www.lhumain.info/">L’humain</a>, en construction : les données sont corrigées au fur et à mesure.</footer>
 </main></body></html>"""
@@ -47,12 +47,13 @@ def mt(l):
 # Accueil
 PIEUVRE = '<svg class="pieuvre" viewBox="-130 -135 260 270" aria-hidden="true"><path d="M0-128C68-128 104-82 102-28C101 6 84 24 88 52C92 84 64 104 0 104C-64 104-92 84-88 52C-84 24-101 6-102-28C-104-82-68-128 0-128Z" fill="#d85a30"/><g fill="#fff"><ellipse cx="-36" cy="14" rx="22" ry="25"/><ellipse cx="36" cy="14" rx="22" ry="25"/></g><g fill="#2d2d2d"><circle cx="-36" cy="16" r="10"/><circle cx="36" cy="16" r="10"/></g></svg>'
 home = f"""{PIEUVRE}<h1>L’État tentaculaire</h1>
-<p class="i">Combien de structures dans l’État, qui sont les médias qu’il finance, et combien d’argent y va. Trois entrées.</p>
+<p class="i">Combien ça coûte ? Trois entrées pour répondre.</p>
 <div class="cartes">
-<a class="carte" href="taille/"><h3>La taille de l’État</h3><p>Organigramme interactif en forme de pieuvre : ministères, autorités, agences, audiovisuel public, entreprises publiques.</p><span>Ouvrir l’organigramme →</span></a>
-<a class="carte" href="medias/"><h3>Les médias de l’État</h3><p>Audiovisuel public français, médias européens subventionnés, et ce qu’ils reçoivent.</p><span>Voir les médias →</span></a>
-<a class="carte" href="argent/"><h3>L’argent dépensé</h3><p>Par organisme, avec la source et l’année. Aucun total global.</p><span>Voir les montants →</span></a>
-</div>"""
+<a class="carte" href="taille/"><h3>Taille de l’État</h3><p>Tout ce qu’il y a dedans : ministères, autorités, agences, audiovisuel public, entreprises publiques. Organigramme interactif en forme de pieuvre.</p><span>Ouvrir l’organigramme →</span></a>
+<a class="carte" href="argent/"><h3>Dépenses de l’État</h3><p>L’argent dépensé, organisme par organisme, avec la source et l’année. Aucun total global.</p><span>Voir les dépenses →</span></a>
+<div class="carte"><h3>Coût de l’État</h3><p>Ce que tout cela coûte au final. En préparation.</p><span style="color:#6a6a6a">Bientôt</span></div>
+</div>
+<p class="i">Entrée directe : <a href="medias/">les médias de l’État</a>, avec leurs montants.</p>"""
 
 # Médias
 med = ['<h1>Les médias de l’État</h1><p class="i">Organismes financés sur fonds publics, français et européens. Montants en millions d’euros, avec l’année et la source.</p>']
@@ -64,10 +65,10 @@ for g in D['groupes']:
                    + (f'<p>{e(l["medias"])}</p>' if l.get('medias') else '')
                    + (f'<p>{e(l["note"])}</p>' if l.get('note') else '')
                    + f'<p>Source : {src(l["source"])}</p></div>')
-med.append('<p class="avert">Pour la structure de ces organismes (chaînes, antennes, conseil d’administration, nominations), voir <a href="../taille/">l’organigramme</a>. Tableau complet : <a href="../argent/">l’argent par organisme</a>.</p>')
+med.append('<p class="avert">Pour la structure de ces organismes (chaînes, antennes, conseil d’administration, nominations), voir <a href="../taille/">l’organigramme</a>. Tableau complet : <a href="../argent/">les dépenses par organisme</a>.</p>')
 
 # Argent
-arg = ['<h1>L’argent dépensé</h1><p class="i">Par organisme, en millions d’euros. Périmètre actuel : les médias de l’État. Les autres branches suivront.</p>',
+arg = ['<h1>Dépenses de l’État</h1><p class="i">Par organisme, en millions d’euros. Périmètre actuel : les médias de l’État. Les autres branches suivront.</p>',
        f'<p class="avert">{e(D["avertissement"])}</p>']
 for g in D['groupes']:
     arg.append(f'<h2>{e(g["titre"])}</h2><p class="i">{e(g["intro"])}</p><div class="tw"><table><tr><th>Organisme</th><th class="m">Montant</th><th>Année</th><th>Source</th></tr>')
@@ -80,4 +81,4 @@ def ecrire(chemin, contenu):
     p = R/chemin; p.parent.mkdir(exist_ok=True); p.write_text(contenu, encoding='utf8')
 ecrire('index.html', page('L’État tentaculaire','Taille de l’État, médias de l’État et argent dépensé : un projet de L’humain.', home, '', ''))
 ecrire('medias/index.html', page('Les médias de l’État · État tentaculaire','Audiovisuel public français et médias européens subventionnés, avec montants, années et sources.', ''.join(med), '../', 'medias/'))
-ecrire('argent/index.html', page('L’argent dépensé · État tentaculaire','Argent public par organisme, avec source et année, sans total global trompeur.', ''.join(arg), '../', 'argent/'))
+ecrire('argent/index.html', page('Dépenses de l’État · État tentaculaire','Argent public par organisme, avec source et année, sans total global trompeur.', ''.join(arg), '../', 'argent/'))
