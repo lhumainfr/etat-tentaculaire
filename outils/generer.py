@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Génère index.html, medias/index.html, argent/index.html depuis data/argent.json.
+Usage : python3 outils/generer.py  (depuis la racine du dépôt). La page taille/ est écrite à la main."""
+import json, html, pathlib
+R = pathlib.Path(__file__).resolve().parent.parent
+D = json.load(open(R/'data/argent.json', encoding='utf8'))
+e = html.escape
+SRC = D['sources']
+
+CSS = """*{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:#222;font:17px/1.5 "Source Serif 4",Georgia,serif}
+a{color:#a8431f}main{max-width:860px;margin:0 auto;padding:0 18px 64px}
+.top{display:flex;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid #c9c9c9;font:14px/1.3 Roboto,system-ui,sans-serif}
+.top a{color:#545454;text-decoration:none}.top a:hover{text-decoration:underline}.top b{font:800 18px Georgia,serif;color:#222}
+h1{font-size:34px;line-height:1.15;margin:34px 0 8px}h2{font-size:22px;margin:40px 0 4px}p.i{color:#545454;margin:4px 0 14px}
+.cartes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:28px 0}
+.carte{display:block;background:#fff;border:1px solid #c9c9c9;border-radius:8px;padding:20px;color:#222;text-decoration:none}
+.carte:hover,.carte:focus-visible{border-color:#d85a30;outline:none}.carte h3{margin:0 0 6px;font-size:21px}.carte p{margin:0;color:#545454;font-size:15px}
+.carte span{display:block;margin-top:14px;color:#a8431f;font:700 14px Roboto,system-ui,sans-serif}
+.pieuvre{width:92px;height:auto;display:block;margin-top:30px}
+table{width:100%;border-collapse:collapse;font:15px/1.4 Roboto,system-ui,sans-serif;background:#fff;border:1px solid #c9c9c9}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid #e3e3e3;vertical-align:top}th{background:#ebebeb;font-weight:700}
+td.m,th.m{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}tr.env td{background:#f7f1ee;color:#545454}
+.note{display:block;color:#6a6a6a;font-size:13px;margin-top:2px}.avert{background:#fff;border-left:4px solid #d85a30;padding:12px 16px;margin:22px 0;font-size:15px}
+.tw{overflow-x:auto}.fiche{background:#fff;border:1px solid #c9c9c9;border-radius:8px;padding:14px 18px;margin:12px 0}
+.fiche h3{margin:0;font-size:19px}.fiche .mt{font:700 15px Roboto,system-ui,sans-serif;color:#a8431f}.fiche p{margin:4px 0;font-size:15px;color:#444}
+footer{margin-top:44px;font:13px/1.5 Roboto,system-ui,sans-serif;color:#6a6a6a}footer a{color:#545454}"""
+
+def page(titre, desc, corps, prefixe, canon):
+    return f"""<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>{e(titre)}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{e(desc)}">
+<meta property="og:title" content="{e(titre)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website">
+<meta property="og:url" content="https://etattentaculaire.lhumain.info/{canon}"><meta property="og:locale" content="fr_FR">
+<link rel="canonical" href="https://etattentaculaire.lhumain.info/{canon}">
+<style>{CSS}</style></head><body><main>
+<div class="top"><a href="{prefixe}"><b>État tentaculaire</b></a><a href="{prefixe}taille/">Taille</a><a href="{prefixe}medias/">Médias</a><a href="{prefixe}argent/">Argent</a></div>
+{corps}
+<footer>Un projet de <a href="https://www.lhumain.info/">L’humain</a>, en construction : les données sont corrigées au fur et à mesure.</footer>
+</main></body></html>"""
+
+def src(k):
+    t,u = SRC[k]; return f'<a href="{e(u)}" rel="noopener">{e(t)}</a>'
+def mt(l):
+    return e(l['montant'])+' M€'
+
+# Accueil
+PIEUVRE = '<svg class="pieuvre" viewBox="-130 -135 260 270" aria-hidden="true"><path d="M0-128C68-128 104-82 102-28C101 6 84 24 88 52C92 84 64 104 0 104C-64 104-92 84-88 52C-84 24-101 6-102-28C-104-82-68-128 0-128Z" fill="#d85a30"/><g fill="#fff"><ellipse cx="-36" cy="14" rx="22" ry="25"/><ellipse cx="36" cy="14" rx="22" ry="25"/></g><g fill="#2d2d2d"><circle cx="-36" cy="16" r="10"/><circle cx="36" cy="16" r="10"/></g></svg>'
+home = f"""{PIEUVRE}<h1>L’État tentaculaire</h1>
+<p class="i">Combien de structures dans l’État, qui sont les médias qu’il finance, et combien d’argent y va. Trois entrées.</p>
+<div class="cartes">
+<a class="carte" href="taille/"><h3>La taille de l’État</h3><p>Organigramme interactif en forme de pieuvre : ministères, autorités, agences, audiovisuel public, entreprises publiques.</p><span>Ouvrir l’organigramme →</span></a>
+<a class="carte" href="medias/"><h3>Les médias de l’État</h3><p>Audiovisuel public français, médias européens subventionnés, et ce qu’ils reçoivent.</p><span>Voir les médias →</span></a>
+<a class="carte" href="argent/"><h3>L’argent dépensé</h3><p>Par organisme, avec la source et l’année. Aucun total global.</p><span>Voir les montants →</span></a>
+</div>"""
+
+# Médias
+med = ['<h1>Les médias de l’État</h1><p class="i">Organismes financés sur fonds publics, français et européens. Montants en millions d’euros, avec l’année et la source.</p>']
+for g in D['groupes']:
+    med.append(f'<h2>{e(g["titre"])}</h2><p class="i">{e(g["intro"])}</p>')
+    for l in g['lignes']:
+        if l.get('enveloppe'): continue
+        med.append(f'<div class="fiche"><h3>{e(l["nom"])}</h3><div class="mt">{mt(l)} · {e(l["annee"])}</div>'
+                   + (f'<p>{e(l["medias"])}</p>' if l.get('medias') else '')
+                   + (f'<p>{e(l["note"])}</p>' if l.get('note') else '')
+                   + f'<p>Source : {src(l["source"])}</p></div>')
+med.append('<p class="avert">Pour la structure de ces organismes (chaînes, antennes, conseil d’administration, nominations), voir <a href="../taille/">l’organigramme</a>. Tableau complet : <a href="../argent/">l’argent par organisme</a>.</p>')
+
+# Argent
+arg = ['<h1>L’argent dépensé</h1><p class="i">Par organisme, en millions d’euros. Périmètre actuel : les médias de l’État. Les autres branches suivront.</p>',
+       f'<p class="avert">{e(D["avertissement"])}</p>']
+for g in D['groupes']:
+    arg.append(f'<h2>{e(g["titre"])}</h2><p class="i">{e(g["intro"])}</p><div class="tw"><table><tr><th>Organisme</th><th class="m">Montant</th><th>Année</th><th>Source</th></tr>')
+    for l in g['lignes']:
+        note = f'<span class="note">{e(l["note"])}</span>' if l.get('note') else ''
+        arg.append(f'<tr{" class=env" if l.get("enveloppe") else ""}><td>{e(l["nom"])}{note}</td><td class="m">{mt(l)}</td><td>{e(l["annee"])}</td><td>{src(l["source"])}</td></tr>')
+    arg.append('</table></div>')
+
+def ecrire(chemin, contenu):
+    p = R/chemin; p.parent.mkdir(exist_ok=True); p.write_text(contenu, encoding='utf8')
+ecrire('index.html', page('L’État tentaculaire','Taille de l’État, médias de l’État et argent dépensé : un projet de L’humain.', home, '', ''))
+ecrire('medias/index.html', page('Les médias de l’État · État tentaculaire','Audiovisuel public français et médias européens subventionnés, avec montants, années et sources.', ''.join(med), '../', 'medias/'))
+ecrire('argent/index.html', page('L’argent dépensé · État tentaculaire','Argent public par organisme, avec source et année, sans total global trompeur.', ''.join(arg), '../', 'argent/'))
