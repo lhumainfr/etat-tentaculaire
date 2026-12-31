@@ -44,6 +44,7 @@ def run(propre):
     old = marque.bloc('../') + marque.nav('../', 'taille') + marque.bouton_theme()
     assert old in s, 'barre introuvable'
     s = s.replace(old, marque.bloc('../../') + marque.nav('../../', 'medias') + marque.bouton_theme())
+    s = s.replace('font-size="38" fill="#fff">L’État</text>', 'font-size="38" fill="#fff">Médias</text>').replace('font-size="17" fill="#fff">Pouvoir exécutif</text>', 'font-size="17" fill="#fff">de l’État</text>')
     s = s.replace('aria-label="Position dans l’organigramme"', 'aria-label="Position dans la pieuvre des médias"')
     # panneau de filtres
     chips = ''
@@ -71,6 +72,8 @@ def run(propre):
 #flt button[aria-pressed=true]{background:var(--cor);border-color:var(--cor);color:#fff}
 #flt button[aria-pressed=false]{opacity:.65;text-decoration:line-through}
 #flt .fc button.mere{opacity:.5}
+html[data-theme] #outils #bf{width:auto;height:42px;padding:0 16px;font-size:14px;color:var(--gris);background:none;border:0;border-right:1px solid var(--ligne);border-radius:0;margin:0}
+html[data-theme] #outils #bf:hover{color:var(--ink)}
 #bf i{font-style:normal;margin-left:6px;background:var(--cor);color:#fff;border-radius:999px;padding:1px 7px;font-size:11px}
 @media(max-width:759px){#flt{right:12px;left:12px;width:auto;bottom:112px;max-height:calc(100vh - 260px)}}
 </style>'''
