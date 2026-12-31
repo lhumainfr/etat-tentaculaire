@@ -28,6 +28,18 @@ td.m,th.m{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.top .onglets{order:3;margin-left:0}.top .theme-btn{margin-left:auto}}
 .carte.focus{display:flex;align-items:center;gap:18px;border-style:dashed}.carte.focus h3{margin:0 0 4px}.carte.focus .go{margin:0 0 0 auto;white-space:nowrap}
 .carte.off{opacity:.6}.carte small{font:600 11px Roboto,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--note);display:block;margin-bottom:6px}
+@media(max-width:600px){
+table,tbody{display:block;background:none;border:0}.tw{overflow:visible}
+tr.th{display:none}
+tr{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"n n m" "a s s";gap:4px 12px;background:var(--carte);border:1px solid var(--ligne);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+tr.env{background:var(--env)}
+td{display:block;padding:0;border:0;background:none!important}
+td:nth-child(1){grid-area:n;font-weight:600;font-size:15px}
+td.m{grid-area:m;text-align:right;font-weight:700;color:var(--acc);font-size:16px}
+td.a{grid-area:a;color:var(--note);font-size:13px;align-self:center}
+td.s{grid-area:s;font-size:13px;text-align:right;overflow-wrap:anywhere;line-height:1.35}
+td .note{font-weight:400}
+}
 footer{margin-top:44px;font:13px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:#6a6a6a}footer a{color:#545454}""")
 
 def page(titre, desc, corps, prefixe, canon, actif=""):
@@ -76,10 +88,10 @@ med.append('<p class="avert">Pour la structure de ces organismes (chaînes, ante
 arg = ['<h1>Dépenses de l’État</h1><p class="i">Par organisme, en millions d’euros. Périmètre actuel : les médias de l’État. Les autres branches suivront.</p>',
        f'<p class="avert">{e(D["avertissement"])}</p>']
 for g in D['groupes']:
-    arg.append(f'<h2>{e(g["titre"])}</h2><p class="i">{e(g["intro"])}</p><div class="tw"><table><tr><th>Organisme</th><th class="m">Montant</th><th>Année</th><th>Source</th></tr>')
+    arg.append(f'<h2>{e(g["titre"])}</h2><p class="i">{e(g["intro"])}</p><div class="tw"><table><tr class="th"><th>Organisme</th><th class="m">Montant</th><th>Année</th><th>Source</th></tr>')
     for l in g['lignes']:
         note = f'<span class="note">{e(l["note"])}</span>' if l.get('note') else ''
-        arg.append(f'<tr{" class=env" if l.get("enveloppe") else ""}><td>{e(l["nom"])}{note}</td><td class="m">{mt(l)}</td><td>{e(l["annee"])}</td><td>{src(l["source"])}</td></tr>')
+        arg.append(f'<tr{" class=env" if l.get("enveloppe") else ""}><td>{e(l["nom"])}{note}</td><td class="m" data-l="Montant">{mt(l)}</td><td class="a">{e(l["annee"])}</td><td class="s">{src(l["source"])}</td></tr>')
     arg.append('</table></div>')
 
 def ecrire(chemin, contenu):
