@@ -1,0 +1,167 @@
+{
+ "source": {
+  "titre": "Aides à la presse : classement des titres de presse aidés, ministère de la Culture",
+  "url": "https://www.data.gouv.fr/datasets/aides-a-la-presse-classement-des-titres-de-presse-aides",
+  "fichier": "https://static.data.gouv.fr/resources/aides-a-la-presse-classement-des-titres-de-presse-aides/20250827-130747/aides-a-la-presse-classement-des-titres-de-presse-aides.csv",
+  "collecte": "2026-12-31",
+  "licence": "Licence Ouverte (Etalab)",
+  "couverture": "2015 à 2023"
+ },
+ "par_annee": [
+  {
+   "annee": "2015",
+   "euros": 77139443,
+   "beneficiaires": 319
+  },
+  {
+   "annee": "2016",
+   "euros": 79657024,
+   "beneficiaires": 362
+  },
+  {
+   "annee": "2017",
+   "euros": 84727209,
+   "beneficiaires": 390
+  },
+  {
+   "annee": "2018",
+   "euros": 77347768,
+   "beneficiaires": 394
+  },
+  {
+   "annee": "2019",
+   "euros": 75924831,
+   "beneficiaires": 407
+  },
+  {
+   "annee": "2020",
+   "euros": 103574450,
+   "beneficiaires": 431
+  },
+  {
+   "annee": "2021",
+   "euros": 91544202,
+   "beneficiaires": 430
+  },
+  {
+   "annee": "2022",
+   "euros": 92538230,
+   "beneficiaires": 446
+  },
+  {
+   "annee": "2023",
+   "euros": 194042118,
+   "beneficiaires": 809
+  }
+ ],
+ "types_2023": [
+  {
+   "type": "Aides directes",
+   "euros": 137629549
+  },
+  {
+   "type": "Aide à la distribution (filière)",
+   "euros": 27000000
+  },
+  {
+   "type": "Aide exceptionnelle papier",
+   "euros": 29412569
+  },
+  {
+   "type": "Modernisation sociale",
+   "euros": 0
+  },
+  {
+   "type": "Aide exceptionnelle à certains éditeurs",
+   "euros": 0
+  },
+  {
+   "type": "Aide exceptionnelle titres ultramarins",
+   "euros": 0
+  }
+ ],
+ "top_cumul_2015_2023": [
+  {
+   "titre": "AUJOURD'HUI EN FRANCE",
+   "euros": 105471672
+  },
+  {
+   "titre": "LE FIGARO / lefigaro.fr",
+   "euros": 62409228
+  },
+  {
+   "titre": "LIBERATION",
+   "euros": 57092908
+  },
+  {
+   "titre": "LE MONDE / lemonde.fr",
+   "euros": 55009318
+  },
+  {
+   "titre": "LA CROIX / la-croix.com",
+   "euros": 46880070
+  },
+  {
+   "titre": "L’HUMANITÉ / humanite.fr",
+   "euros": 38617811
+  },
+  {
+   "titre": "OUEST-FRANCE / ouest-France.fr",
+   "euros": 33981104
+  },
+  {
+   "titre": "LE JOURNAL DU DIMANCHE / jdd.fr",
+   "euros": 15607960
+  },
+  {
+   "titre": "L'OPINION / lopinion.fr",
+   "euros": 14717184
+  },
+  {
+   "titre": "LES ECHOS / lesechos.fr",
+   "euros": 13941899
+  }
+ ],
+ "top_2023": [
+  {
+   "titre": "AUJOURD'HUI EN FRANCE",
+   "euros": 12372464
+  },
+  {
+   "titre": "LE FIGARO / lefigaro.fr",
+   "euros": 10592277
+  },
+  {
+   "titre": "LA CROIX / la-croix.com",
+   "euros": 9255922
+  },
+  {
+   "titre": "LE MONDE / lemonde.fr",
+   "euros": 8398320
+  },
+  {
+   "titre": "OUEST-FRANCE / ouest-France.fr",
+   "euros": 6872189
+  },
+  {
+   "titre": "L’HUMANITÉ / humanite.fr",
+   "euros": 6582480
+  },
+  {
+   "titre": "LIBERATION",
+   "euros": 6315409
+  },
+  {
+   "titre": "TELERAMA",
+   "euros": 5538043
+  },
+  {
+   "titre": "LE PROGRÈS - LES DEPECHES - LA TRIBUNE",
+   "euros": 4214608
+  },
+  {
+   "titre": "SUD OUEST / Sudouest.fr",
+   "euros": 4167723
+  }
+ ]
+}

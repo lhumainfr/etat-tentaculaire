@@ -1,0 +1,121 @@
+{
+ "sources": {
+  "eurostat": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table",
+  "cofog": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table",
+  "pib": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table",
+  "population": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table",
+  "collecte": "2026-12-31",
+  "maj": {
+   "gov_10a_main": "2026-10-21T11:00:00+0200",
+   "nama_10_gdp": "2026-12-23T11:00:00+0100",
+   "demo_pjan": "2026-12-10T23:00:00+0100",
+   "gov_10a_exp": "2026-10-21T23:00:00+0200"
+  }
+ },
+ "annee": "2025",
+ "depenses_meur": 1714111.7,
+ "recettes_meur": 1562519.7,
+ "solde_meur": -151592.0,
+ "pib_meur": 2991055.9,
+ "population": 68882600,
+ "annee_population": "2025",
+ "part_pib": 57.3,
+ "par_habitant_eur": 24885,
+ "par_jour_eur": 68.2,
+ "annee_fonctions": "2024",
+ "total_fonctions_meur": 1671793.8,
+ "fonctions": [
+  {
+   "code": "GF01",
+   "nom": "Services publics généraux (dont charge de la dette)",
+   "meur": 181103.2
+  },
+  {
+   "code": "GF02",
+   "nom": "Défense",
+   "meur": 54199.0
+  },
+  {
+   "code": "GF03",
+   "nom": "Ordre et sécurité publics",
+   "meur": 52113.0
+  },
+  {
+   "code": "GF04",
+   "nom": "Affaires économiques",
+   "meur": 166072.8
+  },
+  {
+   "code": "GF05",
+   "nom": "Protection de l'environnement",
+   "meur": 30285.1
+  },
+  {
+   "code": "GF06",
+   "nom": "Logement et équipements collectifs",
+   "meur": 42128.6
+  },
+  {
+   "code": "GF07",
+   "nom": "Santé",
+   "meur": 261156.3
+  },
+  {
+   "code": "GF08",
+   "nom": "Loisirs, culture et culte",
+   "meur": 43067.6
+  },
+  {
+   "code": "GF09",
+   "nom": "Enseignement",
+   "meur": 148639.6
+  },
+  {
+   "code": "GF10",
+   "nom": "Protection sociale",
+   "meur": 693028.8
+  }
+ ],
+ "comparaison_pib": [
+  {
+   "geo": "FR",
+   "part": 57.3,
+   "annee": "2025"
+  },
+  {
+   "geo": "BE",
+   "part": 54.4,
+   "annee": "2025"
+  },
+  {
+   "geo": "IT",
+   "part": 51.1,
+   "annee": "2025"
+  },
+  {
+   "geo": "DE",
+   "part": 50.1,
+   "annee": "2025"
+  },
+  {
+   "geo": "EU27_2020",
+   "part": 49.4,
+   "annee": "2025"
+  },
+  {
+   "geo": "SE",
+   "part": 49.3,
+   "annee": "2025"
+  },
+  {
+   "geo": "ES",
+   "part": 45.3,
+   "annee": "2025"
+  },
+  {
+   "geo": "NL",
+   "part": 45.2,
+   "annee": "2025"
+  }
+ ]
+}
