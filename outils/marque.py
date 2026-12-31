@@ -59,7 +59,7 @@ html[data-theme] #fil,html[data-theme] #outils,html[data-theme] #bs,html[data-th
 html[data-theme] dialog li{border-top-color:var(--ligne2)}
 html[data-theme] .n.o,html[data-theme] dialog button{color:var(--fond)}html[data-theme] .n.o span{color:var(--fond);opacity:.8}html[data-theme] .n.o i{background:var(--soft);color:var(--ink)}
 html[data-theme] header a{color:var(--gris)}html[data-theme] #fil button+button::before{color:var(--note)}
-html[data-theme] #outils #th{width:46px}
+html[data-theme] header a.marque-titre,html[data-theme] header .marque-pub a.lh{color:var(--ink)}html[data-theme] header .soc-btn{color:var(--gris)}
 '''
 HEAD_JS = '''<script>(function(){try{var q=new URLSearchParams(location.search).get('theme');if(q==='clair'||q==='sombre')localStorage.etTheme=q;document.documentElement.dataset.theme=localStorage.etTheme||'clair'}catch(e){document.documentElement.dataset.theme='clair'}})()</script>'''
 ICONE_THEME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>'
