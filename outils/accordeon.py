@@ -15,7 +15,9 @@ CSS = """
 .acc .acc{margin:12px 0;background:var(--fond)}.acc .acc .at{font-size:16px}
 .accbar{display:flex;gap:8px;margin:6px 0 0}.accbar button{font:600 13px Roboto,"Helvetica Neue",Arial,sans-serif;border:1px solid var(--ligne);background:var(--carte);color:var(--gris);border-radius:999px;padding:7px 13px;cursor:pointer}
 .accbar button:hover{border-color:var(--cor);color:var(--acc)}
-.tip{border-bottom:1px dotted var(--note);cursor:help}
+.tip{cursor:help;white-space:normal}
+.tip .ti{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:6px;border:1.5px solid var(--note);border-radius:50%;color:var(--note);font:700 10px/1 Georgia,serif;font-style:italic;vertical-align:1px;transition:.15s}
+.tip:hover .ti,.tip:focus .ti{background:var(--cor);border-color:var(--cor);color:#fff}
 .tip:focus{outline:2px solid var(--cor);outline-offset:2px;border-radius:3px}
 #tipbulle{position:fixed;z-index:200;max-width:300px;background:var(--ink);color:var(--fond);font:13px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif;padding:9px 12px;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.28);pointer-events:none;opacity:0;transition:opacity .12s}
 #tipbulle.on{opacity:1}
@@ -38,7 +40,7 @@ if(location.hash)ouvre(location.hash.slice(1));
 })()</script>"""
 
 def tip(texte, label):
-    return f'<span class="tip" tabindex="0" data-tip="{e(texte, quote=True)}">{label}</span>'
+    return f'<span class="tip" tabindex="0" data-tip="{e(texte, quote=True)}">{label}<i class="ti" aria-hidden="true">i</i></span>'
 
 def acc(ident, titre, resume, corps, ouvert=False):
     return (f'<details class="acc" id="{ident}"{" open" if ouvert else ""}><summary><span class="at">{titre}</span>'
