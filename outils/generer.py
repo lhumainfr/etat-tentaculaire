@@ -64,7 +64,8 @@ home = f"""<h1>L’État tentaculaire</h1>
 <a class="carte focus" href="medias/"><div><small>Focus</small><h3>Les médias de l’État</h3><p>Audiovisuel public français et médias européens subventionnés : qui, combien, d’où vient l’argent.</p></div><span class="go">Voir les médias →</span></a>"""
 
 # Médias
-med = ['<h1>Les médias de l’État</h1><p class="i">Organismes financés sur fonds publics, français et européens. Montants en millions d’euros, avec l’année et la source.</p>']
+med = ['<h1>Les médias de l’État</h1><p class="i">Organismes financés sur fonds publics, français et européens. Montants en millions d’euros, avec l’année et la source.</p>',
+       '<a class="carte focus" href="pieuvre/" style="margin:18px 0 6px"><small>Vue interactive</small><h3>La pieuvre des médias</h3><p>Les médias de l’État en tentacules : audiovisuel public, médias européens, presse aidée. Des filtres permettent d’activer ou de désactiver chaque média.</p><span>Ouvrir la pieuvre →</span></a>']
 for g in D['groupes']:
     med.append(f'<h2>{e(g["titre"])}</h2><p class="i">{e(g["intro"])}</p>')
     for l in g['lignes']:
@@ -201,3 +202,5 @@ ecrire('cout/index.html', page('Coût de l’État · État tentaculaire','Ce qu
 ecrire('argent/index.html', page('Dépenses de l’État · État tentaculaire','Argent public par organisme, avec source et année, sans total global trompeur.', ''.join(arg), '../', 'argent/', 'depenses'))
 
 import taille_marque
+import pieuvre_medias
+pieuvre_medias.run(propre)
