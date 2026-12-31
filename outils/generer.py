@@ -162,7 +162,7 @@ arg.append(graphes.colonnes([(l['annee'][2:] and "’"+l['annee'][2:], l['euros'
 arg.append(tableau.tableau([tableau.col('an','Année'), tableau.col('m','Total des aides','num'), tableau.col('n','Bénéficiaires','num')],
     [{'an': e(l['annee']), 'm': meur(l['euros']), 'n': str(l['beneficiaires'])} for l in PR['par_annee']]))
 arg.append('<p class="i">La somme double en 2023 (194 M€ contre 93 M€ en 2022) et le nombre de bénéficiaires passe de 446 à 809 : le fichier ne l’explique pas, la notice du ministère doit être consultée avant d’interpréter cette hausse. En 2023 s’ajoute une aide exceptionnelle papier de 29,4 M€.</p>')
-arg.append('<h3 style="margin:28px 0 4px">Les titres de presse les plus financés en 2023</h3>')
+arg.append('<h3 style="margin:28px 0 4px">Les titres de presse les plus subventionnés en 2023</h3>')
 arg.append(graphes.barres([(propre(l['titre']), l['euros'], meur(l['euros'])) for l in PR['top_2023'][:10]]))
 arg.append(tableau.tableau([tableau.col('t','Titre'), tableau.col('m','Aides 2023','num')],
     [{'t': propre(l['titre']), 'm': meur(l['euros'])} for l in PR['top_2023']]))
