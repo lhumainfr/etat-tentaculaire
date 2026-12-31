@@ -5,7 +5,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import marque
 P = pathlib.Path(__file__).resolve().parent.parent/'taille/index.html'
 h = P.read_text(encoding='utf8')
-css = '<style id="marque-css">'+marque.CSS+'''header{align-items:center;padding:12px 22px 22px}header a.marque-titre{display:block;line-height:1.05;color:#222}header .marque-pub a.lh{display:inline;line-height:normal;color:#222}header .soc-btn{display:inline-flex;line-height:normal;color:#545454}header .soc-btn svg{width:11px;height:11px}header .marque-ico svg{width:100%;height:100%}.marque-titre{color:inherit}header .marque-titre:hover{text-decoration:none}@media(max-width:759px){header{padding:10px 12px 18px;gap:8px}#bd,#bs{height:34px;font-size:13px;padding:0 10px}}</style>'''
+css = '<style id="marque-css">'+marque.CSS+'''header{align-items:center;padding:12px 22px 22px}header a.marque-titre{display:block;line-height:1.05;color:#222}header .marque-pub a.lh{display:inline;line-height:normal;color:#222}header .soc-btn{display:inline-flex;line-height:normal;color:#545454}header .soc-btn svg{width:11px;height:11px}header .marque-ico svg{width:100%;height:100%}.marque-titre{color:inherit}header .marque-titre:hover{text-decoration:none}@media(max-width:759px){header{padding:10px 12px 18px;gap:8px}#bd,#bs{position:fixed;right:12px;width:80px;height:30px;padding:0;margin:0;justify-content:center;font-size:13px;z-index:5;pointer-events:auto}#bd{top:8px}#bs{top:43px}}</style>'''
 bloc = '<!--MARQUE-->'+marque.bloc('../')+'<!--/MARQUE-->'
 # CSS
 h = re.sub(r'<style id="marque-css">.*?</style>', '', h, flags=re.S)
