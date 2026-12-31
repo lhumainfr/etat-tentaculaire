@@ -31,7 +31,7 @@ CSS = '''
 '''
 
 def bloc(prefixe):
-    return f'''<div class="marque"><a class="marque-ico" href="{prefixe or './'}" tabindex="-1" aria-hidden="true">{ICONE}</a><div class="marque-meta"><a class="marque-titre" href="{prefixe or './'}">État tentaculaire</a><div class="marque-sub">Combien ça coûte ?</div><div class="marque-pub"><span class="pp">Proposé par</span><a class="lh" href="https://www.lhumain.info" target="_blank" rel="noopener noreferrer">L’humain</a><span class="sep" aria-hidden="true"></span>{SOCIALS}</div></div></div>'''
+    return f'''<div class="marque"><a class="marque-ico" href="{prefixe or './'}" tabindex="-1" aria-hidden="true">{ICONE}</a><div class="marque-meta"><a class="marque-titre" href="{prefixe or './'}">État tentaculaire</a><div class="marque-pub"><span class="pp">Proposé par</span><a class="lh" href="https://www.lhumain.info" target="_blank" rel="noopener noreferrer">L’humain</a><span class="sep" aria-hidden="true"></span>{SOCIALS}</div></div></div>'''
 
 # Écran d'accueil animé : une fois par session, saute avec un clic, absent si mouvement réduit.
 SPLASH = '''<script>(function(){try{if(sessionStorage.etSplash||matchMedia('(prefers-reduced-motion:reduce)').matches)return;sessionStorage.etSplash=1}catch(e){return}var d=document.createElement('div');d.id='et-intro';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="carte-i"><div class="ico-i">'''+ICONE.replace("'","\\'")+'''</div><h1 class="t-i">État tentaculaire</h1></div>';document.body.appendChild(d);var f=function(){d.classList.add('fin');setTimeout(function(){d.remove()},700)};d.onclick=f;setTimeout(f,1800)})()</script>'''
@@ -117,7 +117,7 @@ def barre(prefixe, chemin):
                + f'<b aria-current="page">{et[-1][0]}</b></nav>')
         # téléphone : nom de la page sous le titre ; dans une sous-page, retour vers la page au-dessus
         ou = f'<a class="marque-ou haut" href="{prefixe}{et[-2][1]}">{et[-2][0]}</a>' if len(et) > 1 else f'<span class="marque-ou" aria-hidden="true">{et[0][0]}</span>'
-        m = m.replace('<div class="marque-sub">', ou + '<div class="marque-sub">', 1)
+        m = m.replace('<div class="marque-pub">', ou + '<div class="marque-pub">', 1)
     return f'<header class="barre"><div class="barre-l">{m}{ici}{bouton_menu()}</div><div class="vague" aria-hidden="true"></div></header>'
 
 # ---------- Menu : panneau sous la barre (ordinateur), pleine page (téléphone) ; quatre blocs, puis Apparence, Newsletter, Langue ----------
