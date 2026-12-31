@@ -57,3 +57,11 @@ def tip(texte, label):
 def acc(ident, titre, resume, corps, ouvert=False):
     return (f'<details class="acc" id="{ident}"{" open" if ouvert else ""}><summary><span class="at">{titre}</span>'
             + (f'<span class="av">{resume}</span>' if resume else '') + f'</summary><div class="ab">{corps}</div></details>')
+CSS += """
+._ch b{white-space:nowrap;font-size:26px}
+.acc .ab .gr{margin:20px 0 14px}
+.acc .ab .gr+p.i,.acc .ab .gr+.avert{margin-top:18px}
+.acc .ab .tbl+p.i,.acc .ab .tbl+.avert{margin-top:16px}
+.acc .ab h3{margin-top:30px}
+.acc .ab .tbl{margin-bottom:6px}
+"""
