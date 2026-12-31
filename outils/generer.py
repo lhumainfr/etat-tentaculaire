@@ -21,8 +21,8 @@ h1{font-size:38px;line-height:1.15;margin:44px 0 8px}h2{font-size:22px;margin:40
 .note{display:block;color:#6a6a6a;font-size:13px;margin-top:2px}.avert{background:#fff;border-left:4px solid #d85a30;padding:12px 16px;margin:22px 0;font-size:15px}
 .tw{overflow-x:auto}.fiche{background:#fff;border:1px solid #c9c9c9;border-radius:8px;padding:14px 18px;margin:12px 0}
 .fiche h3{margin:0;font-size:19px}.fiche .mt{font:700 15px Roboto,"Helvetica Neue",Arial,sans-serif;color:#a8431f}.fiche p{margin:4px 0;font-size:15px;color:#444}
-.top{flex-wrap:wrap}.top .onglets{margin-left:auto}.top .theme-btn{flex-shrink:0}.top .marque a:hover{text-decoration:none}
-@media(max-width:600px){.top{gap:8px}.top .onglets{order:3;margin-left:0}.top .theme-btn{margin-left:auto}}
+.top{flex-wrap:wrap}.top .marque a:hover{text-decoration:none}
+@media(max-width:600px){.top{gap:8px}}
 .carte.focus{display:flex;align-items:center;gap:18px;border-style:dashed}.carte.focus h3{margin:0 0 4px}.carte.focus .go{margin:0 0 0 auto;white-space:nowrap}
 .carte.focus span{margin-top:0;white-space:nowrap}@media(max-width:760px){.carte.focus{display:block}.carte.focus span{margin-top:14px}}
 .carte.off{opacity:.6}.carte small{font:600 11px Roboto,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--note);display:block;margin-bottom:6px}
@@ -66,7 +66,7 @@ footer.pied{margin-top:64px;padding-top:28px;border-top:1px solid var(--ligne);f
 .chiffres span{display:block;margin-top:6px;font:14px/1.35 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--note)}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.hero-v{order:-1}.hero-pieuvre{max-width:260px}.chiffres{grid-template-columns:1fr}.chiffres a{display:flex;align-items:baseline;gap:14px}.chiffres span{margin:0}}
 """
-CSS += HOME_CSS + entrees.CSS
+CSS += HOME_CSS
 def sources_de(corps):
     vus = {}
     for u, t in re.findall(r'<a href="(https?://[^"]+)" rel="noopener">(.*?)</a>', corps):
@@ -112,11 +112,12 @@ def page(titre, desc, corps, prefixe, canon, actif=""):
 <meta property="og:title" content="{e(titre)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website">
 <meta property="og:url" content="https://etattentaculaire.lhumain.info/{canon}"><meta property="og:locale" content="fr_FR"><meta property="og:image" content="https://etattentaculaire.lhumain.info/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://etattentaculaire.lhumain.info/{canon}">
+{marque.hreflang(canon)}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23d85a30%27/%3E%3Ccircle cx=%2711%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2721%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3C/svg%3E"><style>{CSS}</style></head><body><main>
-<header class="top">{marque.bloc(prefixe)}{marque.nav(prefixe, actif)}{marque.bouton_theme()}</header><div class="vague" aria-hidden="true"></div>
+<header class="top">{marque.bloc(prefixe)}{marque.bouton_menu()}</header><div class="vague" aria-hidden="true"></div>
 {corps}
 {pied(prefixe, bloc_sources(corps) if actif == 'cout' else '')}
-</main>{accordeon.JS}{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
+</main>{marque.menu(prefixe, actif, canon)}{accordeon.JS}{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
 
 def src(k):
     t,u = SRC[k]; return f'<a href="{e(u)}" rel="noopener">{e(t)}</a>'
@@ -384,3 +385,6 @@ ecrire('argent/index.html', '<!DOCTYPE html><html lang="fr"><head><meta charset=
 import taille_marque
 import pieuvre_medias
 pieuvre_medias.run(propre)
+
+import anglais
+anglais.run()

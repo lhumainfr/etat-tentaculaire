@@ -78,9 +78,11 @@ def _cout():
     return _svg(piles + f'<g class="prise">{piece}{bras}</g>')
 
 FLECHE = '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>'
-HTML = '<nav class="blocs" aria-label="Les trois parties du site">' + ''.join(
-    f'<a class="bloc {c}" href="{h}">{d}<b>{t}</b>{FLECHE}</a>' for c, h, t, d in (
-        ('b-taille', 'taille/', 'Taille de l’État', _taille()), ('b-medias', 'medias/', 'Médias d’État', _medias()), ('b-cout', 'cout/', 'Coût de l’État', _cout()))) + '</nav>'
+_IMG = {'taille': _taille(), 'medias': _medias(), 'cout': _cout()}
+def blocs(prefixe='', actif=''):
+    return ''.join(f'<a class="bloc b-{k}" href="{prefixe}{k}/"{" aria-current=" + chr(34) + "page" + chr(34) if k == actif else ""}>{_IMG[k]}<b>{t}</b>{FLECHE}</a>'
+                   for k, t in (('taille', 'Taille de l’État'), ('medias', 'Médias d’État'), ('cout', 'Coût de l’État')))
+HTML = '<nav class="blocs" aria-label="Les trois parties du site">' + blocs() + '</nav>'
 
 CSS = """
 .blocs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 8px}

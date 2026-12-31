@@ -1,6 +1,8 @@
 """Bloc de marque partagé (icône, titre, « Proposé par L’humain » + réseaux), modelé sur Europae Filius.
 Utilisé par generer.py (accueil, médias, dépenses) et injecté dans taille/index.html entre marqueurs."""
-import pathlib
+import pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import entrees
 D = pathlib.Path(__file__).resolve().parent
 SOCIALS = (D/'socials.html').read_text(encoding='utf8')
 
@@ -48,44 +50,59 @@ CSS = themed(CSS[:_i]) + CSS[_i:]
 
 VARS = '''html[data-theme=clair],:root{color-scheme:light;--fond:#f6f1ea;--carte:#fffdf9;--ink:#2a2420;--gris:#5c524a;--note:#7a6f66;--ligne:#d6cbbf;--ligne2:#e8dfd4;--soft:#ebe3d8;--acc:#a8431f;--cor:#d85a30;--env:#f6ece4;--tx:#4a413a;--corail:#d85a30;--corail-f:#99431d}
 html[data-theme=sombre]{color-scheme:dark;--fond:#15110e;--carte:#211a16;--ink:#f3ece4;--gris:#b5a89c;--note:#968a7f;--ligne:#3b312a;--ligne2:#2e2621;--soft:#2c2420;--acc:#f08a63;--cor:#ee7a52;--env:#2a201b;--tx:#d9cfc5;--corail:#ee7a52;--corail-f:#c9552b}
-.theme-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--ligne);background:var(--carte);color:var(--gris);display:inline-grid;place-items:center;cursor:pointer;padding:0;pointer-events:auto}
-.theme-btn:hover{border-color:var(--cor);color:var(--acc)}.theme-btn svg{width:17px;height:17px}
 .marque-ico:hover{animation:etBalance 1s ease}
 .vague{height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12' viewBox='0 0 48 12'%3E%3Cpath d='M0 6q6-7 12 0t12 0 12 0 12 0' fill='none' stroke='%23d85a30' stroke-width='1.6' stroke-opacity='.75' stroke-linecap='round'/%3E%3Ccircle cx='6' cy='9.2' r='1' fill='%23d85a30' fill-opacity='.5'/%3E%3Ccircle cx='30' cy='9.2' r='1' fill='%23d85a30' fill-opacity='.5'/%3E%3C/svg%3E") repeat-x left center}
 '''
-TAILLE_THEME = '''html[data-theme] .n.p i,html[data-theme] #outils button:hover{background:var(--soft)}
-html[data-theme] header{background:linear-gradient(var(--fond) 62%,transparent)}
-html[data-theme] #fil,html[data-theme] #outils,html[data-theme] #bd,html[data-theme] dialog{background:var(--carte)}
-html[data-theme] dialog li{border-top-color:var(--ligne2)}
-html[data-theme] .n.o,html[data-theme] dialog button{color:var(--fond)}html[data-theme] .n.o span{color:var(--fond);opacity:.8}html[data-theme] .n.o i{background:var(--soft);color:var(--ink)}
-html[data-theme] header a{color:var(--gris)}html[data-theme] #fil button+button::before{color:var(--note)}
-html[data-theme] header a.marque-titre,html[data-theme] header .marque-pub a.lh{color:var(--ink)}html[data-theme] header .soc-btn{color:var(--gris)}
-'''
 HEAD_JS = '''<script>(function(){try{var q=new URLSearchParams(location.search).get('theme');if(q==='clair'||q==='sombre')localStorage.etTheme=q;document.documentElement.dataset.theme=localStorage.etTheme||'clair'}catch(e){document.documentElement.dataset.theme='clair'}})()</script>'''
-ICONE_THEME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>'
-def bouton_theme(extra=''):
-    return f'<button type="button" class="theme-btn" data-theme-toggle {extra} aria-label="Changer de thème, clair ou sombre" title="Clair / sombre">{ICONE_THEME}</button>'
-TOGGLE_JS = '''<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-theme-toggle]');if(!b)return;var n=document.documentElement.dataset.theme==='sombre'?'clair':'sombre';document.documentElement.dataset.theme=n;try{localStorage.etTheme=n}catch(x){}})</script>'''
+TOGGLE_JS = '''<script>(function(){var h=document.documentElement;function maj(){document.querySelectorAll('[data-th]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.th===h.dataset.theme))})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-th]');if(!b)return;h.dataset.theme=b.dataset.th;try{localStorage.etTheme=b.dataset.th}catch(x){}maj()});maj();
+var m=document.getElementById('menu'),o=document.getElementById('menu-o');o.onclick=function(){m.showModal();o.setAttribute('aria-expanded','true')};m.querySelector('.menu-x').onclick=function(){m.close()};m.addEventListener('close',function(){o.setAttribute('aria-expanded','false')});
+addEventListener('keydown',function(e){if(m.open)e.stopPropagation()},true);addEventListener('pageshow',function(e){if(e.persisted&&m.open)m.close()})})()</script>'''
 
-# ---------- Menu : onglets identiques sur toutes les pages ----------
-ONGLETS = [('taille','Taille','taille/'),('medias','Médias','medias/'),('cout','Coût','cout/')]
-NAV_CSS = '''.onglets{display:flex;align-items:center;gap:2px;background:var(--soft);border:1px solid var(--ligne2);padding:3px;border-radius:999px;pointer-events:auto;font:600 14px/1 Roboto,"Helvetica Neue",Arial,sans-serif}
-.onglets a,.onglets .off{padding:9px 15px;border-radius:999px;color:var(--gris);text-decoration:none;white-space:nowrap;display:block;line-height:1}
-.onglets a:hover{color:var(--ink)}
-.onglets a[aria-current=page]{background:var(--carte);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
-.onglets .off{opacity:.55;cursor:default}.onglets .off small{font-weight:500;font-size:10px;margin-left:5px;color:var(--note)}
-.onglets .sep{flex:0 0 1px;width:1px;height:18px;background:var(--ligne);margin:0 4px}
-@media(max-width:600px){.onglets{width:100%;font-size:13px}.onglets a,.onglets .off{flex:1;text-align:center;padding:9px 4px}.onglets .off small{display:none}.onglets .sep{margin:0}}
+# ---------- Menu pleine page : trois panneaux, puis Apparence et Langue à part, en bas ----------
+MENU_CSS = '''.menu-o,.menu-x{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px;margin-left:auto;border-radius:999px;border:1px solid var(--ligne);background:var(--carte);color:var(--ink);font:600 15px/1 Roboto,"Helvetica Neue",Arial,sans-serif;cursor:pointer;pointer-events:auto;flex-shrink:0;transition:border-color .2s,color .2s}
+.menu-o:hover,.menu-x:hover{border-color:var(--cor);color:var(--acc)}.menu-o svg,.menu-x svg{width:20px;height:20px;flex-shrink:0}
+.menu-o path{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.menu-o:hover path:first-child{transform:translateX(2px)}.menu-o:hover path:last-child{transform:translateX(-2px)}
+.menu-o:focus-visible,.menu-x:focus-visible,.menu .seg>*:focus-visible,.menu .marque-titre:focus-visible{outline:3px solid var(--cor);outline-offset:3px}
+dialog.menu{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:var(--fond);color:var(--ink);overflow:hidden}
+dialog.menu[open]{display:flex;flex-direction:column}
+.menu-h{display:flex;align-items:center;gap:14px;padding:14px 22px;flex-shrink:0}.menu .marque-titre{line-height:1.1}
+.menu-p{flex:1;min-height:0;display:flex}
+.menu .bloc{flex:1 1 0;min-width:0;height:auto;border-radius:0;transition:flex-grow .55s cubic-bezier(.2,.8,.2,1)}
+.menu .bloc:is(:hover,:focus-visible){flex-grow:1.22}.menu .bloc:focus-visible{outline-offset:-8px;outline-color:var(--t)}
+.menu .bloc>svg{top:7%;height:calc(86% - 90px)}
+.menu .bloc b{left:30px;bottom:32px;font-size:clamp(28px,3.3vw,50px);right:84px}.menu .bloc i{right:26px;bottom:32px;width:48px;height:48px}
+.menu .bloc[aria-current] b{text-decoration:underline wavy 2px;text-underline-offset:.24em}
+.menu[open] .bloc{animation:menuIn .5s cubic-bezier(.2,.8,.2,1) both}.menu[open] .bloc:nth-child(2){animation-delay:.06s}.menu[open] .bloc:nth-child(3){animation-delay:.12s}
+@keyframes menuIn{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.menu-b{display:flex;align-items:center;gap:14px 40px;padding:16px 22px;flex-shrink:0;font:14px/1 Roboto,"Helvetica Neue",Arial,sans-serif}
+.menu-b>div{display:flex;align-items:center;gap:14px}.menu-b>div:last-child{margin-left:auto}.menu-b>div>span{color:var(--note)}
+.seg{display:flex;padding:3px;border-radius:999px;background:var(--soft)}
+.seg>*{display:block;padding:10px 16px;border:0;border-radius:999px;background:none;color:var(--gris);font:600 14px/1 Roboto,"Helvetica Neue",Arial,sans-serif;text-decoration:none;cursor:pointer}
+.seg>*:hover{color:var(--ink)}.seg>:is([aria-pressed=true],[aria-current]){background:var(--carte);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+html[data-theme=sombre] .seg>:is([aria-pressed=true],[aria-current]){background:#51443a}
+@media(max-width:820px){.menu-h{padding:10px 12px}.menu-p{flex-direction:column}.menu .bloc>svg{left:auto;right:-6px;top:8px;width:58%;height:calc(100% - 16px)}.menu .bloc b{left:20px;bottom:18px;right:auto;white-space:nowrap;font-size:clamp(21px,6.2vw,34px)}.menu .bloc i{display:none}
+.menu-b{padding:12px;justify-content:space-between;gap:8px}.menu-b>div{flex-direction:column;align-items:flex-start;gap:7px}.menu-b>div>span{font-size:12px;padding-left:4px}.seg>*{padding:10px 12px;font-size:13px}}
+@media(max-width:600px){.menu-o,.menu-x{height:40px;padding:0 14px;font-size:14px;gap:8px}}
+@media(max-width:480px){.menu-o{width:40px;padding:0;justify-content:center}.menu-o span{display:none}}
+@media(prefers-reduced-motion:reduce){.menu .bloc{animation:none!important;transition:none}}
 '''
-def nav(prefixe, actif=''):
-    out = ['<nav class="onglets" aria-label="Sections du site">']
-    for i, (k, nom, chemin) in enumerate(ONGLETS):
-        if i: out.append('<span class="sep" aria-hidden="true"></span>')
-        if chemin is None:
-            out.append(f'<span class="off" aria-disabled="true" title="En préparation">{nom}<small>bientôt</small></span>')
-        else:
-            cur = ' aria-current="page"' if k == actif else ''
-            out.append(f'<a href="{prefixe}{chemin}"{cur}>{nom}</a>')
-    out.append('</nav>')
-    return ''.join(out)
-CSS = CSS + themed(NAV_CSS)
+def hreflang(chemin):
+    b = 'https://etattentaculaire.lhumain.info/'
+    return f'<link rel="alternate" hreflang="fr" href="{b}{chemin}"><link rel="alternate" hreflang="en" href="{b}en/{chemin}">'
+def bouton_menu():
+    return ('<button type="button" class="menu-o" id="menu-o" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">'
+            '<path d="M3 9q3-3.5 6 0t6 0 6 0"/><path d="M3 16q3-3.5 6 0t6 0 6 0"/></svg><span>Menu</span></button>')
+def langues(fr, en, actif):
+    """Liens de langue. Réécrits par anglais.py dans la version anglaise."""
+    cur = ' aria-current="true"'
+    return (f'<nav class="seg" aria-labelledby="menu-l"><a href="{fr}" lang="fr" hreflang="fr"{cur if actif == "fr" else ""}>Français</a>'
+            f'<a href="{en}" lang="en" hreflang="en"{cur if actif == "en" else ""}>English</a></nav>')
+def menu(prefixe, actif, chemin):
+    """chemin : adresse de la page depuis la racine ('', 'taille/', 'medias/pieuvre/'...)."""
+    return (f'<dialog class="menu" id="menu" aria-label="Menu"><div class="menu-h"><a class="marque-titre" href="{prefixe or "./"}">État tentaculaire</a>'
+            '<button type="button" class="menu-x" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Fermer</button></div>'
+            f'<nav class="menu-p" aria-label="Sections du site">{entrees.blocs(prefixe, actif)}</nav>'
+            '<div class="menu-b"><div><span id="menu-a">Apparence</span><div class="seg" role="group" aria-labelledby="menu-a"><button type="button" data-th="clair">Clair</button><button type="button" data-th="sombre">Sombre</button></div></div>'
+            f'<div><span id="menu-l">Langue</span>{langues((prefixe or "./") + chemin, prefixe + "en/" + chemin, "fr")}</div></div></dialog>')
+CSS = CSS + entrees.CSS + MENU_CSS
