@@ -40,7 +40,7 @@ def run(propre):
     # sources : on garde les sources des médias et ajoute celle des aides à la presse
     s = s.replace('const SOURCES = [', 'const SOURCES = [\n ["' + pr['source']['titre'].replace('"', '\\"') + '","' + pr['source']['url'] + '"],', 1)
     # tête de page
-    s = s.replace('<title>La taille de l’État · État tentaculaire</title>', '<title>La pieuvre des médias de l’État · État tentaculaire</title>')
+    s = s.replace('<title>La taille de l’État · État tentaculaire</title>', '<title>La pieuvre des médias d’État · État tentaculaire</title>')
     s = s.replace('og:url" content="https://etattentaculaire.lhumain.info/taille/">', 'og:url" content="https://etattentaculaire.lhumain.info/medias/pieuvre/">')
     old = marque.bloc('../') + marque.nav('../', 'taille') + marque.bouton_sources() + marque.bouton_theme()
     assert old in s, 'barre introuvable'

@@ -75,15 +75,16 @@ def mt(l):
 # Accueil
 PIEUVRE = '<svg class="pieuvre" viewBox="-130 -135 260 270" aria-hidden="true"><path d="M0-128C68-128 104-82 102-28C101 6 84 24 88 52C92 84 64 104 0 104C-64 104-92 84-88 52C-84 24-101 6-102-28C-104-82-68-128 0-128Z" fill="#d85a30"/><g fill="#fff"><ellipse cx="-36" cy="14" rx="22" ry="25"/><ellipse cx="36" cy="14" rx="22" ry="25"/></g><g fill="#2d2d2d"><circle cx="-36" cy="16" r="10"/><circle cx="36" cy="16" r="10"/></g></svg>'
 home = f"""<h1>L’État tentaculaire</h1>
-<p class="i">Combien ça coûte ? Deux entrées pour répondre, et un focus.</p>
+<p class="i">Combien ça coûte ? Trois entrées pour répondre.</p>
 <div class="cartes">
 <a class="carte" href="taille/"><small>1 · Entrée</small><h3>Taille de l’État</h3><p>Tout ce qu’il y a dedans : ministères, autorités, agences, audiovisuel public, entreprises publiques. Un organigramme interactif en forme de pieuvre.</p><span>Ouvrir l’organigramme →</span></a>
-<a class="carte" href="cout/"><small>2 · Entrée</small><h3>Coût de l’État</h3><p>Tous les prix au même endroit : par habitant, par jour, par fonction, comparé à l’Europe, puis organisme par organisme (médias, presse, subventions), avec la source et l’année.</p><span>Voir le coût →</span></a>
+<a class="carte" href="medias/"><small>2 · Entrée</small><h3>Médias d’État</h3><p>Audiovisuel public français, médias européens et presse aidée : qui ils sont, et leurs tentacules en vue interactive avec des filtres.</p><span>Voir les médias →</span></a>
+<a class="carte" href="cout/"><small>3 · Entrée</small><h3>Coût de l’État</h3><p>Tous les prix au même endroit : par habitant, par jour, par fonction, comparé à l’Europe, puis organisme par organisme (médias, presse, subventions), avec la source et l’année.</p><span>Voir le coût →</span></a>
 </div>
-<a class="carte focus" href="medias/"><div><small>Focus</small><h3>Les médias de l’État</h3><p>Audiovisuel public français, médias européens et presse aidée : qui, comment ils s’organisent, et les tentacules en vue interactive. Les montants sont dans l’onglet Coût.</p></div><span class="go">Voir les médias →</span></a>"""
+"""
 
 # Médias
-med = ['<h1>Les médias de l’État</h1><p class="i">Organismes financés sur fonds publics, français et européens, et presse aidée. Cette page décrit qui ils sont ; tous les montants, avec l’année et la source, sont dans <a href="../cout/#medias">l’onglet Coût</a>.</p>',
+med = ['<h1>Médias d’État</h1><p class="i">Organismes financés sur fonds publics, français et européens, et presse aidée. Cette page décrit qui ils sont ; tous les montants, avec l’année et la source, sont dans <a href="../cout/#medias">l’onglet Coût</a>.</p>',
        '<a class="carte focus" href="pieuvre/" style="margin:18px 0 6px"><small>Vue interactive</small><h3>La pieuvre des médias</h3><p>Les médias de l’État en tentacules : audiovisuel public, médias européens, presse aidée. Des filtres permettent d’activer ou de désactiver chaque média.</p><span>Ouvrir la pieuvre →</span></a>']
 INTROS = {'fr': 'Les sociétés et organismes de l’audiovisuel public français.', 'arte': 'Groupement franco-allemand, financé à parts égales par la France et l’Allemagne.', 'ue': 'Médias et projets soutenus par la Commission européenne.'}
 for g in D['groupes']:
@@ -308,7 +309,7 @@ cout_final = [cout[0].replace('Ce sont des dépenses, pas des impôts : la diff�
 def ecrire(chemin, contenu):
     p = R/chemin; p.parent.mkdir(exist_ok=True); p.write_text(contenu, encoding='utf8')
 ecrire('index.html', page('L’État tentaculaire','Taille de l’État, médias de l’État et argent dépensé : un projet de L’humain.', home, '', ''))
-ecrire('medias/index.html', page('Les médias de l’État · État tentaculaire','Audiovisuel public français et médias européens subventionnés, avec montants, années et sources.', ''.join(med), '../', 'medias/', 'medias'))
+ecrire('medias/index.html', page('Médias d’État · État tentaculaire','Audiovisuel public français et médias européens subventionnés, avec montants, années et sources.', ''.join(med), '../', 'medias/', 'medias'))
 ecrire('cout/index.html', page('Coût de l’État · État tentaculaire','Ce que coûtent les administrations publiques : par habitant, par jour, par fonction, comparé à l’Europe.', ''.join(cout_final), '../', 'cout/', 'cout'))
 ecrire('argent/index.html', '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Dépenses de l’État · État tentaculaire</title><meta http-equiv="refresh" content="0;url=../cout/#organismes"><link rel="canonical" href="https://etattentaculaire.lhumain.info/cout/"><meta name="robots" content="noindex"></head><body><p>Les dépenses sont maintenant dans l’onglet <a href="../cout/#organismes">Coût</a>.</p></body></html>')
 
