@@ -64,7 +64,7 @@ HOME_CSS = """
 .entrees{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 8px}
 .entree{display:flex;flex-direction:column;background:var(--carte);border:1px solid var(--ligne);border-radius:16px;padding:18px;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
 .entree:hover,.entree:focus-visible{border-color:var(--cor);transform:translateY(-2px);outline:none}
-.entree .ev{height:96px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;padding:12px;margin-bottom:16px;overflow:hidden}
+.entree .ev{height:112px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;padding:12px;margin-bottom:16px;overflow:hidden}
 .entree .mini{width:100%;height:100%}
 .entree .ev.chips{flex-wrap:wrap;gap:5px;align-content:center;justify-content:flex-start}
 .entree .chips b{font:600 11px Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--carte);border:1px solid var(--ligne);color:var(--tx);border-radius:999px;padding:3px 8px}
@@ -128,7 +128,7 @@ HERO = ('<svg class="hero-pieuvre" viewBox="-220 -140 440 360" aria-hidden="true
 MINI_ORG = ('<svg class="mini" viewBox="0 0 200 70" aria-hidden="true"><g stroke="var(--cor)" stroke-width="3" fill="none" stroke-linecap="round">'
  '<path d="M100 35C70 35 60 12 30 12M100 35C70 35 60 35 30 35M100 35C70 35 60 58 30 58M100 35C130 35 140 12 170 12M100 35C130 35 140 35 170 35M100 35C130 35 140 58 170 58"/></g>'
  '<g fill="var(--cor)"><circle cx="100" cy="35" r="13"/><circle cx="30" cy="12" r="6"/><circle cx="30" cy="35" r="6"/><circle cx="30" cy="58" r="6"/><circle cx="170" cy="12" r="6"/><circle cx="170" cy="35" r="6"/><circle cx="170" cy="58" r="6"/></g></svg>')
-CHIPS = ''.join(f'<b>{e(x)}</b>' for x in ['France Télévisions', 'Radio France', 'Arte', 'Euronews', 'France Médias Monde', 'Presse aidée'])
+CHIPS = ''.join(f'<b>{e(x)}</b>' for x in ['France Télévisions', 'Radio France', 'Arte', 'Euronews', 'Presse aidée'])
 home = f"""<section class="hero">
 <div class="hero-t"><h1>Combien coûte l’État ?</h1>
 <p class="lead">L’organigramme de tout ce qui le compose, les médias qu’il finance, et ce que tout cela coûte. Des données publiques, avec la source et l’année de chaque chiffre.</p>
