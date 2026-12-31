@@ -52,30 +52,28 @@ def run(propre):
     # panneau de filtres
     chips = ''
     for bi, b in enumerate(media[2][:3]):
-        chips += f'<button class="fb" data-p="{bi}" aria-pressed="true">{b[0]}</button>'
+        chips += f'<button class="fb" data-p="{bi}" aria-pressed="true"><span>{b[0]}</span><i aria-hidden="true"></i></button>'
     chips = '<div class="fl">' + chips + '</div>'
     panneau = ('<div id="flt" hidden role="dialog" aria-label="Filtres"><div class="fh"><b>Médias affichés</b><button class="fx" aria-label="Fermer">×</button></div>'
-               '<p>Affiche ou masque chaque famille. La tutelle et la régulation restent toujours visibles.</p>' + chips + '</div>')
+               '<p>La tutelle et la régulation restent toujours visibles.</p>' + chips + '</div>')
     css = '''<style id="flt-css">
-#flt{position:fixed;right:22px;bottom:70px;width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 190px);overflow:auto;z-index:60;background:var(--carte);color:var(--ink);border:1px solid var(--ligne);border-radius:16px;padding:14px 16px 16px;box-shadow:0 18px 50px rgba(0,0,0,.28);font:14px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif}
+#flt{position:fixed;right:22px;bottom:70px;width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 190px);overflow:auto;z-index:60;background:var(--carte);color:var(--ink);border:1px solid var(--ligne);border-radius:16px;padding:14px 16px 16px;box-shadow:0 18px 50px rgba(0,0,0,.28);font:14px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif}
 #flt[hidden]{display:none}
 #flt .fh{display:flex;justify-content:space-between;align-items:center;font-size:16px}
 #flt .fx{border:0;background:var(--soft);color:var(--ink);width:30px;height:30px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
 #flt p{margin:6px 0 10px;color:var(--note);font-size:13px}
 #flt button{font:600 13px Roboto,"Helvetica Neue",Arial,sans-serif;cursor:pointer}
 #flt .fl{display:flex;flex-direction:column;gap:8px}
-#flt .fa{display:flex;gap:8px;margin-bottom:12px}
-#flt .fa button{border:1px solid var(--ligne);background:transparent;color:var(--gris);border-radius:999px;padding:6px 12px}
-#flt .fg{padding:10px 0;border-top:1px solid var(--ligne2)}
-#flt .fc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-#flt .fc button,#flt .fb{border:1px solid var(--ligne);background:var(--soft);color:var(--tx);border-radius:999px;padding:6px 11px;text-align:left}
-#flt .fb{font-size:14px;background:transparent;color:var(--ink);padding:7px 13px}
-#flt button[aria-pressed=true]{background:var(--cor);border-color:var(--cor);color:#fff}
-#flt button[aria-pressed=false]{opacity:.65;text-decoration:line-through}
-#flt .fc button.mere{opacity:.5}
-#flt .fg.off .fc{opacity:.4}
+#flt .fl{gap:0;margin:0 -8px -6px}
+#flt .fb{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:50px;padding:0 8px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:16px;text-align:left}
+#flt .fb+.fb{border-top:1px solid var(--ligne2);border-radius:0}
+#flt .fb i{position:relative;width:46px;height:28px;border-radius:14px;background:var(--ligne);flex-shrink:0;transition:background .2s}
+#flt .fb i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+#flt .fb[aria-pressed=true] i{background:var(--cor)}#flt .fb[aria-pressed=true] i::after{transform:translateX(18px)}
+#flt .fb[aria-pressed=false] span{color:var(--note)}
+#flt button:focus-visible{outline:3px solid var(--cor);outline-offset:-2px}
 #bf{white-space:nowrap}
-html[data-theme] #outils #bf{display:inline-flex;align-items:center;width:auto;height:42px;padding:0 16px;font-size:14px;color:var(--gris);background:none;border:0;border-right:1px solid var(--ligne);border-radius:0;margin:0}
+html[data-theme] #outils #bf{display:inline-flex;align-items:center;width:auto;height:42px;padding:0 16px;font-size:15px;font-weight:700;color:var(--ink);background:none;border:0;border-right:1px solid var(--ligne);border-radius:0;margin:0}
 html[data-theme] #outils #bf:hover{color:var(--ink)}
 #bf i{font-style:normal;margin-left:6px;background:var(--cor);color:#fff;border-radius:999px;padding:1px 7px;font-size:11px}
 @media(max-width:759px){#flt{right:12px;left:12px;width:auto;bottom:112px;max-height:calc(100vh - 260px)}}
@@ -97,7 +95,8 @@ flt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
  if(p.indexOf('.')<0&&!n.off)n.cc.forEach(k=>k.off=false);
  applique()});
 $('#bf').onclick=()=>{flt.hidden=!flt.hidden};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!flt.hidden){flt.hidden=true;e.stopPropagation()}},true);
+document.addEventListener('pointerdown',e=>{if(!flt.hidden&&!e.target.closest('#flt,#bf'))flt.hidden=true},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!flt.hidden)flt.hidden=true},true);
 '''
     k = s.index('taille();document.fonts.ready')
     s = s[:k] + js + s[k:]

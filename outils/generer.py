@@ -3,16 +3,16 @@
 Usage : python3 outils/generer.py  (depuis la racine du dépôt). La page taille/ est écrite à la main."""
 import json, html, pathlib, sys, re
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import marque, tableau, graphes, entrees, sources
+import marque, tableau, graphes, entrees, sources, accueil, medias
 R = pathlib.Path(__file__).resolve().parent.parent
 D = json.load(open(R/'data/argent.json', encoding='utf8'))
 e = html.escape
 SRC = D['sources']
 
 CSS = marque.VARS + marque.CSS + marque.themed(tableau.CSS) + marque.themed(graphes.CSS) + marque.themed("""*{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:#222;font:17px/1.5 "Source Serif 4",Georgia,serif}
-a{color:#a8431f}main{max-width:860px;margin:0 auto;padding:0 18px}
+a{color:#a8431f}main{max-width:1040px;margin:0 auto;padding:0 18px}
 .top{display:flex;gap:14px;align-items:center;padding:16px 0 12px}
-h1{font-size:38px;line-height:1.15;margin:44px 0 8px}h2{font-size:22px;margin:40px 0 4px}p.i{color:#545454;margin:4px 0 14px}
+h1{font-size:38px;line-height:1.15;margin:44px 0 8px}h2{font-size:22px;margin:40px 0 4px}p.i{color:#545454;margin:4px 0 14px;max-width:46em}
 .cartes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:28px 0}
 .carte{display:block;background:#fff;border:1px solid #c9c9c9;border-radius:8px;padding:20px;color:#222;text-decoration:none}
 .carte:hover,.carte:focus-visible{border-color:#d85a30;outline:none}.carte h3{margin:0 0 6px;font-size:21px}.carte p{margin:0;color:#545454;font-size:15px}
@@ -28,7 +28,7 @@ h1{font-size:38px;line-height:1.15;margin:44px 0 8px}h2{font-size:22px;margin:40
 .carte.off{opacity:.6}.carte small{font:600 11px Roboto,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--note);display:block;margin-bottom:6px}
 ._ch{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:18px 0 8px}
 ._ch div{background:#fff;border:1px solid #c9c9c9;border-radius:10px;padding:14px 16px}
-._ch b{display:block;font:700 28px/1.1 Georgia,serif;color:#222}._ch span{display:block;font-size:13px;color:#6a6a6a;margin-top:6px;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.35}
+._ch b{display:block;font:700 28px/1.1 "Source Serif 4",Georgia,serif;color:#222}._ch span{display:block;font-size:13px;color:#6a6a6a;margin-top:6px;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.35}
 .sauts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;font:600 13px Roboto,"Helvetica Neue",Arial,sans-serif}
 .sauts a{padding:7px 12px;border:1px solid #c9c9c9;border-radius:999px;color:#545454;text-decoration:none;background:#fff}.sauts a:hover{border-color:#d85a30;color:#a8431f}
 h2{scroll-margin-top:12px}
@@ -39,7 +39,7 @@ HOME_CSS = """
 footer.pied{--pf:#2f2823;--ink:#fff6ea;--gris:#e3d8cb;--note:#b9ab9d;--ligne:#5d5047;--ligne2:#483d35;--carte:#3b322c;--acc:#f19a78;position:relative;margin-top:150px;padding:44px 18px 26px;background:var(--pf);font:14px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--note)}
 html[data-theme=sombre] footer.pied{--pf:#33291f;--ligne:#65574a;--ligne2:#4d4136;--carte:#42362b}
 footer.pied::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:22px;background:var(--pf);-webkit-mask:var(--vg) repeat-x center bottom/88px 22px;mask:var(--vg) repeat-x center bottom/88px 22px;--vg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 22' preserveAspectRatio='none'%3E%3Cpath d='M0 22V11Q22-7 44 11T88 11V22Z'/%3E%3C/svg%3E")}
-.pied-i{position:relative;max-width:824px;margin:0 auto}
+.pied-i{position:relative;max-width:1004px;margin:0 auto}
 .pied-o{position:absolute;right:10px;bottom:calc(100% + 34px);width:104px;height:114px;z-index:-1;overflow:hidden}.pied-o svg{display:block;width:104px;height:auto}
 footer.pied :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .pied-g{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:26px 48px}
@@ -51,26 +51,8 @@ footer.pied :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .pied-b{margin:26px 0 0;padding-top:16px;border-top:1px solid var(--ligne2);font-size:13px}
 @media(max-width:820px){.pied-g{grid-template-columns:1fr 1fr}}@media(max-width:520px){.pied-g{grid-template-columns:1fr}}
 
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;margin:26px 0 8px}
-.hero h1{font-size:clamp(34px,5.2vw,56px);line-height:1.05;margin:0 0 14px;letter-spacing:-.01em}
-.hero .lead{font-size:19px;line-height:1.5;color:var(--tx);margin:0 0 22px;max-width:30em}
-.cta{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-block;background:var(--cor);color:#fff;text-decoration:none;font:700 15px Roboto,"Helvetica Neue",Arial,sans-serif;padding:12px 20px;border-radius:999px;border:1px solid var(--cor)}
-.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ligne)}.btn.ghost:hover{border-color:var(--cor);color:var(--acc)}
-.hero-v{display:grid;place-items:center}.hero-pieuvre{width:100%;max-width:400px;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.18))}
-.hero-pieuvre .t{transform-box:fill-box;transform-origin:50% 0;animation:balance 5s ease-in-out infinite}
-.hero-pieuvre .t1,.hero-pieuvre .t3,.hero-pieuvre .t5,.hero-pieuvre .t7{animation-delay:-2.5s;animation-direction:reverse}
-.hero-pieuvre .t2,.hero-pieuvre .t4{animation-delay:-1.2s}
-@keyframes balance{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-@media(prefers-reduced-motion:reduce){.hero-pieuvre .t{animation:none}}
-.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 12px}
-.chiffres a{display:block;text-decoration:none;color:var(--ink);background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:18px 20px}
-.chiffres a:hover{border-color:var(--cor)}
-.chiffres b{display:block;font:700 clamp(28px,4vw,40px)/1.05 "Source Serif 4",Georgia,serif;color:var(--acc);white-space:nowrap}
-.chiffres span{display:block;margin-top:6px;font:14px/1.35 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--note)}
-@media(max-width:820px){.hero{grid-template-columns:1fr}.hero-v{order:-1}.hero-pieuvre{max-width:260px}.chiffres{grid-template-columns:1fr}.chiffres a{display:flex;align-items:baseline;gap:14px}.chiffres span{margin:0}}
 """
-CSS += HOME_CSS + sources.CSS
+CSS += HOME_CSS + sources.CSS + accueil.CSS + medias.CSS
 def sources_de(corps):
     vus = {}
     for u, t in re.findall(r'<a href="(https?://[^"]+)" rel="noopener">(.*?)</a>', corps):
@@ -98,7 +80,7 @@ def page(titre, desc, corps, prefixe, canon, actif=""):
 <meta property="og:url" content="https://etattentaculaire.lhumain.info/{canon}"><meta property="og:locale" content="fr_FR"><meta property="og:image" content="https://etattentaculaire.lhumain.info/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://etattentaculaire.lhumain.info/{canon}">
 {marque.hreflang(canon)}
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23d85a30%27/%3E%3Ccircle cx=%2711%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2721%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3C/svg%3E"><style>{CSS}</style></head><body><main>
+<link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23d85a30%27/%3E%3Ccircle cx=%2711%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2721%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3C/svg%3E"><style>{CSS}</style></head><body><main>
 <header class="top">{marque.bloc(prefixe)}{marque.bouton_menu()}</header><div class="vague" aria-hidden="true"></div>
 {corps}
 </main>
@@ -123,33 +105,9 @@ HERO = ('<svg class="hero-pieuvre" viewBox="-220 -140 440 360" aria-hidden="true
  '<path d="M-64-84C-40-108 0-112 22-104" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/>'
  '<g fill="#fff"><ellipse cx="-36" cy="14" rx="22" ry="25"/><ellipse cx="36" cy="14" rx="22" ry="25"/></g><g fill="#2d2d2d"><circle cx="-34" cy="18" r="10"/><circle cx="38" cy="18" r="10"/></g>'
  '<path d="M-62-14L-14-4M62-14L14-4" stroke="#8a3512" stroke-width="7" stroke-linecap="round"/></svg>')
-home = f"""<section class="hero">
-<div class="hero-t"><h1>Combien coûte l’État ?</h1>
-<p class="lead">L’organigramme de tout ce qui le compose, les médias qu’il finance, et ce que tout cela coûte. Des données publiques, avec la source et l’année de chaque chiffre.</p>
-<div class="cta"><a class="btn" href="taille/">Voir la taille</a><a class="btn ghost" href="cout/">Voir le coût</a></div></div>
-<div class="hero-v">{HERO}</div>
-</section>
-<section class="chiffres" aria-label="Quelques chiffres">
-<a href="cout/#fonctions"><b>{_fr(_co["par_jour_eur"],1)} €</b><span>par habitant et par jour</span></a>
-<a href="cout/#europe"><b>{_fr(_co["part_pib"],1)} %</b><span>du PIB en dépenses publiques</span></a>
-<a href="cout/#fonctions"><b>{_fr(_co["depenses_meur"]/1000,0)} Md€</b><span>de dépenses en {e(_co["annee"])}</span></a>
-</section>
-{entrees.HTML}
-"""
-
-# Médias
-med = ['<h1>Médias d’État</h1><p class="i">Organismes financés sur fonds publics, français et supranationaux, et presse financée. Cette page décrit qui ils sont ; tous les montants, avec l’année et la source, sont dans <a href="../cout/#medias">l’onglet Coût</a>.</p>',
-       '<a class="carte focus" href="pieuvre/" style="margin:18px 0 6px"><small>Vue interactive</small><h3>La pieuvre des médias</h3><p>Les médias de l’État en tentacules : médias d’État, médias supranationaux, presse financée. Trois filtres permettent de n’afficher que l’une ou l’autre de ces familles.</p><span>Ouvrir la pieuvre →</span></a>']
-INTROS = {'fr': 'Les sociétés et organismes de l’audiovisuel public français.', 'arte': 'Groupement franco-allemand, financé à parts égales par la France et l’Allemagne.', 'ue': 'Médias et projets soutenus par la Commission européenne.'}
-for g in D['groupes']:
-    med.append(f'<h2>{e(g["titre"])}</h2><p class="i">{e(INTROS.get(g["id"], ""))}</p>')
-    for l in g['lignes']:
-        if l.get('enveloppe') or l['nom'].startswith('Versement') or l['nom'].startswith('Ressources propres'): continue
-        med.append(f'<div class="fiche"><h3>{e(l["nom"])}</h3>'
-                   + (f'<p>{e(l["medias"])}</p>' if l.get('medias') else '')
-                   + '</div>')
-med.append('<h2>Presse financée</h2><p class="i">Des titres de presse reçoivent des financements publics individuels du ministère de la Culture. La liste des titres, les types d’aide et les montants sont dans <a href="../cout/#presse">l’onglet Coût</a>.</p>')
-med.append('<p class="avert">Pour la structure de ces organismes (chaînes, antennes, conseil d’administration, nominations), voir <a href="../taille/">l’organigramme</a>. Tous les prix : <a href="../cout/#medias">l’onglet Coût</a>.</p>')
+_t = (R/'taille/index.html').read_text(encoding='utf8'); _i = _t.index('const TREE = ') + 13
+ARBRE = json.loads(_t[_i:_t.index('];\nconst SOURCES') + 1])
+home = accueil.corps(HERO, _co, json.loads((R/'data/presse.json').read_text(encoding='utf8')), ARBRE)
 
 # Argent
 arg = ['<h1>Dépenses de l’État</h1><p class="i">Par organisme, en millions d’euros, avec la source et l’année de chaque chiffre. Périmètre actuel : les médias de l’État et les subventions. Le budget par ministère suivra.</p>',
@@ -295,7 +253,7 @@ sous_f = acc('sousfonctions', 'Le détail : les vingt plus gros postes', f'sous-
   f'<p class="i">Les fonctions se décomposent en sous-fonctions. Voici les vingt plus importantes, tous niveaux d’administration confondus. Source : {lien(cs["cofog"], "Eurostat, gov_10a_exp")}.</p>'
   + graphes.barres([(SF.get(l['code'], l['code']), l['meur'], md(l['meur']), l['code']) for l in SFD['lignes']]))
 a_fonc = acc('fonctions', 'Où va l’argent, par fonction', f'Protection sociale {fr(fonc_rows[0]["meur"]/tf*100,1)} %, santé et enseignement ensuite', 
-  cout[4] + sous_f + f'<p class="i" style="margin-top:18px">Classification internationale des fonctions des administrations publiques (COFOG), {e(af)}. Passe la souris sur une fonction pour voir ce qu’elle recouvre.</p>' + fonc_tab + cout[6].replace('<p class="i">', '<p class="i">', 1), True)
+  cout[4] + sous_f + f'<p class="i" style="margin-top:18px">Classification internationale des fonctions des administrations publiques (COFOG), {e(af)}. Le « i » à côté de chaque fonction indique ce qu’elle recouvre.</p>' + fonc_tab + cout[6].replace('<p class="i">', '<p class="i">', 1), True)
 
 # nature de la dépense
 NA = CO['nature']
@@ -363,7 +321,7 @@ cout_final = [cout[0].replace('Ce sont des dépenses, pas des impôts : la diff�
 def ecrire(chemin, contenu):
     p = R/chemin; p.parent.mkdir(exist_ok=True); p.write_text(contenu, encoding='utf8')
 ecrire('index.html', page('L’État tentaculaire','Taille de l’État, médias de l’État et argent dépensé : un projet de L’humain.', home, '', ''))
-ecrire('medias/index.html', page('Médias d’État · État tentaculaire','Audiovisuel public français et médias européens subventionnés, avec montants, années et sources.', ''.join(med), '../', 'medias/', 'medias'))
+ecrire('medias/index.html', page('Médias d’État · État tentaculaire','Les médias financés sur fonds publics : audiovisuel public français, médias supranationaux, presse.', medias.corps(ARBRE, PR, propre), '../', 'medias/', 'medias'))
 ecrire('cout/index.html', page('Coût de l’État · État tentaculaire','Ce que coûtent les administrations publiques : par habitant, par jour, par fonction, comparé à l’Europe.', ''.join(cout_final), '../', 'cout/', 'cout'))
 ecrire('sources/index.html', page('Sources · État tentaculaire','Toutes les sources du site : ce que chacune contient et à quoi elle sert.', sources.corps(sources_de(''.join(cout_final)) + sources_taille(), datefr(CO['sources']['collecte'])), '../', 'sources/'))
 ecrire('argent/index.html', '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Dépenses de l’État · État tentaculaire</title><meta http-equiv="refresh" content="0;url=../cout/#organismes"><link rel="canonical" href="https://etattentaculaire.lhumain.info/cout/"><meta name="robots" content="noindex"></head><body><p>Les dépenses sont maintenant dans l’onglet <a href="../cout/#organismes">Coût</a>.</p></body></html>')

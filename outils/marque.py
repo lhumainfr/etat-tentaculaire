@@ -48,7 +48,8 @@ def themed(css):
 _i = CSS.index('#et-intro{')
 CSS = themed(CSS[:_i]) + CSS[_i:]
 
-VARS = '''html[data-theme=clair],:root{color-scheme:light;--fond:#f6f1ea;--carte:#fffdf9;--ink:#2a2420;--gris:#5c524a;--note:#7a6f66;--ligne:#d6cbbf;--ligne2:#e8dfd4;--soft:#ebe3d8;--acc:#a8431f;--cor:#d85a30;--env:#f6ece4;--tx:#4a413a;--corail:#d85a30;--corail-f:#99431d}
+VARS = '''@font-face{font-family:"Source Serif 4";font-weight:400 700;font-display:swap;src:url(/fonts/source-serif-4.woff2) format("woff2")}@font-face{font-family:Roboto;font-weight:400 700;font-display:swap;src:url(/fonts/roboto.woff2) format("woff2")}
+html[data-theme=clair],:root{color-scheme:light;--fond:#f6f1ea;--carte:#fffdf9;--ink:#2a2420;--gris:#5c524a;--note:#7a6f66;--ligne:#d6cbbf;--ligne2:#e8dfd4;--soft:#ebe3d8;--acc:#a8431f;--cor:#d85a30;--env:#f6ece4;--tx:#4a413a;--corail:#d85a30;--corail-f:#99431d}
 html[data-theme=sombre]{color-scheme:dark;--fond:#15110e;--carte:#211a16;--ink:#f3ece4;--gris:#b5a89c;--note:#968a7f;--ligne:#3b312a;--ligne2:#2e2621;--soft:#2c2420;--acc:#f08a63;--cor:#ee7a52;--env:#2a201b;--tx:#d9cfc5;--corail:#ee7a52;--corail-f:#c9552b}
 .marque-ico:hover{animation:etBalance 1s ease}
 .vague{height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12' viewBox='0 0 48 12'%3E%3Cpath d='M0 6q6-7 12 0t12 0 12 0 12 0' fill='none' stroke='%23d85a30' stroke-width='1.6' stroke-opacity='.75' stroke-linecap='round'/%3E%3Ccircle cx='6' cy='9.2' r='1' fill='%23d85a30' fill-opacity='.5'/%3E%3Ccircle cx='30' cy='9.2' r='1' fill='%23d85a30' fill-opacity='.5'/%3E%3C/svg%3E") repeat-x left center}
@@ -83,7 +84,7 @@ dialog.menu[open]{display:flex;flex-direction:column}
 .seg>*:hover{color:var(--ink)}.seg>:is([aria-pressed=true],[aria-current]){background:var(--carte);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 html[data-theme=sombre] .seg>:is([aria-pressed=true],[aria-current]){background:#51443a}
 .news-o{display:inline-flex;align-items:center;gap:10px;height:42px;margin:0 auto;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:var(--fond);font:600 14px/1 Roboto,"Helvetica Neue",Arial,sans-serif;cursor:pointer;transition:background .2s}
-.news-o:hover{background:var(--acc)}.news-o svg{width:19px;height:19px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.news-o:hover svg{transform:rotate(-8deg) scale(1.1)}
+.news-o svg{width:19px;height:19px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}@media(hover:hover){.news-o:hover{background:var(--acc)}.news-o:hover svg{transform:rotate(-8deg) scale(1.1)}}
 .menu .news-o+div{margin-left:0}
 dialog.news{width:440px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:22px;overflow:auto;background:var(--carte);color:var(--ink)}
 dialog.news::backdrop{background:rgba(20,15,12,.66)}
@@ -102,14 +103,17 @@ dialog.news[open]{animation:newsIn .4s cubic-bezier(.2,.8,.2,1)}dialog.news[open
 @media(max-width:600px){.menu-o,.menu-x{height:40px;padding:0 14px;font-size:14px;gap:8px}}
 @media(max-width:480px){.menu-o{width:40px;padding:0;justify-content:center}.menu-o span{display:none}}
 @media(prefers-reduced-motion:reduce){.menu .bloc{animation:none!important;transition:none}}
+@media(max-height:560px) and (min-width:560px){dialog.news{width:660px}.news-c{display:grid;grid-template-columns:200px 1fr}.news-v>svg{position:absolute;inset:0;height:100%}.news-b{padding:26px 26px 24px;align-self:center}.news-b h2{padding-right:40px;font-size:24px}
+.menu-h,.menu-b{padding:8px 16px}.menu-p{flex-direction:row}.menu .bloc>svg{left:0;right:auto;width:100%;top:6%;height:calc(94% - 50px)}.menu .bloc b{white-space:nowrap;right:auto;left:16px;bottom:14px;font-size:clamp(19px,2.9vw,26px)}.menu .bloc i{display:none}
+.menu-b{flex-wrap:nowrap;gap:12px}.menu-b>div>span{display:none}.news-o{order:0;flex:0 1 auto;margin:0 auto}}
 '''
 def hreflang(chemin):
     b = 'https://etattentaculaire.lhumain.info/'
     return f'<link rel="alternate" hreflang="fr" href="{b}{chemin}"><link rel="alternate" hreflang="en" href="{b}en/{chemin}">'
 ICONE_LETTRE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>'
 # Fenêtre d'inscription : même texte et même lien que sur Europae Filius
-NEWS = ('<dialog class="news" id="news" aria-labelledby="news-t"><div class="news-c"><div class="news-v">' + entrees.LETTRE + '<button type="button" class="news-x" aria-label="Fermer">'
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>'
+NEWS = ('<dialog class="news" id="news" aria-labelledby="news-t"><div class="news-c"><div class="news-v">' + entrees.LETTRE + '</div><button type="button" class="news-x" aria-label="Fermer">'
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'
         '<div class="news-b"><h2 id="news-t">Recevez L’humain par e-mail</h2><p>Ce site est proposé par L’humain, journal indépendant 100 % numérique. Inscrivez-vous pour recevoir les prochains articles.</p>'
         '<a href="https://www.lhumain.info/subscribe" target="_blank" rel="noopener" autofocus>S’inscrire</a></div></div></dialog>')
 def bouton_menu():

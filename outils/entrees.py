@@ -87,13 +87,14 @@ def _cout():
             y = 246 - i*19
             piles += (f'<g class="piece" style="--k:{i};--p:{p}"><rect x="{x+(4 if i%3==1 else 0)}" y="{y}" width="72" height="17" rx="7" fill="{CREME if i%2==0 else "#fbdca6"}"/>'
                       f'<path d="M{x+(4 if i%3==1 else 0)+14} {y+5}v7M{x+(4 if i%3==1 else 0)+26} {y+5}v7M{x+(4 if i%3==1 else 0)+38} {y+5}v7M{x+(4 if i%3==1 else 0)+50} {y+5}v7" stroke="{ENCRE}" stroke-opacity=".3" stroke-width="2.5" stroke-linecap="round"/></g>')
-    bras = tentacule([((420, 20), (340, 10), (270, 20), (214, 44)), ((214, 44), (160, 68), (150, 142), (96, 138)), ((96, 138), (52, 134), (44, 84), (72, 64))], 50, 9, CORAIL, CLAIR, -1, debut=.05)
+    bras = tentacule([((980, 70), (760, 74), (600, 34), (420, 20)), ((420, 20), (340, 10), (270, 20), (214, 44)), ((214, 44), (160, 68), (150, 142), (96, 138)), ((96, 138), (52, 134), (44, 84), (72, 64))], 108, 9, CORAIL, CLAIR, -1, debut=.02)
     piece = (f'<circle cx="104" cy="88" r="37" fill="{CREME}"/><circle cx="104" cy="88" r="29" fill="none" stroke="{ENCRE}" stroke-opacity=".25" stroke-width="3"/>'
              f'<path d="M117 74a17 17 0 1 0 0 28M82 84h24M82 92h22" fill="none" stroke="{ENCRE}" stroke-width="6" stroke-linecap="round"/>')
     return _svg(piles + f'<g class="prise">{piece}{bras}</g>')
 
 FLECHE = '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>'
 LETTRE = _lettre()
+PETITE = _medias()
 _IMG = {'taille': _taille(), 'medias': _medias(), 'cout': _cout()}
 def blocs(prefixe='', actif=''):
     return ''.join(f'<a class="bloc b-{k}" href="{prefixe}{k}/"{" aria-current=" + chr(34) + "page" + chr(34) if k == actif else ""}>{_IMG[k]}<b>{t}</b>{FLECHE}</a>'
