@@ -3,7 +3,7 @@
 Usage : python3 outils/generer.py  (depuis la racine du dépôt). La page taille/ est écrite à la main."""
 import json, html, pathlib, sys, re
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import marque, tableau, graphes, entrees
+import marque, tableau, graphes, entrees, sources
 R = pathlib.Path(__file__).resolve().parent.parent
 D = json.load(open(R/'data/argent.json', encoding='utf8'))
 e = html.escape
@@ -42,12 +42,11 @@ footer.pied::before{content:"";position:absolute;left:0;right:0;bottom:calc(100%
 .pied-i{position:relative;max-width:824px;margin:0 auto}
 .pied-o{position:absolute;right:10px;bottom:calc(100% + 34px);width:104px;height:114px;z-index:-1;overflow:hidden}.pied-o svg{display:block;width:104px;height:auto}
 footer.pied :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.pied-g{display:grid;grid-template-columns:1.3fr .8fr 1.3fr 1fr;gap:26px}
+.pied-g{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:26px 48px}
 .pied b{display:block;color:var(--ink);font:700 12px Roboto,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
 .pied p{margin:0 0 8px}.pied a{display:block;color:var(--gris);text-decoration:none;padding:2px 0}.pied a:hover{color:var(--acc);text-decoration:underline}
 .pied .journal-socials{display:flex;gap:6px;margin:4px 0 8px}.pied .journal-socials a{display:inline-flex;padding:0}
-.pied-s{margin-top:22px;border-top:1px solid var(--ligne2)}.pied-s summary{cursor:pointer;padding:12px 0;font-size:13px;color:var(--note)}.pied-s summary:hover{color:var(--acc)}
-.pied-s[open]+.pied-b{margin-top:14px}.pied-s div{columns:2;column-gap:34px;padding-bottom:10px}.pied-s section{break-inside:avoid-column;margin-bottom:16px}.pied-s a{font-size:13px;line-height:1.4;padding:4px 0;overflow-wrap:anywhere}
+.pied-b{margin-top:14px}.pied-s div{columns:2;column-gap:34px;padding-bottom:10px}.pied-s section{break-inside:avoid-column;margin-bottom:16px}.pied-s a{font-size:13px;line-height:1.4;padding:4px 0;overflow-wrap:anywhere}
 @media(max-width:820px){.pied-s div{columns:1}}
 .pied-b{margin:26px 0 0;padding-top:16px;border-top:1px solid var(--ligne2);font-size:13px}
 @media(max-width:820px){.pied-g{grid-template-columns:1fr 1fr}}@media(max-width:520px){.pied-g{grid-template-columns:1fr}}
@@ -71,7 +70,7 @@ footer.pied :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .chiffres span{display:block;margin-top:6px;font:14px/1.35 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--note)}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.hero-v{order:-1}.hero-pieuvre{max-width:260px}.chiffres{grid-template-columns:1fr}.chiffres a{display:flex;align-items:baseline;gap:14px}.chiffres span{margin:0}}
 """
-CSS += HOME_CSS
+CSS += HOME_CSS + sources.CSS
 def sources_de(corps):
     vus = {}
     for u, t in re.findall(r'<a href="(https?://[^"]+)" rel="noopener">(.*?)</a>', corps):
@@ -82,32 +81,13 @@ def sources_taille():
     t = (R/'taille/index.html').read_text(encoding='utf8'); i = t.index('const SOURCES = ') + 16
     return [(u, n) for n, u in json.loads(t[i:t.index('];', i) + 1])]
 
-JEUX = {'gov_10a_main': 'dépenses et recettes publiques', 'nama_10_gdp': 'produit intérieur brut', 'demo_pjan': 'population',
-        'gov_10a_exp': 'dépenses publiques par fonction', 'gov_10dd_edpt1': 'dette publique'}
-def nom_source(t):
-    code = t.replace('Eurostat, ', '')
-    return f'Eurostat, {JEUX[code]} ({code})' if code in JEUX else t
-
-def bloc_sources(corps):
-    """Toutes les sources du site, repliées dans le pied de page de Coût (seul endroit où elles sont listées)."""
-    vus, out, nb = set(), '', 0
-    for titre, liste in (('Coût', sources_de(corps)), ('Taille et médias', sources_taille())):
-        neuf = []
-        for u, t in liste:
-            t = nom_source(html.unescape(t))
-            if u in vus or t in vus: continue
-            vus |= {u, t}; neuf.append((u, t)); nb += 1
-        if neuf: out += f'<section><b>{titre}</b>' + ''.join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>' for u, t in neuf) + '</section>'
-    return f'<details class="pied-s" id="sources"><summary>Sources ({nb})</summary><div>{out}</div></details>'
-
-def pied(p, sources=''):
+def pied(p):
     maj = datefr(CO['sources']['collecte']) if 'CO' in globals() else ''
     return f'''<footer class="pied"><div class="pied-i"><div class="pied-o" aria-hidden="true">{entrees.TETE}</div><div class="pied-g">
 <div><b>État tentaculaire</b><p>Combien coûte l’État ? Sa taille, ses médias et son coût, à partir de données publiques.</p></div>
-<div><b>Explorer</b><a href="{p}taille/">Taille de l’État</a><a href="{p}medias/">Médias d’État</a><a href="{p}cout/">Coût de l’État</a></div>
-<div><b>Données</b><p>Eurostat, ministère de la Culture, data.gouv.fr, budget de l’État. Chaque chiffre a sa source et son année.</p><a href="https://github.com/lhumainfr/etat-tentaculaire" target="_blank" rel="noopener">Données et code sur GitHub</a></div>
+<div><b>Explorer</b><a href="{p}taille/">Taille de l’État</a><a href="{p}medias/">Médias d’État</a><a href="{p}cout/">Coût de l’État</a><a href="{p}sources/" id="sources">Sources</a></div>
 <div><b>Proposé par L’humain</b><p>Journal indépendant, numérique.</p><span class="journal-socials">{marque.SOCIALS}</span><a href="https://www.lhumain.info" target="_blank" rel="noopener">www.lhumain.info</a></div>
-</div>{sources}<div class="pied-b">Projet en construction : les données sont corrigées au fur et à mesure.{f" Dernière collecte : {maj}." if maj else ""}</div></div></footer>'''
+</div><div class="pied-b">Projet en construction : les données sont corrigées au fur et à mesure.{f" Dernière collecte : {maj}." if maj else ""}</div></div></footer>'''
 
 def page(titre, desc, corps, prefixe, canon, actif=""):
     return f"""<!DOCTYPE html>
@@ -122,7 +102,7 @@ def page(titre, desc, corps, prefixe, canon, actif=""):
 <header class="top">{marque.bloc(prefixe)}{marque.bouton_menu()}</header><div class="vague" aria-hidden="true"></div>
 {corps}
 </main>
-{pied(prefixe, bloc_sources(corps) if actif == 'cout' else '')}{marque.menu(prefixe, actif, canon)}{accordeon.JS}{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
+{pied(prefixe)}{marque.menu(prefixe, actif, canon)}{accordeon.JS}{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
 
 def src(k):
     t,u = SRC[k]; return f'<a href="{e(u)}" rel="noopener">{e(t)}</a>'
@@ -385,6 +365,7 @@ def ecrire(chemin, contenu):
 ecrire('index.html', page('L’État tentaculaire','Taille de l’État, médias de l’État et argent dépensé : un projet de L’humain.', home, '', ''))
 ecrire('medias/index.html', page('Médias d’État · État tentaculaire','Audiovisuel public français et médias européens subventionnés, avec montants, années et sources.', ''.join(med), '../', 'medias/', 'medias'))
 ecrire('cout/index.html', page('Coût de l’État · État tentaculaire','Ce que coûtent les administrations publiques : par habitant, par jour, par fonction, comparé à l’Europe.', ''.join(cout_final), '../', 'cout/', 'cout'))
+ecrire('sources/index.html', page('Sources · État tentaculaire','Toutes les sources du site : ce que chacune contient et à quoi elle sert.', sources.corps(sources_de(''.join(cout_final)) + sources_taille(), datefr(CO['sources']['collecte'])), '../', 'sources/'))
 ecrire('argent/index.html', '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Dépenses de l’État · État tentaculaire</title><meta http-equiv="refresh" content="0;url=../cout/#organismes"><link rel="canonical" href="https://etattentaculaire.lhumain.info/cout/"><meta name="robots" content="noindex"></head><body><p>Les dépenses sont maintenant dans l’onglet <a href="../cout/#organismes">Coût</a>.</p></body></html>')
 
 import taille_marque
