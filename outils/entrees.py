@@ -34,6 +34,16 @@ TETE = (f'<svg viewBox="-108 -132 216 240"><path d="{CORPS}" fill="{CORAIL}"/><p
         f'<g fill="#fff"><ellipse cx="-36" cy="-8" rx="22" ry="25"/><ellipse cx="36" cy="-8" rx="22" ry="25"/></g><g fill="{ENCRE}"><circle cx="-36" cy="2" r="10"/><circle cx="36" cy="2" r="10"/></g>'
         '<path d="M-62-36L-14-26M62-36L14-26" stroke="#8a3512" stroke-width="7" stroke-linecap="round"/></svg>')
 
+def _lettre():
+    # fenêtre d'inscription : la pieuvre tend une enveloppe
+    bras = tentacule([((150, 150), (190, 196), (236, 190), (252, 150)), ((252, 150), (262, 124), (290, 122), (300, 140))], 34, 9, CREME, CLAIR, -1, debut=.12)
+    dos = tentacule([((66, 150), (40, 186), (6, 190), (-30, 168))], 32, 14, CREME, CLAIR, 1, debut=.2)
+    env = (f'<g class="env"><rect x="222" y="44" width="136" height="92" rx="10" fill="#fff"/><path d="M226 52l64 50 64-50" fill="none" stroke="{ENCRE}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+           f'<rect x="222" y="44" width="136" height="92" rx="10" fill="none" stroke="{ENCRE}" stroke-width="6"/>{bras}</g>')
+    tete = (f'<g transform="translate(108 112) scale(.68)"><path d="{CORPS}" fill="{CREME}"/><g fill="{ENCRE}"><ellipse cx="-30" cy="10" rx="20" ry="24"/><ellipse cx="42" cy="10" rx="20" ry="24"/></g>'
+            f'<g fill="{CREME}"><circle cx="-22" cy="4" r="8"/><circle cx="50" cy="4" r="8"/></g></g>')
+    return f'<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{dos}<g transform="translate(-14 12)">{env}</g>{tete}</svg>'
+
 def _svg(corps): return f'<svg viewBox="0 0 300 280" aria-hidden="true">{corps}</svg>'
 
 def _taille():
@@ -83,6 +93,7 @@ def _cout():
     return _svg(piles + f'<g class="prise">{piece}{bras}</g>')
 
 FLECHE = '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>'
+LETTRE = _lettre()
 _IMG = {'taille': _taille(), 'medias': _medias(), 'cout': _cout()}
 def blocs(prefixe='', actif=''):
     return ''.join(f'<a class="bloc b-{k}" href="{prefixe}{k}/"{" aria-current=" + chr(34) + "page" + chr(34) if k == actif else ""}>{_IMG[k]}<b>{t}</b>{FLECHE}</a>'

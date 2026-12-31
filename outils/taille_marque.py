@@ -46,7 +46,7 @@ h = h.replace('<head>', '<head>'+marque.HEAD_JS.replace('<script>','<script id="
 h = h.replace('<html lang="fr">','<html lang="fr" data-theme="clair">',1)
 for ident in ('toggle','splash','srcx'):
     h = re.sub(r'<script id="%s">.*?</script>' % ident, '', h, flags=re.S)
-h = re.sub(r'<dialog class="menu".*?</dialog>', '', h, flags=re.S)
+h = re.sub(r'<dialog class="(?:menu|news)".*?</dialog>', '', h, flags=re.S)
 h = h.replace('</body>', marque.menu('../','taille','taille/')+marque.TOGGLE_JS.replace('<script>','<script id="toggle">',1)+marque.SPLASH.replace('<script>','<script id="splash">',1)+'</body>', 1)
 
 # 4. Le dessin laisse la place exacte de la barre du haut

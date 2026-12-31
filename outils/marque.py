@@ -57,6 +57,7 @@ HEAD_JS = '''<script>(function(){try{var q=new URLSearchParams(location.search).
 TOGGLE_JS = '''<script>(function(){var h=document.documentElement;function maj(){document.querySelectorAll('[data-th]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.th===h.dataset.theme))})}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-th]');if(!b)return;h.dataset.theme=b.dataset.th;try{localStorage.etTheme=b.dataset.th}catch(x){}maj()});maj();
 var m=document.getElementById('menu'),o=document.getElementById('menu-o');o.onclick=function(){m.showModal();o.setAttribute('aria-expanded','true')};m.querySelector('.menu-x').onclick=function(){m.close()};m.addEventListener('close',function(){o.setAttribute('aria-expanded','false')});
+var n=document.getElementById('news');m.querySelector('.news-o').onclick=function(){n.showModal()};n.addEventListener('click',function(e){if(e.target===n||e.target.closest('.news-x,a'))n.close()});
 addEventListener('keydown',function(e){if(m.open)e.stopPropagation()},true);addEventListener('pageshow',function(e){if(e.persisted&&m.open)m.close()})})()</script>'''
 
 # ---------- Menu pleine page : trois panneaux, puis Apparence et Langue à part, en bas ----------
@@ -81,7 +82,22 @@ dialog.menu[open]{display:flex;flex-direction:column}
 .seg>*{display:block;padding:10px 16px;border:0;border-radius:999px;background:none;color:var(--gris);font:600 14px/1 Roboto,"Helvetica Neue",Arial,sans-serif;text-decoration:none;cursor:pointer}
 .seg>*:hover{color:var(--ink)}.seg>:is([aria-pressed=true],[aria-current]){background:var(--carte);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 html[data-theme=sombre] .seg>:is([aria-pressed=true],[aria-current]){background:#51443a}
-@media(max-width:820px){.menu-h{padding:10px 12px}.menu-p{flex-direction:column}.menu .bloc>svg{left:auto;right:-6px;top:8px;width:58%;height:calc(100% - 16px)}.menu .bloc b{left:20px;bottom:18px;right:auto;white-space:nowrap;font-size:clamp(21px,6.2vw,34px)}.menu .bloc i{display:none}
+.news-o{display:inline-flex;align-items:center;gap:10px;height:42px;margin:0 auto;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:var(--fond);font:600 14px/1 Roboto,"Helvetica Neue",Arial,sans-serif;cursor:pointer;transition:background .2s}
+.news-o:hover{background:var(--acc)}.news-o svg{width:19px;height:19px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.news-o:hover svg{transform:rotate(-8deg) scale(1.1)}
+.menu .news-o+div{margin-left:0}
+dialog.news{width:440px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:22px;overflow:auto;background:var(--carte);color:var(--ink)}
+dialog.news::backdrop{background:rgba(20,15,12,.66)}
+dialog.news[open]{animation:newsIn .4s cubic-bezier(.2,.8,.2,1)}dialog.news[open] .env{animation:newsEnv .7s .1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes newsIn{from{opacity:0;transform:translateY(24px)}}@keyframes newsEnv{from{transform:translate(-60px,40px) rotate(-10deg)}}
+.news-v{position:relative;background:#d85a30;overflow:hidden}.news-v>svg{display:block;width:100%;height:auto}
+.news-x{position:absolute;top:12px;right:12px;width:40px;height:40px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#2a2420;color:#fff6ea;cursor:pointer}.news-x:hover{background:#000}.news-x svg{width:17px;height:17px}
+.news-b{padding:24px 26px 26px}.news-b h2{margin:0 0 8px;padding:0;border:0;font:700 27px/1.15 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;color:var(--ink)}
+.news-b p{margin:0 0 20px;font:16px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--gris)}
+.news-b a{display:flex;align-items:center;justify-content:center;height:50px;border-radius:999px;background:var(--ink);color:var(--fond);font:700 16px/1 Roboto,"Helvetica Neue",Arial,sans-serif;text-decoration:none}.news-b a:hover{background:var(--acc)}
+:is(.news-o,.news-x,.news-b a):focus-visible{outline:3px solid var(--cor);outline-offset:3px}.news-x:focus-visible{outline-color:#fff}
+@media(prefers-reduced-motion:reduce){dialog.news[open],dialog.news[open] .env{animation:none}}
+@media(max-width:820px){.menu-b{flex-wrap:wrap}.news-o{order:-1;flex:1 0 100%;justify-content:center}}
+@media(max-width:820px){.menu-h{padding:10px 12px}.menu-p{flex-direction:column}.menu .bloc>svg{left:auto;right:-6px;top:8px;width:54%;height:calc(100% - 16px)}.menu .bloc b{left:20px;bottom:18px;right:auto;white-space:nowrap;font-size:clamp(21px,6.2vw,34px)}.menu .bloc i{display:none}
 .menu-b{padding:12px;justify-content:space-between;gap:8px}.menu-b>div{flex-direction:column;align-items:flex-start;gap:7px}.menu-b>div>span{font-size:12px;padding-left:4px}.seg>*{padding:10px 12px;font-size:13px}}
 @media(max-width:600px){.menu-o,.menu-x{height:40px;padding:0 14px;font-size:14px;gap:8px}}
 @media(max-width:480px){.menu-o{width:40px;padding:0;justify-content:center}.menu-o span{display:none}}
@@ -90,6 +106,12 @@ html[data-theme=sombre] .seg>:is([aria-pressed=true],[aria-current]){background:
 def hreflang(chemin):
     b = 'https://etattentaculaire.lhumain.info/'
     return f'<link rel="alternate" hreflang="fr" href="{b}{chemin}"><link rel="alternate" hreflang="en" href="{b}en/{chemin}">'
+ICONE_LETTRE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>'
+# Fenêtre d'inscription : même texte et même lien que sur Europae Filius
+NEWS = ('<dialog class="news" id="news" aria-labelledby="news-t"><div class="news-c"><div class="news-v">' + entrees.LETTRE + '<button type="button" class="news-x" aria-label="Fermer">'
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>'
+        '<div class="news-b"><h2 id="news-t">Recevez L’humain par e-mail</h2><p>Ce site est proposé par L’humain, journal indépendant 100 % numérique. Inscrivez-vous pour recevoir les prochains articles.</p>'
+        '<a href="https://www.lhumain.info/subscribe" target="_blank" rel="noopener" autofocus>S’inscrire</a></div></div></dialog>')
 def bouton_menu():
     return ('<button type="button" class="menu-o" id="menu-o" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">'
             '<path d="M3 9q3-3.5 6 0t6 0 6 0"/><path d="M3 16q3-3.5 6 0t6 0 6 0"/></svg><span>Menu</span></button>')
@@ -104,5 +126,6 @@ def menu(prefixe, actif, chemin):
             '<button type="button" class="menu-x" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Fermer</button></div>'
             f'<nav class="menu-p" aria-label="Sections du site">{entrees.blocs(prefixe, actif)}</nav>'
             '<div class="menu-b"><div><span id="menu-a">Apparence</span><div class="seg" role="group" aria-labelledby="menu-a"><button type="button" data-th="clair">Clair</button><button type="button" data-th="sombre">Sombre</button></div></div>'
-            f'<div><span id="menu-l">Langue</span>{langues((prefixe or "./") + chemin, prefixe + "en/" + chemin, "fr")}</div></div></dialog>')
+            f'<button type="button" class="news-o" aria-haspopup="dialog">{ICONE_LETTRE}<span>Newsletter de L’humain</span></button>'
+            f'<div><span id="menu-l">Langue</span>{langues((prefixe or "./") + chemin, prefixe + "en/" + chemin, "fr")}</div></div></dialog>' + NEWS)
 CSS = CSS + entrees.CSS + MENU_CSS
