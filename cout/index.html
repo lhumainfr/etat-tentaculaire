@@ -125,6 +125,36 @@ dialog#src button.dx{width:36px;height:36px;padding:0;border-radius:11px;flex-sh
 dialog#src button.dx:hover{border-color:var(--cor)}
 dialog#src ul{margin:8px 0 0;padding:0;list-style:none}dialog#src li{border-top:1px solid var(--ligne2)}dialog#src li a{display:block;padding:10px 0;color:inherit;font:15px/1.35 Roboto,"Helvetica Neue",Arial,sans-serif}
 
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;margin:26px 0 8px}
+.hero h1{font-size:clamp(34px,5.2vw,56px);line-height:1.05;margin:0 0 14px;letter-spacing:-.01em}
+.hero .lead{font-size:19px;line-height:1.5;color:var(--tx);margin:0 0 22px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;background:var(--cor);color:#fff;text-decoration:none;font:700 15px Roboto,"Helvetica Neue",Arial,sans-serif;padding:12px 20px;border-radius:999px;border:1px solid var(--cor)}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ligne)}.btn.ghost:hover{border-color:var(--cor);color:var(--acc)}
+.hero-v{display:grid;place-items:center}.hero-pieuvre{width:100%;max-width:400px;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.18))}
+.hero-pieuvre .t{transform-box:fill-box;transform-origin:50% 0;animation:balance 5s ease-in-out infinite}
+.hero-pieuvre .t1,.hero-pieuvre .t3,.hero-pieuvre .t5,.hero-pieuvre .t7{animation-delay:-2.5s;animation-direction:reverse}
+.hero-pieuvre .t2,.hero-pieuvre .t4{animation-delay:-1.2s}
+@keyframes balance{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.hero-pieuvre .t{animation:none}}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 12px}
+.chiffres a{display:block;text-decoration:none;color:var(--ink);background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:18px 20px}
+.chiffres a:hover{border-color:var(--cor)}
+.chiffres b{display:block;font:700 clamp(28px,4vw,40px)/1.05 "Source Serif 4",Georgia,serif;color:var(--acc);white-space:nowrap}
+.chiffres span{display:block;margin-top:6px;font:14px/1.35 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--note)}
+.entrees{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 8px}
+.entree{display:flex;flex-direction:column;background:var(--carte);border:1px solid var(--ligne);border-radius:16px;padding:18px;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.entree:hover,.entree:focus-visible{border-color:var(--cor);transform:translateY(-2px);outline:none}
+.entree .ev{height:96px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;padding:12px;margin-bottom:16px;overflow:hidden}
+.entree .mini{width:100%;height:100%}
+.entree .ev.chips{flex-wrap:wrap;gap:5px;align-content:center;justify-content:flex-start}
+.entree .chips b{font:600 11px Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--carte);border:1px solid var(--ligne);color:var(--tx);border-radius:999px;padding:3px 8px}
+.mini-ge{display:flex;width:100%;height:36px;border-radius:9px;overflow:hidden}.mini-ge i{display:block;height:100%}
+.entree small{font:700 11px Roboto,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--note)}
+.entree h3{margin:4px 0 6px;font-size:21px}.entree p{margin:0;color:var(--tx);font-size:15px;line-height:1.45}
+.entree span{margin-top:auto;padding-top:14px;color:var(--acc);font:700 14px Roboto,"Helvetica Neue",Arial,sans-serif}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero-v{order:-1}.hero-pieuvre{max-width:260px}.entrees{grid-template-columns:1fr}.chiffres{grid-template-columns:1fr}.chiffres a{display:flex;align-items:baseline;gap:14px}.chiffres span{margin:0}}
+
 .acc{margin:14px 0;border:1px solid var(--ligne);border-radius:14px;background:var(--carte);overflow:hidden;scroll-margin-top:12px}
 .acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px;font-family:Roboto,"Helvetica Neue",Arial,sans-serif}
 .acc>summary::-webkit-details-marker{display:none}

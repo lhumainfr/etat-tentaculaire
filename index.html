@@ -125,6 +125,36 @@ dialog#src button.dx{width:36px;height:36px;padding:0;border-radius:11px;flex-sh
 dialog#src button.dx:hover{border-color:var(--cor)}
 dialog#src ul{margin:8px 0 0;padding:0;list-style:none}dialog#src li{border-top:1px solid var(--ligne2)}dialog#src li a{display:block;padding:10px 0;color:inherit;font:15px/1.35 Roboto,"Helvetica Neue",Arial,sans-serif}
 
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;margin:26px 0 8px}
+.hero h1{font-size:clamp(34px,5.2vw,56px);line-height:1.05;margin:0 0 14px;letter-spacing:-.01em}
+.hero .lead{font-size:19px;line-height:1.5;color:var(--tx);margin:0 0 22px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;background:var(--cor);color:#fff;text-decoration:none;font:700 15px Roboto,"Helvetica Neue",Arial,sans-serif;padding:12px 20px;border-radius:999px;border:1px solid var(--cor)}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ligne)}.btn.ghost:hover{border-color:var(--cor);color:var(--acc)}
+.hero-v{display:grid;place-items:center}.hero-pieuvre{width:100%;max-width:400px;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.18))}
+.hero-pieuvre .t{transform-box:fill-box;transform-origin:50% 0;animation:balance 5s ease-in-out infinite}
+.hero-pieuvre .t1,.hero-pieuvre .t3,.hero-pieuvre .t5,.hero-pieuvre .t7{animation-delay:-2.5s;animation-direction:reverse}
+.hero-pieuvre .t2,.hero-pieuvre .t4{animation-delay:-1.2s}
+@keyframes balance{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.hero-pieuvre .t{animation:none}}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 12px}
+.chiffres a{display:block;text-decoration:none;color:var(--ink);background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:18px 20px}
+.chiffres a:hover{border-color:var(--cor)}
+.chiffres b{display:block;font:700 clamp(28px,4vw,40px)/1.05 "Source Serif 4",Georgia,serif;color:var(--acc);white-space:nowrap}
+.chiffres span{display:block;margin-top:6px;font:14px/1.35 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--note)}
+.entrees{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 8px}
+.entree{display:flex;flex-direction:column;background:var(--carte);border:1px solid var(--ligne);border-radius:16px;padding:18px;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.entree:hover,.entree:focus-visible{border-color:var(--cor);transform:translateY(-2px);outline:none}
+.entree .ev{height:96px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;padding:12px;margin-bottom:16px;overflow:hidden}
+.entree .mini{width:100%;height:100%}
+.entree .ev.chips{flex-wrap:wrap;gap:5px;align-content:center;justify-content:flex-start}
+.entree .chips b{font:600 11px Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--carte);border:1px solid var(--ligne);color:var(--tx);border-radius:999px;padding:3px 8px}
+.mini-ge{display:flex;width:100%;height:36px;border-radius:9px;overflow:hidden}.mini-ge i{display:block;height:100%}
+.entree small{font:700 11px Roboto,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--note)}
+.entree h3{margin:4px 0 6px;font-size:21px}.entree p{margin:0;color:var(--tx);font-size:15px;line-height:1.45}
+.entree span{margin-top:auto;padding-top:14px;color:var(--acc);font:700 14px Roboto,"Helvetica Neue",Arial,sans-serif}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero-v{order:-1}.hero-pieuvre{max-width:260px}.entrees{grid-template-columns:1fr}.chiffres{grid-template-columns:1fr}.chiffres a{display:flex;align-items:baseline;gap:14px}.chiffres span{margin:0}}
+
 .acc{margin:14px 0;border:1px solid var(--ligne);border-radius:14px;background:var(--carte);overflow:hidden;scroll-margin-top:12px}
 .acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px;font-family:Roboto,"Helvetica Neue",Arial,sans-serif}
 .acc>summary::-webkit-details-marker{display:none}
@@ -172,12 +202,21 @@ dialog#src ul{margin:8px 0 0;padding:0;list-style:none}dialog#src li{border-top:
             <a href="https://www.tiktok.com/@lhumaininfo" target="_blank" rel="noopener noreferrer" class="soc-btn" title="TikTok · L’humain" aria-label="TikTok"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v11a4 4 0 1 1-3-3.87"/><path d="M14 4a5 5 0 0 0 5 5"/></svg></a>
             <a href="https://www.lhumain.info" target="_blank" rel="noopener noreferrer" class="soc-btn" title="Newsletter · L’humain" aria-label="Newsletter"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></a>
           </span></div></div></div><nav class="onglets" aria-label="Sections du site"><a href="taille/">Taille</a><span class="sep" aria-hidden="true"></span><a href="medias/">Médias</a><a href="cout/">Coût</a></nav><button type="button" class="theme-btn" data-theme-toggle  aria-label="Changer de thème, clair ou sombre" title="Clair / sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></header><div class="vague" aria-hidden="true"></div>
-<h1>L’État tentaculaire</h1>
-<p class="i">Combien ça coûte ? Trois entrées pour répondre.</p>
-<div class="cartes">
-<a class="carte" href="taille/"><small>1 · Entrée</small><h3>Taille de l’État</h3><p>Tout ce qu’il y a dedans : ministères, autorités, agences, audiovisuel public, entreprises publiques. Un organigramme interactif en forme de pieuvre.</p><span>Ouvrir l’organigramme →</span></a>
-<a class="carte" href="medias/"><small>2 · Entrée</small><h3>Médias d’État</h3><p>Audiovisuel public français, médias européens et presse aidée : qui ils sont, et leurs tentacules en vue interactive avec des filtres.</p><span>Voir les médias →</span></a>
-<a class="carte" href="cout/"><small>3 · Entrée</small><h3>Coût de l’État</h3><p>Tous les prix au même endroit : par habitant, par jour, par fonction, comparé à l’Europe, puis organisme par organisme (médias, presse, subventions), avec la source et l’année.</p><span>Voir le coût →</span></a>
+<section class="hero">
+<div class="hero-t"><h1>Combien coûte l’État ?</h1>
+<p class="lead">L’organigramme de tout ce qui le compose, les médias qu’il finance, et ce que tout cela coûte. Des données publiques, avec la source et l’année de chaque chiffre.</p>
+<div class="cta"><a class="btn" href="taille/">Entrer dans la pieuvre</a><a class="btn ghost" href="cout/">Voir le coût</a></div></div>
+<div class="hero-v"><svg class="hero-pieuvre" viewBox="-220 -140 440 360" aria-hidden="true"><g fill="none" stroke="#d85a30" stroke-width="22" stroke-linecap="round"><path class="t t0" d="M-70 70C-110 110-150 100-165 140"/><path class="t t1" d="M-45 85C-70 140-110 150-100 190"/><path class="t t2" d="M-18 92C-25 150-60 170-45 205"/><path class="t t3" d="M12 92C20 150 55 170 40 205"/><path class="t t4" d="M42 85C65 140 105 150 95 190"/><path class="t t5" d="M68 70C108 110 148 100 163 140"/><path class="t t6" d="M-92 40C-140 50-185 40-205 70"/><path class="t t7" d="M92 40C140 50 183 40 203 70"/></g><path d="M0-128C68-128 104-82 102-28C101 6 84 24 88 52C92 84 64 104 0 104C-64 104-92 84-88 52C-84 24-101 6-102-28C-104-82-68-128 0-128Z" fill="#d85a30"/><path d="M-64-84C-40-108 0-112 22-104" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/><g fill="#fff"><ellipse cx="-36" cy="14" rx="22" ry="25"/><ellipse cx="36" cy="14" rx="22" ry="25"/></g><g fill="#2d2d2d"><circle cx="-34" cy="18" r="10"/><circle cx="38" cy="18" r="10"/></g><path d="M-62-14L-14-4M62-14L14-4" stroke="#8a3512" stroke-width="7" stroke-linecap="round"/></svg></div>
+</section>
+<section class="chiffres" aria-label="Quelques chiffres">
+<a href="cout/#fonctions"><b>68,2 €</b><span>par habitant et par jour</span></a>
+<a href="cout/#europe"><b>57,3 %</b><span>du PIB en dépenses publiques</span></a>
+<a href="cout/#fonctions"><b>1 714 Md€</b><span>de dépenses en 2025</span></a>
+</section>
+<div class="entrees">
+<a class="entree" href="taille/"><div class="ev"><svg class="mini" viewBox="0 0 200 70" aria-hidden="true"><g stroke="var(--cor)" stroke-width="3" fill="none" stroke-linecap="round"><path d="M100 35C70 35 60 12 30 12M100 35C70 35 60 35 30 35M100 35C70 35 60 58 30 58M100 35C130 35 140 12 170 12M100 35C130 35 140 35 170 35M100 35C130 35 140 58 170 58"/></g><g fill="var(--cor)"><circle cx="100" cy="35" r="13"/><circle cx="30" cy="12" r="6"/><circle cx="30" cy="35" r="6"/><circle cx="30" cy="58" r="6"/><circle cx="170" cy="12" r="6"/><circle cx="170" cy="35" r="6"/><circle cx="170" cy="58" r="6"/></g></svg></div><small>1 · Taille de l’État</small><h3>Tout ce qu’il y a dedans</h3><p>Ministères, autorités, agences, audiovisuel public, entreprises publiques : 377 cases dans un organigramme interactif en forme de pieuvre.</p><span>Ouvrir l’organigramme →</span></a>
+<a class="entree" href="medias/"><div class="ev chips"><b>France Télévisions</b><b>Radio France</b><b>Arte</b><b>Euronews</b><b>France Médias Monde</b><b>Presse aidée</b></div><small>2 · Médias d’État</small><h3>Ceux que l’État finance</h3><p>Audiovisuel public, médias européens et presse aidée : qui ils sont, avec leurs tentacules en vue interactive et des filtres.</p><span>Voir les médias →</span></a>
+<a class="entree" href="cout/"><div class="ev"><div class="mini-ge"><i style="width:41.45%;background:#d85a30"></i><i style="width:15.62%;background:#e8a33d"></i><i style="width:10.83%;background:#8a5a44"></i><i style="width:9.93%;background:#4f7c8a"></i><i style="width:8.89%;background:#7d9a6a"></i><i style="width:3.24%;background:#b8431d"></i><i style="width:3.12%;background:#c9a27e"></i><i style="width:2.58%;background:#6b6f8e"></i><i style="width:2.52%;background:#a0556e"></i><i style="width:1.81%;background:#5f8f7e"></i></div></div><small>3 · Coût de l’État</small><h3>Ce que ça coûte</h3><p>Par habitant, par jour, par fonction, par nature de dépense, comparé à l’Europe, puis organisme par organisme. Tous les prix sont ici.</p><span>Voir le coût →</span></a>
 </div>
 
 <footer>Un projet de <a href="https://www.lhumain.info/">L’humain</a>, en construction : les données sont corrigées au fur et à mesure.</footer>
