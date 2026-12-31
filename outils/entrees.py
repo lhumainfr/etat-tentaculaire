@@ -1,0 +1,115 @@
+"""Les trois blocs de l'accueil : une image, un titre. Tentacules effilées calculées ici (contour rempli + ventouses)."""
+import math
+
+def _bez(p, t):
+    u = 1 - t
+    return tuple(u**3*p[0][k] + 3*u*u*t*p[1][k] + 3*u*t*t*p[2][k] + t**3*p[3][k] for k in (0, 1))
+
+def tentacule(segs, w0, w1, fill, vent=None, cote=1, n=18, debut=0.0):
+    """segs : cubiques enchaînées [(p0,p1,p2,p3), ...]. w0 / w1 : largeur à la base / à la pointe."""
+    pts = []
+    for s in segs:
+        pts += [_bez(s, i/n) for i in range(0 if not pts else 1, n+1)]
+    L = [0]
+    for a, b in zip(pts, pts[1:]): L.append(L[-1] + math.dist(a, b))
+    g, d, dots, prochain = [], [], '', debut*L[-1]
+    for i, (x, y) in enumerate(pts):
+        a, b = pts[max(0, i-1)], pts[min(len(pts)-1, i+1)]
+        l = math.dist(a, b) or 1; nx, ny = -(b[1]-a[1])/l, (b[0]-a[0])/l
+        w = (w0 + (w1-w0)*(L[i]/L[-1]))/2
+        g.append((x+nx*w, y+ny*w)); d.append((x-nx*w, y-ny*w))
+        if vent and L[i] >= prochain and i < len(pts)-1:
+            dots += f'<circle cx="{x+nx*w*.42*cote:.1f}" cy="{y+ny*w*.42*cote:.1f}" r="{w*.3:.1f}"/>'
+            prochain = L[i] + w*1.25
+    f = lambda q: ' '.join(f'{x:.1f} {y:.1f}' for x, y in q)
+    r = w1/2
+    out = f'<path fill="{fill}" d="M{f(g)}A{r} {r} 0 0 0 {d[-1][0]:.1f} {d[-1][1]:.1f}L{f(d[::-1])}Z"/>'
+    return out + (f'<g fill="{vent}">{dots}</g>' if vent else '')
+
+CREME, ENCRE, CORAIL, CLAIR, OCRE = '#fff6ea', '#2a2420', '#d85a30', '#f19a78', '#eeb04a'
+CORPS = 'M0-128C68-128 104-82 102-28C101 6 84 24 88 52C92 84 64 104 0 104C-64 104-92 84-88 52C-84 24-101 6-102-28C-104-82-68-128 0-128Z'
+
+def _svg(corps): return f'<svg viewBox="0 0 300 280" aria-hidden="true">{corps}</svg>'
+
+def _taille():
+    # huit tentacules, huit cases
+    B = [('g', 46, 48), ('g', 40, 128), ('g', 46, 208), ('b', 112, 252), ('b', 188, 252), ('d', 254, 208), ('d', 260, 128), ('d', 254, 48)]
+    out = ''
+    for k, (c, x, y) in enumerate(B):
+        cx, cy = 150, 140
+        if c == 'b': s = ((cx + (x-cx)*.45, cy+20), (cx + (x-cx)*.6, cy+60), (x, y-60), (x, y-8))
+        else:
+            q = -1 if c == 'g' else 1
+            s = ((cx, cy + (y-128)*.3), (cx + q*60, cy + (y-128)*.2 + 14), (x - q*62, y), (x - q*18, y))
+        out += (f'<g class="br {c}" style="--k:{k}">' + tentacule([s], 24, 7, CREME, CLAIR, 1 if c != 'd' else -1, debut=.42)
+                + f'<rect x="{x-27}" y="{y-17}" width="54" height="34" rx="8" fill="{ENCRE}"/>'
+                + f'<path d="M{x-16} {y-5}h32M{x-16} {y+5}h19" stroke="{CREME}" stroke-width="4" stroke-linecap="round"/></g>')
+    tete = (f'<g transform="translate(150 128) scale(.56)"><path d="{CORPS}" fill="{CREME}"/>'
+            f'<g fill="{ENCRE}"><ellipse cx="-36" cy="14" rx="21" ry="25"/><ellipse cx="36" cy="14" rx="21" ry="25"/></g>'
+            f'<g class="yeux" fill="{CREME}"><circle cx="-31" cy="8" r="8"/><circle cx="41" cy="8" r="8"/></g>'
+            f'<path d="M-62-20L-14-8M62-20L14-8" stroke="{ENCRE}" stroke-width="8" stroke-linecap="round"/></g>')
+    return _svg(out + tete)
+
+def _medias():
+    ant = ''.join(f'<g class="ant {c}">' + tentacule([s], 17, 7, CORAIL, CLAIR, q, debut=.12) + '</g>' for c, q, s in (
+        ('g', 1, ((140, 92), (128, 58), (112, 40), (80, 26))), ('d', -1, ((160, 92), (172, 58), (188, 40), (220, 26)))))
+    ondes = ''.join(f'<path class="onde" style="--k:{i}" d="M{66-14*i} {8-6*i}a{24+14*i} {24+14*i} 0 0 0 0 {36+12*i}M{234+14*i} {8-6*i}a{24+14*i} {24+14*i} 0 0 1 0 {36+12*i}"/>' for i in range(3))
+    pieds = ''.join('<g>' + tentacule([s], 20, 7, CORAIL, CLAIR, q, debut=.3) + '</g>' for q, s in (
+        (1, ((96, 216), (94, 250), (78, 262), (48, 256))), (-1, ((204, 216), (206, 250), (222, 262), (252, 256)))))
+    tele = (f'<rect x="42" y="84" width="216" height="146" rx="26" fill="{CREME}"/><rect x="58" y="100" width="146" height="114" rx="20" fill="{CORAIL}"/>'
+            f'<g fill="#fff"><ellipse cx="103" cy="160" rx="23" ry="26"/><ellipse cx="159" cy="160" rx="23" ry="26"/></g>'
+            f'<g class="regard" fill="{ENCRE}"><circle cx="103" cy="163" r="11"/><circle cx="159" cy="163" r="11"/></g>'
+            f'<path d="M76 126L118 138M186 126L144 138" stroke="#8a3512" stroke-width="7" stroke-linecap="round"/>'
+            f'<g fill="{ENCRE}"><circle class="bouton" cx="231" cy="122" r="11"/><circle cx="231" cy="152" r="7"/></g>'
+            f'<path class="cran" d="M231 122v-7" stroke="{CREME}" stroke-width="3.5" stroke-linecap="round"/>'
+            f'<path d="M221 180h20M221 191h20M221 202h20" stroke="{ENCRE}" stroke-width="4" stroke-linecap="round"/>')
+    return _svg(f'<g fill="none" stroke="{CREME}" stroke-width="5" stroke-linecap="round">{ondes}</g>' + ant + pieds + tele)
+
+def _cout():
+    piles = ''
+    for p, (x, n) in enumerate(((34, 3), (114, 5), (194, 8))):
+        for i in range(n):
+            y = 246 - i*19
+            piles += (f'<g class="piece" style="--k:{i};--p:{p}"><rect x="{x+(4 if i%3==1 else 0)}" y="{y}" width="72" height="17" rx="7" fill="{CREME if i%2==0 else "#fbdca6"}"/>'
+                      f'<path d="M{x+(4 if i%3==1 else 0)+14} {y+5}v7M{x+(4 if i%3==1 else 0)+26} {y+5}v7M{x+(4 if i%3==1 else 0)+38} {y+5}v7M{x+(4 if i%3==1 else 0)+50} {y+5}v7" stroke="{ENCRE}" stroke-opacity=".3" stroke-width="2.5" stroke-linecap="round"/></g>')
+    bras = tentacule([((420, 20), (340, 10), (270, 20), (214, 44)), ((214, 44), (160, 68), (150, 142), (96, 138)), ((96, 138), (52, 134), (44, 84), (72, 64))], 50, 9, CORAIL, CLAIR, -1, debut=.05)
+    piece = (f'<circle cx="104" cy="88" r="37" fill="{CREME}"/><circle cx="104" cy="88" r="29" fill="none" stroke="{ENCRE}" stroke-opacity=".25" stroke-width="3"/>'
+             f'<path d="M117 74a17 17 0 1 0 0 28M82 84h24M82 92h22" fill="none" stroke="{ENCRE}" stroke-width="6" stroke-linecap="round"/>')
+    return _svg(piles + f'<g class="prise">{piece}{bras}</g>')
+
+FLECHE = '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>'
+HTML = '<nav class="blocs" aria-label="Les trois parties du site">' + ''.join(
+    f'<a class="bloc {c}" href="{h}">{d}<b>{t}</b>{FLECHE}</a>' for c, h, t, d in (
+        ('b-taille', 'taille/', 'Taille de l’État', _taille()), ('b-medias', 'medias/', 'Médias d’État', _medias()), ('b-cout', 'cout/', 'Coût de l’État', _cout()))) + '</nav>'
+
+CSS = """
+.blocs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 8px}
+.bloc{--f:#d85a30;--t:#fff;position:relative;display:block;height:372px;overflow:hidden;border-radius:20px;background:var(--f);color:var(--t);text-decoration:none;isolation:isolate}
+.b-medias{--f:#2f2823}.b-cout{--f:#eeb04a;--t:#2a2420}
+html[data-theme=sombre] .b-medias{--f:#40352e}
+.bloc>svg{position:absolute;left:0;top:18px;width:100%;height:calc(100% - 96px);overflow:visible}
+.bloc b{position:absolute;left:20px;bottom:22px;font:700 25px/1.1 "Source Serif 4",Georgia,serif;letter-spacing:-.01em}
+.bloc i{position:absolute;right:16px;bottom:16px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid currentColor;transition:background .25s,color .25s}
+.bloc i svg{width:20px;height:20px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.bloc:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.bloc svg g,.bloc svg path,.bloc svg circle{transform-box:view-box}
+.bloc .br,.bloc .yeux,.bloc .ant,.bloc .regard,.bloc .cran,.bloc .piece,.bloc .prise{transition:transform .55s cubic-bezier(.2,.9,.25,1.15)}
+.bloc .br{transition-delay:calc(var(--k)*22ms)}
+.bloc .ant.g{transform-origin:140px 92px}.bloc .ant.d{transform-origin:160px 92px}.bloc .cran{transform-origin:231px 122px}
+.bloc .onde{opacity:0;transition:opacity .3s}.bloc .onde:first-child{opacity:.9}
+.bloc .piece{transition-delay:calc(var(--k)*24ms)}.bloc .prise{transform-origin:300px 20px}
+.bloc:is(:hover,:focus-visible) i{background:var(--t);color:var(--f);border-color:var(--t)}
+.bloc:is(:hover,:focus-visible) i svg{transform:translateX(3px)}
+.bloc:is(:hover,:focus-visible) .br.g{transform:translateX(-9px)}.bloc:is(:hover,:focus-visible) .br.d{transform:translateX(9px)}.bloc:is(:hover,:focus-visible) .br.b{transform:translateY(9px)}
+.bloc:is(:hover,:focus-visible) .yeux{transform:translate(-8px,10px)}
+.bloc:is(:hover,:focus-visible) .ant.g{transform:rotate(-9deg)}.bloc:is(:hover,:focus-visible) .ant.d{transform:rotate(9deg)}
+.bloc:is(:hover,:focus-visible) .cran{transform:rotate(130deg)}
+.bloc:is(:hover,:focus-visible) .regard{animation:regard 1.8s ease-in-out infinite}
+.bloc:is(:hover,:focus-visible) .onde{animation:onde 1.2s calc(var(--k)*.16s) ease-out infinite}
+.bloc:is(:hover,:focus-visible) .piece{transform:translateY(calc(var(--k)*-3px))}
+.bloc:is(:hover,:focus-visible) .prise{transform:rotate(5deg) translateY(-6px)}
+@keyframes regard{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}70%{transform:translateX(9px)}}
+@keyframes onde{0%{opacity:0}35%{opacity:.9}100%{opacity:0}}
+@media(max-width:820px){.blocs{grid-template-columns:1fr}.bloc{height:300px}.bloc>svg{height:calc(100% - 84px);top:14px}}
+@media(prefers-reduced-motion:reduce){.bloc *{transition:none!important;animation:none!important}}
+"""

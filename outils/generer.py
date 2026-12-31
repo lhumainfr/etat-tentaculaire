@@ -3,7 +3,7 @@
 Usage : python3 outils/generer.py  (depuis la racine du dépôt). La page taille/ est écrite à la main."""
 import json, html, pathlib, sys, re
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import marque, tableau, graphes
+import marque, tableau, graphes, entrees
 R = pathlib.Path(__file__).resolve().parent.parent
 D = json.load(open(R/'data/argent.json', encoding='utf8'))
 e = html.escape
@@ -64,20 +64,9 @@ footer.pied{margin-top:64px;padding-top:28px;border-top:1px solid var(--ligne);f
 .chiffres a:hover{border-color:var(--cor)}
 .chiffres b{display:block;font:700 clamp(28px,4vw,40px)/1.05 "Source Serif 4",Georgia,serif;color:var(--acc);white-space:nowrap}
 .chiffres span{display:block;margin-top:6px;font:14px/1.35 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--note)}
-.entrees{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 8px}
-.entree{display:flex;flex-direction:column;background:var(--carte);border:1px solid var(--ligne);border-radius:16px;padding:18px;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
-.entree:hover,.entree:focus-visible{border-color:var(--cor);transform:translateY(-2px);outline:none}
-.entree .ev{height:112px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;padding:12px;margin-bottom:16px;overflow:hidden}
-.entree .mini{width:100%;height:100%}
-.entree .ev.chips{flex-wrap:wrap;gap:5px;align-content:center;justify-content:flex-start}
-.entree .chips b{font:600 11px Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--carte);border:1px solid var(--ligne);color:var(--tx);border-radius:999px;padding:3px 8px}
-.mini-ge{display:flex;width:100%;height:36px;border-radius:9px;overflow:hidden}.mini-ge i{display:block;height:100%}
-.entree small{font:700 11px Roboto,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--note)}
-.entree h3{margin:4px 0 6px;font-size:21px}.entree p{margin:0;color:var(--tx);font-size:15px;line-height:1.45}
-.entree span{margin-top:auto;padding-top:14px;color:var(--acc);font:700 14px Roboto,"Helvetica Neue",Arial,sans-serif}
-@media(max-width:820px){.hero{grid-template-columns:1fr}.hero-v{order:-1}.hero-pieuvre{max-width:260px}.entrees{grid-template-columns:1fr}.chiffres{grid-template-columns:1fr}.chiffres a{display:flex;align-items:baseline;gap:14px}.chiffres span{margin:0}}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero-v{order:-1}.hero-pieuvre{max-width:260px}.chiffres{grid-template-columns:1fr}.chiffres a{display:flex;align-items:baseline;gap:14px}.chiffres span{margin:0}}
 """
-CSS += HOME_CSS
+CSS += HOME_CSS + entrees.CSS
 def sources_de(corps):
     vus = {}
     for u, t in re.findall(r'<a href="(https?://[^"]+)" rel="noopener">(.*?)</a>', corps):
@@ -139,13 +128,7 @@ PIEUVRE = '<svg class="pieuvre" viewBox="-130 -135 260 270" aria-hidden="true"><
 # --- Accueil ---
 def _fr(x, d=1): return f"{x:,.{d}f}".replace(",", "\u202f").replace(".", ",")
 import json as _jh
-_t = (R/'taille/index.html').read_text(encoding='utf8')
-_i = _t.index('const TREE = ') + 13; _j = _t.index('];\nconst SOURCES') + 1
-def _compte(n): return 1 + sum(_compte(c) for c in (n[2] if len(n) > 2 else []))
-N_CASES = _compte(_jh.loads(_t[_i:_j])) - 1
 _co = _jh.loads((R/'data/cout.json').read_text(encoding='utf8'))
-_fonc = sorted(_co['fonctions'], key=lambda x: -x['meur']); _ft = _co['total_fonctions_meur']
-BARRE_HOME = '<div class="mini-ge">' + ''.join(f'<i style="width:{f["meur"]/_ft*100:.2f}%;background:{graphes.PAL[k % len(graphes.PAL)]}"></i>' for k, f in enumerate(_fonc)) + '</div>'
 TENT = ''.join(f'<path class="t t{k}" d="{d}"/>' for k, d in enumerate([
  'M-70 70C-110 110-150 100-165 140','M-45 85C-70 140-110 150-100 190','M-18 92C-25 150-60 170-45 205','M12 92C20 150 55 170 40 205',
  'M42 85C65 140 105 150 95 190','M68 70C108 110 148 100 163 140','M-92 40C-140 50-185 40-205 70','M92 40C140 50 183 40 203 70']))
@@ -154,14 +137,10 @@ HERO = ('<svg class="hero-pieuvre" viewBox="-220 -140 440 360" aria-hidden="true
  '<path d="M-64-84C-40-108 0-112 22-104" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/>'
  '<g fill="#fff"><ellipse cx="-36" cy="14" rx="22" ry="25"/><ellipse cx="36" cy="14" rx="22" ry="25"/></g><g fill="#2d2d2d"><circle cx="-34" cy="18" r="10"/><circle cx="38" cy="18" r="10"/></g>'
  '<path d="M-62-14L-14-4M62-14L14-4" stroke="#8a3512" stroke-width="7" stroke-linecap="round"/></svg>')
-MINI_ORG = ('<svg class="mini" viewBox="0 0 200 70" aria-hidden="true"><g stroke="var(--cor)" stroke-width="3" fill="none" stroke-linecap="round">'
- '<path d="M100 35C70 35 60 12 30 12M100 35C70 35 60 35 30 35M100 35C70 35 60 58 30 58M100 35C130 35 140 12 170 12M100 35C130 35 140 35 170 35M100 35C130 35 140 58 170 58"/></g>'
- '<g fill="var(--cor)"><circle cx="100" cy="35" r="13"/><circle cx="30" cy="12" r="6"/><circle cx="30" cy="35" r="6"/><circle cx="30" cy="58" r="6"/><circle cx="170" cy="12" r="6"/><circle cx="170" cy="35" r="6"/><circle cx="170" cy="58" r="6"/></g></svg>')
-CHIPS = ''.join(f'<b>{e(x)}</b>' for x in ['France Télévisions', 'Radio France', 'Arte', 'Euronews', 'Presse financée'])
 home = f"""<section class="hero">
 <div class="hero-t"><h1>Combien coûte l’État ?</h1>
 <p class="lead">L’organigramme de tout ce qui le compose, les médias qu’il finance, et ce que tout cela coûte. Des données publiques, avec la source et l’année de chaque chiffre.</p>
-<div class="cta"><a class="btn" href="taille/">Entrer dans la pieuvre</a><a class="btn ghost" href="cout/">Voir le coût</a></div></div>
+<div class="cta"><a class="btn" href="taille/">Voir la taille</a><a class="btn ghost" href="cout/">Voir le coût</a></div></div>
 <div class="hero-v">{HERO}</div>
 </section>
 <section class="chiffres" aria-label="Quelques chiffres">
@@ -169,11 +148,7 @@ home = f"""<section class="hero">
 <a href="cout/#europe"><b>{_fr(_co["part_pib"],1)} %</b><span>du PIB en dépenses publiques</span></a>
 <a href="cout/#fonctions"><b>{_fr(_co["depenses_meur"]/1000,0)} Md€</b><span>de dépenses en {e(_co["annee"])}</span></a>
 </section>
-<div class="entrees">
-<a class="entree" href="taille/"><div class="ev">{MINI_ORG}</div><small>1 · Taille de l’État</small><h3>Tout ce qu’il y a dedans</h3><p>Ministères, autorités, agences, audiovisuel public, entreprises publiques : {N_CASES} cases dans un organigramme interactif en forme de pieuvre.</p><span>Ouvrir l’organigramme →</span></a>
-<a class="entree" href="medias/"><div class="ev chips">{CHIPS}</div><small>2 · Médias d’État</small><h3>Ceux que l’État finance</h3><p>Audiovisuel public, médias supranationaux et presse financée : qui ils sont, avec leurs tentacules en vue interactive et trois filtres.</p><span>Voir les médias →</span></a>
-<a class="entree" href="cout/"><div class="ev">{BARRE_HOME}</div><small>3 · Coût de l’État</small><h3>Ce que ça coûte</h3><p>Par habitant, par jour, par fonction, par nature de dépense, comparé à l’Europe, puis organisme par organisme. Tous les prix sont ici.</p><span>Voir le coût →</span></a>
-</div>
+{entrees.HTML}
 """
 
 # Médias
