@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
+<html lang="fr" data-theme="clair"><head><script id="theme-head">(function(){try{var q=new URLSearchParams(location.search).get('theme');if(q==='clair'||q==='sombre')localStorage.etTheme=q;document.documentElement.dataset.theme=localStorage.etTheme||'clair'}catch(e){document.documentElement.dataset.theme='clair'}})()</script><meta charset="utf-8">
 <title>La taille de l’État · État tentaculaire</title>
 <meta name="claude:search" content="Organigramme interactif de l’État français en forme de pieuvre. On clique sur une tentacule pour zoomer dans les ministères, l’audiovisuel public, les médias européens, les régulateurs ou les entreprises publiques. Fond noir et blanc, pieuvre corail.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23d85a30%27/%3E%3Ccircle cx=%2711%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2721%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3C/svg%3E"><meta property="og:title" content="La taille de l’État · État tentaculaire"><meta property="og:description" content="Organigramme interactif de l’État français en forme de pieuvre."><meta property="og:url" content="https://etattentaculaire.lhumain.info/taille/"><meta property="og:image" content="https://etattentaculaire.lhumain.info/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -81,19 +81,25 @@ dialog button{background:var(--ink);color:#fff;border:0;border-radius:22px;heigh
 #fil{left:12px;bottom:66px;max-width:calc(100vw - 24px);flex-wrap:nowrap;overflow-x:auto}#fil button{white-space:nowrap}#outils{right:12px;bottom:14px}#fil button{font-size:14px;padding:0 6px}#fil button+button::before{margin-right:8px}}
 header h1 a.hm{display:inline;line-height:inherit;color:inherit;text-decoration:none;pointer-events:auto}header h1 a.hm:hover{text-decoration:underline}
 #bd{margin-left:auto;display:flex;align-items:center;background:#fff;border:1px solid var(--ligne);border-radius:22px;height:42px;padding:0 18px;font-size:15px;color:inherit;text-decoration:none;pointer-events:auto;font-family:inherit}#bd:hover{border-color:var(--ink)}#bs{margin-left:8px}@media(max-width:759px){#bd{padding:0 11px;height:36px;font-size:13px}#bs{margin-left:6px;padding:0 11px;height:36px;font-size:13px}header{gap:8px}header a svg{width:84px}h1{font-size:13px;padding-left:8px}}
-</style><style id="marque-css">
+</style><style id="marque-css">html[data-theme=clair],:root{color-scheme:light;--fond:#f6f1ea;--carte:#fffdf9;--ink:#2a2420;--gris:#5c524a;--note:#7a6f66;--ligne:#d6cbbf;--ligne2:#e8dfd4;--soft:#ebe3d8;--acc:#a8431f;--cor:#d85a30;--env:#f6ece4;--tx:#4a413a;--corail:#d85a30;--corail-f:#99431d}
+html[data-theme=sombre]{color-scheme:dark;--fond:#15110e;--carte:#211a16;--ink:#f3ece4;--gris:#b5a89c;--note:#968a7f;--ligne:#3b312a;--ligne2:#2e2621;--soft:#2c2420;--acc:#f08a63;--cor:#ee7a52;--env:#2a201b;--tx:#d9cfc5;--corail:#ee7a52;--corail-f:#c9552b}
+.theme-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--ligne);background:var(--carte);color:var(--gris);display:inline-grid;place-items:center;cursor:pointer;padding:0;pointer-events:auto}
+.theme-btn:hover{border-color:var(--cor);color:var(--acc)}.theme-btn svg{width:17px;height:17px}
+.marque-ico:hover{animation:etBalance 1s ease}
+.vague{height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12' viewBox='0 0 48 12'%3E%3Cpath d='M0 6q6-7 12 0t12 0 12 0 12 0' fill='none' stroke='%23d85a30' stroke-width='1.6' stroke-opacity='.75' stroke-linecap='round'/%3E%3Ccircle cx='6' cy='9.2' r='1' fill='%23d85a30' fill-opacity='.5'/%3E%3Ccircle cx='30' cy='9.2' r='1' fill='%23d85a30' fill-opacity='.5'/%3E%3C/svg%3E") repeat-x left center}
+
 .marque{display:flex;align-items:center;gap:13px;min-width:0;pointer-events:auto}
 .marque-ico{width:50px;height:50px;border-radius:14px;flex-shrink:0;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.3);display:block}
 .marque-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
-.marque-titre{font:700 25px/1.05 "Source Serif 4",Georgia,serif;color:#222;text-decoration:none;white-space:nowrap}
-.marque-sub{font:500 12px/1.25 Roboto,"Helvetica Neue",Arial,sans-serif;color:#545454}
-.marque-pub{display:flex;align-items:center;gap:6px;margin-top:3px;white-space:nowrap;font:11.2px Roboto,"Helvetica Neue",Arial,sans-serif;color:#6a6a6a}
-.marque-pub a.lh{color:#222;font-weight:700;text-decoration:none;border-bottom:1px solid #d85a30}
-.marque-pub a.lh:hover{color:#a8431f}
-.marque-pub .sep{width:1px;height:12px;background:#c9c9c9;flex-shrink:0}
+.marque-titre{font:700 25px/1.05 "Source Serif 4",Georgia,serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.marque-sub{font:500 12px/1.25 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--gris)}
+.marque-pub{display:flex;align-items:center;gap:6px;margin-top:3px;white-space:nowrap;font:11.2px Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--note)}
+.marque-pub a.lh{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:1px solid var(--cor)}
+.marque-pub a.lh:hover{color:var(--acc)}
+.marque-pub .sep{width:1px;height:12px;background:var(--ligne);flex-shrink:0}
 .journal-socials{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
-.soc-btn{width:21px;height:21px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;background:#fff;border:.5px solid #c9c9c9;color:#545454;text-decoration:none;transition:all .25s}
-.soc-btn:hover{border-color:#d85a30;color:#a8431f;transform:translateY(-1px)}
+.soc-btn{width:21px;height:21px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;background:var(--carte);border:.5px solid var(--ligne);color:var(--gris);text-decoration:none;transition:all .25s}
+.soc-btn:hover{border-color:var(--cor);color:var(--acc);transform:translateY(-1px)}
 @media(max-width:600px){.marque{gap:9px}.marque-ico{width:40px;height:40px;border-radius:11px}.marque-titre{font-size:19px}.marque-sub{display:none}.marque-pub{font-size:10.5px;gap:4px}.soc-btn{width:19px;height:19px}}
 #et-intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 28%,#2d2b27 0%,#141311 52%,#080807 100%);transition:opacity .6s ease,visibility .6s ease;cursor:pointer}
 #et-intro.fin{opacity:0;visibility:hidden;pointer-events:none}
@@ -102,6 +108,13 @@ header h1 a.hm{display:inline;line-height:inherit;color:inherit;text-decoration:
 #et-intro .t-i{margin:0;font:700 40px/1.1 "Source Serif 4",Georgia,serif;color:#fbf7f0}
 @keyframes etIn{to{opacity:1;transform:scale(1)}}
 @keyframes etBalance{0%{transform:rotate(0)}30%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+html[data-theme] .n.p i,html[data-theme] #outils button:hover{background:var(--soft)}
+html[data-theme] header{background:linear-gradient(var(--fond) 62%,transparent)}
+html[data-theme] #fil,html[data-theme] #outils,html[data-theme] #bs,html[data-theme] #bd,html[data-theme] dialog{background:var(--carte)}
+html[data-theme] dialog li{border-top-color:var(--ligne2)}
+html[data-theme] .n.o,html[data-theme] dialog button{color:var(--fond)}html[data-theme] .n.o span{color:var(--fond);opacity:.8}html[data-theme] .n.o i{background:var(--soft);color:var(--ink)}
+html[data-theme] header a{color:var(--gris)}html[data-theme] #fil button+button::before{color:var(--note)}
+html[data-theme] #outils #th{width:46px}
 header{align-items:center;padding:12px 22px 22px}header a.marque-titre{display:block;line-height:1.05;color:#222}header .marque-pub a.lh{display:inline;line-height:normal;color:#222}header .soc-btn{display:inline-flex;line-height:normal;color:#545454}header .soc-btn svg{width:11px;height:11px}header .marque-ico svg{width:100%;height:100%}.marque-titre{color:inherit}header .marque-titre:hover{text-decoration:none}@media(max-width:759px){header{padding:10px 12px 18px;gap:8px}#bd,#bs{position:fixed;right:12px;width:80px;height:30px;padding:0;margin:0;justify-content:center;font-size:13px;z-index:5;pointer-events:auto}#bd{top:8px}#bs{top:43px}}</style></head><body>
 <main id="scene"><div id="monde"><svg id="liens" width="1" height="1" aria-hidden="true"></svg>
 <button id="corps" aria-label="L’État, vue d’ensemble"><svg viewBox="-130 -135 260 270">
@@ -121,7 +134,7 @@ header{align-items:center;padding:12px 22px 22px}header a.marque-titre{display:b
             <a href="https://www.lhumain.info" target="_blank" rel="noopener noreferrer" class="soc-btn" title="Newsletter · L’humain" aria-label="Newsletter"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></a>
           </span></div></div></div><!--/MARQUE--><a id="bd" href="../argent/">Dépenses</a><button id="bs">Sources</button></header>
 <nav id="fil" aria-label="Position dans l’organigramme"></nav>
-<div id="outils"><button id="tout">Tout déplier</button><button id="zm" aria-label="Dézoomer"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="zp" aria-label="Zoomer"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button id="zt" aria-label="Vue d’ensemble"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+<div id="outils"><button id="tout">Tout déplier</button><button type="button" class="theme-btn" data-theme-toggle id="th" aria-label="Changer de thème, clair ou sombre" title="Clair / sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button><button id="zm" aria-label="Dézoomer"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="zp" aria-label="Zoomer"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button id="zt" aria-label="Vue d’ensemble"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <dialog id="src"><h2>Sources</h2><p>Données au 30 décembre 2026. Les montants 2026 sont les crédits votés en loi de finances.</p><ul></ul><button>Fermer</button></dialog>
 <script>
 {
@@ -366,4 +379,4 @@ function taille(){etroit=innerWidth<760;dispose();cadre(courant);if(vol){Object.
 let lw=0;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;taille()}});
 taille();document.fonts.ready.then(taille);requestAnimationFrame(boucle);
 }
-</script><script id="splash">(function(){try{if(sessionStorage.etSplash||matchMedia('(prefers-reduced-motion:reduce)').matches)return;sessionStorage.etSplash=1}catch(e){return}var d=document.createElement('div');d.id='et-intro';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="carte-i"><div class="ico-i"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="etBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee7a52"/><stop offset="1" stop-color="#b8431d"/></linearGradient></defs><rect width="64" height="64" fill="url(#etBg)"/><path d="M32 11c11 0 17 7.5 17 16 0 5-2 8-3.5 11 2.5 3 5.5 5 8 5.5-5 3-10 1-12.500-3-.8 3-2.200 5-4.200 6.500-.4-3 .4-5 1.200-6.500h-12c.8 1.500 1.600 3.500 1.200 6.500-2-1.500-3.400-3.500-4.200-6.500C21 42.500 16 44.500 11 41.500c2.500-.5 5.500-2.500 8-5.500C17.500 33 15 30 15 27c0-8.500 6-16 17-16z" fill="#fff" fill-opacity=".96"/><g fill="#2d2d2d"><circle cx="26" cy="27" r="3.200"/><circle cx="38" cy="27" r="3.200"/></g></svg></div><h1 class="t-i">État tentaculaire</h1></div>';document.body.appendChild(d);var f=function(){d.classList.add('fin');setTimeout(function(){d.remove()},700)};d.onclick=f;setTimeout(f,1800)})()</script></body></html>
+</script><script id="toggle">document.addEventListener('click',function(e){var b=e.target.closest('[data-theme-toggle]');if(!b)return;var n=document.documentElement.dataset.theme==='sombre'?'clair':'sombre';document.documentElement.dataset.theme=n;try{localStorage.etTheme=n}catch(x){}})</script><script id="splash">(function(){try{if(sessionStorage.etSplash||matchMedia('(prefers-reduced-motion:reduce)').matches)return;sessionStorage.etSplash=1}catch(e){return}var d=document.createElement('div');d.id='et-intro';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="carte-i"><div class="ico-i"><svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="etBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee7a52"/><stop offset="1" stop-color="#b8431d"/></linearGradient></defs><rect width="64" height="64" fill="url(#etBg)"/><path d="M32 11c11 0 17 7.5 17 16 0 5-2 8-3.5 11 2.5 3 5.5 5 8 5.5-5 3-10 1-12.500-3-.8 3-2.200 5-4.200 6.500-.4-3 .4-5 1.200-6.500h-12c.8 1.500 1.600 3.500 1.200 6.500-2-1.500-3.400-3.500-4.200-6.500C21 42.500 16 44.500 11 41.500c2.500-.5 5.500-2.500 8-5.500C17.500 33 15 30 15 27c0-8.500 6-16 17-16z" fill="#fff" fill-opacity=".96"/><g fill="#2d2d2d"><circle cx="26" cy="27" r="3.200"/><circle cx="38" cy="27" r="3.200"/></g></svg></div><h1 class="t-i">État tentaculaire</h1></div>';document.body.appendChild(d);var f=function(){d.classList.add('fin');setTimeout(function(){d.remove()},700)};d.onclick=f;setTimeout(f,1800)})()</script></body></html>
