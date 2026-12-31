@@ -29,7 +29,7 @@ CSS = """
 .gt a,.gt div{position:absolute;box-sizing:border-box;border:2px solid var(--carte);border-radius:8px;padding:8px 10px;color:#fff;overflow:hidden;text-decoration:none;font-size:12.5px;line-height:1.25}
 .gt b{display:block;font-size:13px}.gt span{opacity:.92}
 .gtt{position:relative}
-@media(max-width:600px){.gb{grid-template-columns:1fr;gap:2px}.gb .p{margin-bottom:10px}.gc{height:160px}.gc .c b{font-size:9.5px}.gx{font-size:10px}.gt div{padding:5px 6px;font-size:10.5px}.gt b{font-size:11px}}
+@media(max-width:600px){.gb{grid-template-columns:1fr;gap:2px}.gb .p{margin-bottom:10px}.gc{height:160px}.gc .c b{font-size:9.5px}.gx{font-size:10px}.gt{padding-bottom:115% !important}.gt div{padding:5px 6px;font-size:10.5px}.gt b{font-size:11px}}
 """
 
 def barres(items, titre=None, hauteur_max=None):
