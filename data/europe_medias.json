@@ -1,0 +1,722 @@
+{
+ "collecte": "2026-12-31",
+ "source": "https://ec.europa.eu/budget/financial-transparency-system/",
+ "debut": "2014",
+ "fin": "2025",
+ "medias": [
+  {
+   "nom": "Euronews",
+   "quoi": "Chaîne d’information",
+   "total": 250775262,
+   "annees": {
+    "2014": 23438760,
+    "2015": 23906613,
+    "2016": 23308104,
+    "2017": 24430214,
+    "2018": 24168787,
+    "2019": 25348717,
+    "2020": 23522254,
+    "2021": 21845961,
+    "2022": 18713401,
+    "2023": 17734891,
+    "2024": 12271033,
+    "2025": 12086527
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "PRODUCTION ET DIFFUSION D'EURONEWS 24/7 EN TROIS LANGUES EUROPÉENNES (GREC, HONGROIS ET PORTUGAIS)",
+     "euros": 27061980
+    },
+    {
+     "sujet": "PRODUCTION ET DIFFUSION DE PROGRAMMES EUROPÉENS 2017 EN ALLEMAND, ANGLAIS, ESPAGNOL, FRANÇAIS, ITALIEN ET PORTUGAIS",
+     "euros": 18032300
+    },
+    {
+     "sujet": "WP 2023-PRODUCTION ET DIFFUSION DE PROGRAMMES EUROPÉENS EN ALLEMAND, ANGLAIS, ESPAGNOL, FRANÇAIS, ITALIEN ET PORTUGAIS",
+     "euros": 9617756
+    },
+    {
+     "sujet": "WP 2022-PRODUCTION ET DIFFUSION DE PROGRAMMES EUROPÉENS EN ALLEMAND, ANGLAIS, ESPAGNOL, FRANÇAIS, ITALIEN ET PORTUGAIS",
+     "euros": 9392500
+    }
+   ]
+  },
+  {
+   "nom": "Arte (groupement européen)",
+   "quoi": "Chaîne franco-allemande",
+   "total": 29089990,
+   "annees": {
+    "2015": 1400000,
+    "2016": 1200000,
+    "2017": 1500000,
+    "2018": 75000,
+    "2019": 2336753,
+    "2020": 2959587,
+    "2021": 4000000,
+    "2022": 2584912,
+    "2023": 10130408,
+    "2024": 2903330
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "101143503 - A6L - 8 - ARTE EN 6 LANGUES - PHASE 8 - 2024, 2025, 2026",
+     "euros": 6000000
+    },
+    {
+     "sujet": "101053965 - A6L - 7 - ARTE EN 6 LANGUES - PHASE 7",
+     "euros": 4000000
+    },
+    {
+     "sujet": "EMOVE - EUROPEAN MEDIA JOIN FORCES WITHIN A MULTILINGUAL OFFERING OF NEWS AND CURRENT AFFAIRS VIDEO-FORMATS FOR ALL EUROPEANS / EUROPEAN MEDIA HUBS -CALL 2023/6521551",
+     "euros": 2903330
+    },
+    {
+     "sujet": "PROMOTION OF EUROPEAN WORKS ONLINE:ARTE EUROPE - PHASE 5",
+     "euros": 2250000
+    }
+   ]
+  },
+  {
+   "nom": "France Médias Monde",
+   "quoi": "France 24, RFI, Monte Carlo Doualiya",
+   "total": 20084624,
+   "annees": {
+    "2015": 270574,
+    "2016": 433173,
+    "2017": 1643205,
+    "2018": 4327858,
+    "2019": 399930,
+    "2020": 1532782,
+    "2021": 3129852,
+    "2022": 731139,
+    "2023": 3788892,
+    "2024": 1003188,
+    "2025": 2824030
+   },
+   "chef": 2600000,
+   "projets": [
+    {
+     "sujet": "101035948 - INFOMIGRANTS - INFOMIGRANTS",
+     "euros": 2622560
+    },
+    {
+     "sujet": "804908 - INFOMIGRANTS.NET - INFOMIGRANTS.NET",
+     "euros": 2600000
+    },
+    {
+     "sujet": "101114643 - INFOMIGRANTS - INFOMIGRANTS",
+     "euros": 2565495
+    },
+    {
+     "sujet": "INFOMIGRANTS",
+     "euros": 2564309
+    }
+   ]
+  },
+  {
+   "nom": "Agence France-Presse",
+   "quoi": "Agence de presse",
+   "total": 13453773,
+   "annees": {
+    "2015": 286694,
+    "2016": 401937,
+    "2017": 1328756,
+    "2018": 282450,
+    "2019": 353840,
+    "2020": 414914,
+    "2021": 1515666,
+    "2022": 2876879,
+    "2023": 436938,
+    "2024": 1353028,
+    "2025": 4202671
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "PROJECT ASKEU-CALL/2024/4465592 - EU DIGITAL REPORTING",
+     "euros": 2677885
+    },
+    {
+     "sujet": "Video news coverage",
+     "euros": 1219624
+    },
+    {
+     "sujet": "101070093 - VERA.AI - VERA.AI: VERIFICATION ASSISTED BY ARTIFICIAL INTELLIGENCE",
+     "euros": 519998
+    },
+    {
+     "sujet": "2020-FR-IA-0291 INEA/CEF/ICT/A2020/2394372 DE FACTO OBSERVATORY OF INFORMATION",
+     "euros": 496831
+    }
+   ]
+  },
+  {
+   "nom": "Cafébabel (Babel International)",
+   "quoi": "Magazine en ligne, chef de file de Sphera",
+   "total": 2771588,
+   "annees": {
+    "2015": 111109,
+    "2016": 200000,
+    "2017": 200000,
+    "2018": 200000,
+    "2019": 200000,
+    "2020": 268000,
+    "2021": 497431,
+    "2022": 455918,
+    "2023": 639131
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "SPHERA SCALE UP - WP 2022 - PA - A EUROPEAN PUBLIC SPHERE: A NEW ONLINE MEDIA OFFER FOR YOUNG EUROPEANS",
+     "euros": 639131
+    },
+    {
+     "sujet": "STRUCTURAL SUPPORT FOR THINK TANKS, ORGANISATIONS AT EUROPEAN LEVEL : BABEL INTERNATIONAL ASSOCIATION",
+     "euros": 400000
+    },
+    {
+     "sujet": "PILOT PROJECT - SPHERA-SOCIAL-FIRST MULTILINGUAL CONTENT PRODUCTION STRATEGY FOR THE NEXT GENERATION OF EUROPEANS",
+     "euros": 297431
+    },
+    {
+     "sujet": "SPHERA RELOADED/ PP-A EUROPEAN PUBLIC SPHERE: A NEW ONLINE MEDIA OFFER FOR YOUNG EUROPEANS-CALL- CNECT/I.3.(2021)5305937-",
+     "euros": 295871
+    }
+   ]
+  },
+  {
+   "nom": "Médianes",
+   "quoi": "Studio et média, chef de file de Sphera",
+   "total": 2194834,
+   "annees": {
+    "2024": 529365,
+    "2025": 1665469
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "PREPARATORY ACTION - SPHERA MOVEMENT - CALL FOR PROPOSALS CNECT/2024/8528264 - YOUTH MEDIA",
+     "euros": 1665469
+    },
+    {
+     "sujet": "SPHERA COMMUNITY - WP 2023 - PA - A EUROPEAN PUBLIC SPHERE: A NEW ONLINE MEDIA OFFER FOR YOUNG EUROPEANS",
+     "euros": 529365
+    }
+   ]
+  },
+  {
+   "nom": "INA",
+   "quoi": "Archives audiovisuelles",
+   "total": 1505101,
+   "annees": {
+    "2016": 33341,
+    "2017": 385870,
+    "2018": 47284,
+    "2019": 47284,
+    "2020": 257450,
+    "2022": 408064,
+    "2023": 184735,
+    "2025": 141073
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "101098406 - FRAME 2023-2025 - FRAME 2023-2025",
+     "euros": 308238
+    },
+    {
+     "sujet": "780069 - MEMAD - METHODS FOR MANAGING AUDIOVISUAL DATA: COMBINING AUTOMATIC EFFICIENCY WITH HUMAN ACCURACY",
+     "euros": 212529
+    },
+    {
+     "sujet": "KNOWLEDGE ALLIANCES:MEDIANUMERIC: ALLIANCE ON MULTIMEDIA DATA-DRIVEN JOURNALISM & MEDIA PRODUCTION",
+     "euros": 209700
+    },
+    {
+     "sujet": "FRAME 2026",
+     "euros": 141073
+    }
+   ]
+  },
+  {
+   "nom": "Worldcrunch",
+   "quoi": "Site d’information",
+   "total": 1445559,
+   "annees": {
+    "2017": 613879,
+    "2019": 231249,
+    "2020": 13951,
+    "2022": 333517,
+    "2023": 252963
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "780612 - FOTOINMOTION - REPURPOSING AND ENRICHING IMAGES FOR IMMERSIVE STORYTELLING THROUGH SMART DIGITAL TOOLS",
+     "euros": 399375
+    },
+    {
+     "sujet": "101139698 - DO-JO - INTEGRATED COLLABORATIVE DONATION SOLUTION FOR JOURNALISM",
+     "euros": 252963
+    },
+    {
+     "sujet": "101053843 - PIX.T NEWS - PIX.T FOR NEWS & PHOTOJOURNALISM",
+     "euros": 247470
+    },
+    {
+     "sujet": "870935 - MESOC - MEASURING THE SOCIAL DIMENSION OF CULTURE",
+     "euros": 245200
+    }
+   ]
+  },
+  {
+   "nom": "Voxeurop",
+   "quoi": "Site d’information",
+   "total": 1194492,
+   "annees": {
+    "2016": 261648,
+    "2019": 106490,
+    "2022": 88987,
+    "2023": 294266,
+    "2024": 443102
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "30-CE-0840070/00-96 - DATA-DRIVEN NEWS PRODUCTION ON EU AFFAIRS - EUROPEAN DATA JOURNALISM NETWORK (EDDJ)",
+     "euros": 261648
+    },
+    {
+     "sujet": "PULSE- PERSPECTIVES, UPDATES, LANGUAGES, STORIES FROM EUROPE/ EUROPEAN MEDIA HUBS -CALL 2023/6521551",
+     "euros": 207851
+    },
+    {
+     "sujet": "DISPLAY2- ONE EUROPE, ENDLESS STORIES - CNECT/2023/6322424- EU MEDIA PLATFORMS",
+     "euros": 190062
+    },
+    {
+     "sujet": "DISPLAY EUROPE DEMOCRACY RUNS ON SCREENS - WP 2022 - PA - A EUROPEAN MEDIA PLATFORMS",
+     "euros": 176835
+    }
+   ]
+  },
+  {
+   "nom": "France Télévisions",
+   "quoi": "Chaînes publiques",
+   "total": 508428,
+   "annees": {
+    "2022": 175159,
+    "2023": 235999,
+    "2024": 97270
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "101123423 - TEMS - TRUSTED EUROPEAN MEDIA DATA SPACES",
+     "euros": 235999
+    },
+    {
+     "sujet": "WP 2021- EU MEDIA PLATFORM - PROJECT: A EUROPEAN PERSPECTIVE -CREATING A NETWORKED PAN-EUROPEAN NEWSROOM ANCHORED IN PUBLIC SERVICE VALUES",
+     "euros": 175159
+    },
+    {
+     "sujet": "/DNP EUROPE- A EUROPEAN PERSPECTIVE DIGITAL NEWS PLATFORMS: CONNECTING EUROPE THROUGH TRUSTED NEWS -CNECT/2023/6322424- EU MEDIA PLATFORMS",
+     "euros": 65437
+    },
+    {
+     "sujet": "101158653 - DE FACTO II - DE FACTO OBSERVATORY ON DISINFORMATION",
+     "euros": 31833
+    }
+   ]
+  },
+  {
+   "nom": "StreetPress",
+   "quoi": "Site d’information",
+   "total": 468387,
+   "annees": {
+    "2021": 71754,
+    "2022": 54709,
+    "2023": 193695,
+    "2024": 148229
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "SPHERA SCALE UP - WP 2022 - PA - A EUROPEAN PUBLIC SPHERE: A NEW ONLINE MEDIA OFFER FOR YOUNG EUROPEANS",
+     "euros": 193695
+    },
+    {
+     "sujet": "SPHERA COMMUNITY - WP 2023 - PA - A EUROPEAN PUBLIC SPHERE: A NEW ONLINE MEDIA OFFER FOR YOUNG EUROPEANS",
+     "euros": 148229
+    },
+    {
+     "sujet": "PILOT PROJECT - SPHERA-SOCIAL-FIRST MULTILINGUAL CONTENT PRODUCTION STRATEGY FOR THE NEXT GENERATION OF EUROPEANS",
+     "euros": 71754
+    },
+    {
+     "sujet": "SPHERA RELOADED/ PP-A EUROPEAN PUBLIC SPHERE: A NEW ONLINE MEDIA OFFER FOR YOUNG EUROPEANS-CALL- CNECT/I.3.(2021)5305937-",
+     "euros": 54709
+    }
+   ]
+  },
+  {
+   "nom": "Le Drenche",
+   "quoi": "Journal en ligne",
+   "total": 458379,
+   "annees": {
+    "2017": 25000,
+    "2022": 433379
+   },
+   "chef": 283379,
+   "projets": [
+    {
+     "sujet": "2021CE160AT184 - CALL 2021CE16BAT001 - PROPOSAL 64 - LEUROPE EN ACTIONS",
+     "euros": 283379
+    },
+    {
+     "sujet": "101079916 - IMPACT OF EUROPE - IMPACT OF EUROPE",
+     "euros": 150000
+    },
+    {
+     "sujet": "PAR CONVENTION DE SUBVENTION LE DRENCHE COMM/PAR/2017/02-16",
+     "euros": 25000
+    }
+   ]
+  },
+  {
+   "nom": "La Dépêche du Midi",
+   "quoi": "Presse régionale",
+   "total": 432990,
+   "annees": {
+    "2017": 432990
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "ALOE : AGRICULTURE LINK OCCITANIE-EUROPE",
+     "euros": 432990
+    }
+   ]
+  },
+  {
+   "nom": "Sud Ouest",
+   "quoi": "Presse régionale",
+   "total": 346265,
+   "annees": {
+    "2019": 283349,
+    "2022": 62916
+   },
+   "chef": 283349,
+   "projets": [
+    {
+     "sujet": "2018CE16BAT136 - CALL FOR MEDIA - PROPOSAL 32 - GRANT #BIDASOAFORUM",
+     "euros": 283349
+    },
+    {
+     "sujet": "101060250 - NEWSCRAFT - SERIOUSLY, PLAY THE THE NEWS!",
+     "euros": 62916
+    }
+   ]
+  },
+  {
+   "nom": "Alternatives économiques",
+   "quoi": "Magazine",
+   "total": 296279,
+   "annees": {
+    "2016": 120507,
+    "2019": 59356,
+    "2020": 54080,
+    "2022": 62336
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "30-CE-0840070/00-96 - DATA-DRIVEN NEWS PRODUCTION ON EU AFFAIRS - EUROPEAN DATA JOURNALISM NETWORK (EDDJ)",
+     "euros": 120507
+    },
+    {
+     "sujet": "MULTIMEDIA WP 2022-EDJNET 4 - A DATA JOURNALISM COMMUNITY FOR EUROPE - MEDIA NETWORKS: PRODUCTION AND DISSEMINATION OF DATA-DRIVEN NEWS CONTENT",
+     "euros": 62336
+    },
+    {
+     "sujet": "DATA-DRIVEN NEWS PRODUCTION ON EU AFFAIRS - EUROPEAN DATA JOURNALISM NETWORK (EDDJ)",
+     "euros": 59356
+    },
+    {
+     "sujet": "GRANT -CALL FOR PROPOSALS-DATA DRIVEN - PROJECTEDJNETS DATA THREADS",
+     "euros": 54080
+    }
+   ]
+  },
+  {
+   "nom": "Nice-Matin",
+   "quoi": "Presse régionale",
+   "total": 241187,
+   "annees": {
+    "2023": 241187
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "101112285 - IQMEDIA - IQ MEDIA: A COLLABORATIVE FRAMEWORK TOWARDS BUSINESS TRANSFORMATION, INNOVATION, QUALITY JOURNALISM, AND ADVANCED DIGITAL SKILLS IN THE MEDIA ENVIRONMENT COVERING GREECE, CYPRUS, FRANCE, AND PORTUGAL.",
+     "euros": 241187
+    }
+   ]
+  },
+  {
+   "nom": "TV7 Bordeaux",
+   "quoi": "Télévision locale",
+   "total": 181373,
+   "annees": {
+    "2018": 181373
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "GRANT - CALL FOR MEDIA - EUROPE(S)",
+     "euros": 181373
+    }
+   ]
+  },
+  {
+   "nom": "Média’Pi !",
+   "quoi": "Site d’information en langue des signes",
+   "total": 160143,
+   "annees": {
+    "2023": 160143
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "101111914 - DJE - PROMOTING AND EXPANDING DEAF JOURNALISM IN EUROPE THROUGH SIGN LANGUAGES",
+     "euros": 160143
+    }
+   ]
+  },
+  {
+   "nom": "Le Courrier des Balkans",
+   "quoi": "Site d’information",
+   "total": 154202,
+   "annees": {
+    "2024": 154202
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "101180285 - MOST - MEDIA ORGANISATIONS FOR STRONGER TRANSNATIONAL JOURNALISM",
+     "euros": 154202
+    }
+   ]
+  },
+  {
+   "nom": "Spicee",
+   "quoi": "Documentaires en ligne",
+   "total": 131982,
+   "annees": {
+    "2023": 131982
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "101101602 - EVF - EUROPEAN VOD FACTORY",
+     "euros": 131982
+    }
+   ]
+  },
+  {
+   "nom": "Euradio",
+   "quoi": "Radio",
+   "total": 118413,
+   "annees": {
+    "2015": 73413,
+    "2019": 45000
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "PARTENARIAT STRATEGIQUE MOBILISER SUR LE WEB",
+     "euros": 47127
+    },
+    {
+     "sujet": "SOUTIEN DE PROJETS DE LA SOCIETE CIVILE",
+     "euros": 45000
+    },
+    {
+     "sujet": "PARTENARIAT STRATEGIQUE 2015 COMM/PAR/2015-02",
+     "euros": 15996
+    },
+    {
+     "sujet": "PAR RADIO EUROPÉENNE NANTAISE - EURADIONANTES PATRONAGES 2015 COMM/PAR/2015-07",
+     "euros": 10290
+    }
+   ]
+  },
+  {
+   "nom": "Le Figaro",
+   "quoi": "Presse nationale",
+   "total": 110668,
+   "annees": {
+    "2019": 110668
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "DATA-DRIVEN NEWS PRODUCTION ON EU AFFAIRS-",
+     "euros": 110668
+    }
+   ]
+  },
+  {
+   "nom": "RCF",
+   "quoi": "Radio",
+   "total": 95730,
+   "annees": {
+    "2015": 5730,
+    "2018": 45000,
+    "2019": 45000
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "SOUTIEN DE PROJETS DE LA SOCIETE CIVILE",
+     "euros": 90000
+    },
+    {
+     "sujet": "PAR RCF CHARENTE-MARITIME PATRONAGES 2015 COMM/PAR/2015-05",
+     "euros": 5730
+    }
+   ]
+  },
+  {
+   "nom": "Ràdio País",
+   "quoi": "Radio locale",
+   "total": 80175,
+   "annees": {
+    "2024": 80175
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "101128369 - TRAMONTANA IV - COLLECTION, CATALOGUING, ARTISTIC CO-CREATION AND CO-DISSEMINATION OF THE INTANGIBLE CULTURAL HERITAGE OF EUROPE'S RURAL AND MOUNTAINOUS TERRITORIES",
+     "euros": 80175
+    }
+   ]
+  },
+  {
+   "nom": "Libération",
+   "quoi": "Presse nationale",
+   "total": 55101,
+   "annees": {
+    "2022": 27816,
+    "2024": 27284
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "101054248 - EF - EUROPEAN FOCUS IS A CROSS-BORDER NEWSLETTER THAT SHEDS LIGHT ON A WEEKLY CHANGING EUROPEAN TOPIC. IT IS PRODUCED COLLABORATIVELY BY AN EUROPEAN CONSORTIUM OF 10 ACCLAIMED NEWS MEDIA AND ESTABLISHES AN INNOVATIVE EDITORIAL PROCESS.",
+     "euros": 27816
+    },
+    {
+     "sujet": "101158653 - DE FACTO II - DE FACTO OBSERVATORY ON DISINFORMATION",
+     "euros": 27284
+    }
+   ]
+  },
+  {
+   "nom": "20 Minutes",
+   "quoi": "Presse nationale",
+   "total": 44338,
+   "annees": {
+    "2024": 44338
+   },
+   "chef": 0,
+   "projets": [
+    {
+     "sujet": "101158653 - DE FACTO II - DE FACTO OBSERVATORY ON DISINFORMATION",
+     "euros": 44338
+    }
+   ]
+  }
+ ],
+ "sphera": [
+  {
+   "annee": "2021",
+   "nom": "Sphera",
+   "total": 1224745,
+   "parts": {
+    "BABEL INTERNATIONAL ASSOCIATION": 297431,
+    "STICHTING ARE WE EUROPE": 213686,
+    "BULLE MEDIA": 177181,
+    "ARTY FARTY ASSOCIATION": 171234,
+    "DINAMO SRL": 91229,
+    "STREET PRESS": 71754,
+    "COOPERATIVA EDITORIAL S. COOP": 50557,
+    "EDITORIALE LINKIESTA.IT SRL": 50557,
+    "HOME TOWN MEDIA GMBH": 50557,
+    "OUTRIDERS SPOLKA NOT-FOR-PROFIT SPOLKA OGRANICZONA ODPOWIEDZIALNOSCIA": 50557
+   }
+  },
+  {
+   "annee": "2022",
+   "nom": "Sphera Reloaded",
+   "total": 799996,
+   "parts": {
+    "BABEL INTERNATIONAL ASSOCIATION": 295871,
+    "BULLE MEDIA": 96564,
+    "DINAMO SRL": 56285,
+    "STOWARZYSZENIE IM. STANISLAWA BRZOZOWSKIEGO": 54736,
+    "MAGYAR JETI ZARTKORUEN MUKODO RESZVENYTARSASAG": 54710,
+    "STREET PRESS": 54709,
+    "CONTENT FARM SRL": 54549,
+    "COOPERATIVA EDITORIAL S. COOP": 53457,
+    "FOTAGOGOS PARAGOGI KAI DIAXEIRISI FOTOGRAFIAS KAI VIDEO ETAIREIA PERIORISME NHS EYTHINIS": 49546,
+    "ARTY FARTY ASSOCIATION": 29571
+   }
+  },
+  {
+   "annee": "2023",
+   "nom": "Sphera Scale Up",
+   "total": 1940094,
+   "parts": {
+    "BABEL INTERNATIONAL ASSOCIATION": 639131,
+    "STREET PRESS": 193695,
+    "BULLE MEDIA": 184584,
+    "ALFEMMINILE SRL": 171555,
+    "STOWARZYSZENIE IM. STANISLAWA BRZOZOWSKIEGO": 148588,
+    "COOPERATIVA EDITORIAL S. COOP": 144684,
+    "MAGYAR JETI ZARTKORUEN MUKODO RESZVENYTARSASAG": 144269,
+    "FOTAGOGOS PARAGOGI KAI DIAXEIRISI FOTOGRAFIAS KAI VIDEO ETAIREIA PERIORISME NHS EYTHINIS": 136189,
+    "DINAMO SRL": 124343,
+    "ARTY FARTY ASSOCIATION": 53056
+   }
+  },
+  {
+   "annee": "2024",
+   "nom": "Sphera Community",
+   "total": 1575482,
+   "parts": {
+    "MEDIANES SAS": 529365,
+    "EUROPOD - BULLE MEDIA": 157589,
+    "STREET PRESS": 148229,
+    "ARTY FARTY ASSOCIATION": 116839,
+    "ALFEMMINILE SRL": 115072,
+    "COOPERATIVA EDITORIAL S. COOP": 112521,
+    "FOTAGOGOS PARAGOGI KAI DIAXEIRISI FOTOGRAFIAS KAI VIDEO ETAIREIA PERIORISME NHS EYTHINIS": 107719,
+    "MAGYAR JETI ZARTKORUEN MUKODO RESZVENYTARSASAG": 105921,
+    "STOWARZYSZENIE IM. STANISLAWA BRZOZOWSKIEGO": 104707,
+    "DINAMO SRL": 77520
+   }
+  },
+  {
+   "annee": "2025",
+   "nom": "Sphera Movement",
+   "total": 1665469,
+   "parts": {
+    "MEDIANES SAS": 1665469
+   }
+  }
+ ]
+}

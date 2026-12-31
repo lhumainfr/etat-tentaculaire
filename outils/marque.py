@@ -6,7 +6,9 @@ import entrees
 D = pathlib.Path(__file__).resolve().parent
 SOCIALS = (D/'socials.html').read_text(encoding='utf8')
 
-ICONE = '''<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="etBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee7a52"/><stop offset="1" stop-color="#b8431d"/></linearGradient></defs><rect width="64" height="64" fill="url(#etBg)"/><path d="M32 11c11 0 17 7.5 17 16 0 5-2 8-3.5 11 2.5 3 5.5 5 8 5.5-5 3-10 1-12.500-3-.8 3-2.200 5-4.200 6.500-.4-3 .4-5 1.200-6.500h-12c.8 1.500 1.600 3.500 1.200 6.500-2-1.500-3.400-3.500-4.200-6.500C21 42.500 16 44.500 11 41.500c2.500-.5 5.500-2.500 8-5.500C17.500 33 15 30 15 27c0-8.500 6-16 17-16z" fill="#fff" fill-opacity=".96"/><g fill="#2d2d2d"><circle cx="26" cy="27" r="3.200"/><circle cx="38" cy="27" r="3.200"/></g></svg>'''
+# Logo : la tête du pied de page, qui dépasse d'une vague (aussi dans favicon.svg, apple-touch-icon.png et og.png)
+ICONE = ('<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><rect width="64" height="64" fill="#eeb04a"/><g transform="translate(32 37) scale(.26)">' + entrees.TETE_G
+         + '</g><path d="M-8 64V54q4-3.6 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0V64Z" fill="#2f2823"/></svg>')
 
 CSS = '''
 .marque{display:flex;align-items:center;gap:13px;min-width:0;pointer-events:auto}
@@ -108,7 +110,7 @@ BARRE_CSS = '''html{scroll-padding-top:84px}
 # Où l'on est : adresse, puis les étapes depuis l'accueil
 CHEMINS = {'taille/': [('Taille de l’État', 'taille/')], 'medias/': [('Médias d’État', 'medias/')],
            'medias/pieuvre/': [('Médias d’État', 'medias/'), ('La pieuvre', 'medias/pieuvre/')],
-           'cout/': [('Coût de l’État', 'cout/')], 'sources/': [('Sources', 'sources/')]}
+           'cout/': [('Coût de l’État', 'cout/')], 'sources/': [('Sources', 'sources/')], 'a-propos/': [('À propos', 'a-propos/')]}
 def barre(prefixe, chemin):
     # chemin : adresse de la page depuis la racine ('', 'taille/', 'medias/pieuvre/'...)
     et = CHEMINS.get(chemin, []); m = bloc(prefixe); ici = ''
@@ -120,7 +122,7 @@ def barre(prefixe, chemin):
         m = m.replace('<div class="marque-pub">', ou + '<div class="marque-pub">', 1)
     return f'<header class="barre"><div class="barre-l">{m}{ici}{bouton_menu()}</div><div class="vague" aria-hidden="true"></div></header>'
 
-# ---------- Menu : panneau sous la barre (ordinateur), pleine page (téléphone) ; quatre blocs, puis Apparence, Newsletter, Langue ----------
+# ---------- Menu : panneau sous la barre (ordinateur), pleine page (téléphone) ; cinq blocs, puis Apparence, Newsletter, Langue ----------
 MENU_CSS = '''.menu-o,.menu-x{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px;margin-left:auto;border-radius:999px;border:1px solid var(--ligne);background:var(--carte);color:var(--ink);font:600 15px/1 Roboto,"Helvetica Neue",Arial,sans-serif;cursor:pointer;pointer-events:auto;flex-shrink:0;transition:border-color .2s,color .2s}
 .menu-o:hover,.menu-x:hover{border-color:var(--cor);color:var(--acc)}.menu-o svg,.menu-x svg{width:20px;height:20px;flex-shrink:0}
 .menu-o path{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.menu-o:hover path:first-child{transform:translateX(2px)}.menu-o:hover path:last-child{transform:translateX(-2px)}
@@ -129,9 +131,9 @@ dialog.menu[open]{display:flex;flex-direction:column;clip-path:inset(0)}@startin
 dialog.menu::backdrop{background:rgba(20,15,12,0);transition:background .34s,overlay .34s allow-discrete,display .34s allow-discrete}dialog.menu[open]::backdrop{background:rgba(20,15,12,.55)}@starting-style{dialog.menu[open]::backdrop{background:rgba(20,15,12,0)}}
 .menu .barre-l{flex-shrink:0;transition:none}
 html[data-theme=sombre] dialog.menu{box-shadow:inset 0 -1px var(--ligne)}
-.menu .blocs{grid-template-columns:repeat(4,1fr);width:100%;max-width:1084px;margin:0 auto;padding:22px 22px 0}
+.menu .blocs{grid-template-columns:repeat(5,1fr);width:100%;max-width:1240px;margin:0 auto;padding:22px 22px 0}
 .menu .bloc:focus-visible{border-radius:16px}
-.menu-b{display:flex;align-items:center;gap:14px 40px;width:100%;max-width:1084px;margin:0 auto;padding:18px 22px 20px;box-sizing:border-box;flex-shrink:0;font:14px/1 Roboto,"Helvetica Neue",Arial,sans-serif}
+.menu-b{display:flex;align-items:center;gap:14px 40px;width:100%;max-width:1240px;margin:0 auto;padding:18px 22px 20px;box-sizing:border-box;flex-shrink:0;font:14px/1 Roboto,"Helvetica Neue",Arial,sans-serif}
 .menu-b>div{display:flex;align-items:center;gap:14px}.menu-b>div:last-child{margin-left:auto}.menu-b>div>span{color:var(--note)}
 .seg{display:flex;padding:3px;border-radius:999px;background:var(--soft)}
 .seg>*{display:block;padding:10px 16px;border:0;border-radius:999px;background:none;color:var(--gris);font:600 14px/1 Roboto,"Helvetica Neue",Arial,sans-serif;text-decoration:none;cursor:pointer}
@@ -158,9 +160,10 @@ dialog.news[open]{animation:newsIn .4s cubic-bezier(.2,.8,.2,1)}dialog.news[open
 @media(max-width:600px){.menu-o,.menu-x{height:40px;padding:0 14px;font-size:14px;gap:8px}}
 @media(prefers-reduced-motion:reduce){dialog.menu,dialog.menu::backdrop{transition:none}}
 @media(max-height:560px) and (min-width:560px){dialog.news{width:660px}.news-c{display:grid;grid-template-columns:200px 1fr}.news-v>svg{position:absolute;inset:0;height:100%}.news-b{padding:26px 26px 24px;align-self:center}.news-b h2{padding-right:40px;font-size:24px}
-dialog.menu{height:100dvh;border-radius:0}.menu .blocs{flex:1;min-height:0;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:8px;padding:12px 16px 0}.menu .bloc{height:auto;min-height:0;border-radius:12px}.menu .bloc>svg{left:0;right:auto;width:100%;top:8px;height:calc(100% - 50px)}.menu .bloc b{left:12px;bottom:12px;font-size:clamp(16px,2.3vw,20px)}
+dialog.menu{height:100dvh;border-radius:0}.menu .blocs{flex:1;min-height:0;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:8px;padding:12px 16px 0}.menu .bloc{height:auto;min-height:0;border-radius:12px}.menu .bloc>svg{left:0;right:auto;width:100%;top:8px;height:calc(100% - 50px)}.menu .bloc b{left:12px;bottom:12px;font-size:clamp(16px,2.3vw,20px)}
 .menu-b{flex-wrap:nowrap;gap:12px;padding:8px 16px}.menu-b>div>span{display:none}.news-o{order:0;flex:0 1 auto;margin:0 auto}}
 '''
+FAVICON = '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
 def hreflang(chemin):
     b = 'https://etattentaculaire.lhumain.info/'
     return f'<link rel="alternate" hreflang="fr" href="{b}{chemin}"><link rel="alternate" hreflang="en" href="{b}en/{chemin}">'

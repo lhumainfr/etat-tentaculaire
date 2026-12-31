@@ -29,10 +29,11 @@ def tentacule(segs, w0, w1, fill, vent=None, cote=1, n=18, debut=0.0):
 CREME, ENCRE, CORAIL, CLAIR, OCRE = '#fff6ea', '#2a2420', '#d85a30', '#f19a78', '#eeb04a'
 CORPS = 'M0-128C68-128 104-82 102-28C101 6 84 24 88 52C92 84 64 104 0 104C-64 104-92 84-88 52C-84 24-101 6-102-28C-104-82-68-128 0-128Z'
 
-# tête qui dépasse du pied de page
-TETE = (f'<svg viewBox="-108 -132 216 240"><path d="{CORPS}" fill="{CORAIL}"/><path d="M-64-84C-40-108 0-112 22-104" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/>'
-        f'<g fill="#fff"><ellipse cx="-36" cy="-8" rx="22" ry="25"/><ellipse cx="36" cy="-8" rx="22" ry="25"/></g><g fill="{ENCRE}"><circle cx="-36" cy="2" r="10"/><circle cx="36" cy="2" r="10"/></g>'
-        '<path d="M-62-36L-14-26M62-36L14-26" stroke="#8a3512" stroke-width="7" stroke-linecap="round"/></svg>')
+# tête qui dépasse d'une vague : pied de page, logo, bloc À propos
+TETE_G = (f'<path d="{CORPS}" fill="{CORAIL}"/><path d="M-64-84C-40-108 0-112 22-104" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/>'
+          f'<g fill="#fff"><ellipse cx="-37" cy="-10" rx="25" ry="28"/><ellipse cx="37" cy="-10" rx="25" ry="28"/></g><g class="regard" fill="{ENCRE}"><circle cx="-36" cy="0" r="12"/><circle cx="38" cy="0" r="12"/></g>'
+          '<path d="M-66-42L-13-30M66-42L13-30" stroke="#8a3512" stroke-width="9" stroke-linecap="round"/>')
+TETE = f'<svg viewBox="-108 -132 216 240">{TETE_G}</svg>'
 
 def _lettre():
     # fenêtre d'inscription : la pieuvre tend une enveloppe
@@ -101,18 +102,24 @@ def _sources():
              f'<g class="oeil"><circle cx="178" cy="146" r="25" fill="{ENCRE}"/><circle cx="187" cy="136" r="8" fill="#fff"/></g><circle cx="178" cy="142" r="54" fill="none" stroke="{ENCRE}" stroke-width="13"/>')
     return _svg(page + f'<g class="loupe">{loupe}{bras}</g>')
 
+def _apropos():
+    # la tête sort de la vague (dessinée en CSS) et fait signe
+    g = tentacule([((66, 260), (60, 190), (22, 180), (30, 128)), ((30, 128), (36, 92), (72, 92), (68, 120))], 32, 9, CORAIL, CLAIR, -1, debut=.1)
+    d = tentacule([((234, 260), (240, 190), (282, 176), (268, 118)), ((268, 118), (260, 84), (222, 88), (230, 118))], 32, 9, CORAIL, CLAIR, 1, debut=.1)
+    return f'<svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g class="br g">{g}</g><g class="br d">{d}</g><g class="tete"><g transform="translate(150 140) scale(.86)">{TETE_G}</g></g></svg>'
+
 FLECHE = '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>'
 LETTRE = _lettre()
 PETITE = _medias()
-_IMG = {'taille': _taille(), 'medias': _medias(), 'cout': _cout(), 'sources': _sources()}
-NOMS = {'taille': 'Taille de l’État', 'medias': 'Médias d’État', 'cout': 'Coût de l’État', 'sources': 'Sources'}
+_IMG = {'taille': _taille(), 'medias': _medias(), 'cout': _cout(), 'sources': _sources(), 'a-propos': _apropos()}
+NOMS = {'taille': 'Taille de l’État', 'medias': 'Médias d’État', 'cout': 'Coût de l’État', 'sources': 'Sources', 'a-propos': 'À propos'}
 def blocs(prefixe='', actif='', cles=('taille', 'medias', 'cout'), courant='page'):
     """actif : bloc à marquer ; courant : « page » si c'est la page affichée, « true » si c'en est une sous-page."""
     return ''.join(f'<a class="bloc b-{k}" href="{prefixe}{k}/"' + (f' aria-current="{courant}"' if k == actif else '') + f'>{_IMG[k]}<b>{NOMS[k]}</b>{FLECHE}</a>' for k in cles)
 def suite(prefixe, actif):
     """Bas de page : les autres parties du site."""
     return ('<nav class="visite" aria-labelledby="visite-t"><h2 id="visite-t">Continuer la visite</h2><div class="blocs petits">'
-            + blocs(prefixe, cles=[k for k in NOMS if k != actif]) + '</div></nav>')
+            + blocs(prefixe, cles=[k for k in NOMS if k not in (actif, 'a-propos')][:3]) + '</div></nav>')
 HTML = '<nav class="blocs" aria-label="Les trois parties du site">' + blocs() + '</nav>'
 
 CSS = """
@@ -120,13 +127,15 @@ CSS = """
 .bloc{--f:#d85a30;--t:#fff;position:relative;display:block;height:372px;overflow:hidden;border-radius:20px;background:var(--f);color:var(--t);text-decoration:none;isolation:isolate}
 .b-medias{--f:#2f2823}.b-cout{--f:#eeb04a;--t:#2a2420}.b-sources{--f:#3f6b78}
 html[data-theme=sombre] .b-medias{--f:#40352e}
+.b-a-propos{--f:#e6cfa9;--t:#fff6ea}.b-a-propos::after{content:"";position:absolute;left:0;right:0;bottom:0;height:86px;background:#2f2823;--vg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 22' preserveAspectRatio='none'%3E%3Cpath d='M0 22V11Q22-7 44 11T88 11V22Z'/%3E%3C/svg%3E");-webkit-mask:var(--vg) repeat-x center top/64px 16px,linear-gradient(#000,#000) no-repeat 0 15px/100% 100%;mask:var(--vg) repeat-x center top/64px 16px,linear-gradient(#000,#000) no-repeat 0 15px/100% 100%}
+.b-a-propos :is(b,i){z-index:1}.bloc.b-a-propos:is(:hover,:focus-visible) i{color:#2f2823}
 .bloc>svg{position:absolute;left:0;top:18px;width:100%;height:calc(100% - 96px);overflow:visible}
 .bloc b{position:absolute;left:20px;bottom:22px;font:700 25px/1.1 "Source Serif 4",Georgia,serif;letter-spacing:-.01em}
 .bloc i{position:absolute;right:16px;bottom:16px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid currentColor;transition:background .25s,color .25s}
 .bloc i svg{width:20px;height:20px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .bloc:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .bloc svg g,.bloc svg path,.bloc svg circle{transform-box:view-box}
-.bloc .br,.bloc .yeux,.bloc .ant,.bloc .regard,.bloc .cran,.bloc .piece,.bloc .prise,.bloc .loupe,.bloc .oeil,.bloc .feuille{transition:transform .55s cubic-bezier(.2,.9,.25,1.15)}
+.bloc .br,.bloc .yeux,.bloc .ant,.bloc .regard,.bloc .cran,.bloc .piece,.bloc .prise,.bloc .loupe,.bloc .oeil,.bloc .feuille,.bloc .tete{transition:transform .55s cubic-bezier(.2,.9,.25,1.15)}
 .bloc .br{transition-delay:calc(var(--k)*22ms)}
 .bloc .ant.g{transform-origin:140px 92px}.bloc .ant.d{transform-origin:160px 92px}.bloc .cran{transform-origin:231px 122px}
 .bloc .onde{opacity:0;transition:opacity .3s}.bloc .onde:first-child{opacity:.9}
@@ -136,6 +145,7 @@ html[data-theme=sombre] .b-medias{--f:#40352e}
 .bloc:is(:hover,:focus-visible) .br.g{transform:translateX(-9px)}.bloc:is(:hover,:focus-visible) .br.d{transform:translateX(9px)}.bloc:is(:hover,:focus-visible) .br.b{transform:translateY(9px)}
 .bloc:is(:hover,:focus-visible) .yeux{transform:translate(-8px,10px)}
 .bloc:is(:hover,:focus-visible) .ant.g{transform:rotate(-9deg)}.bloc:is(:hover,:focus-visible) .ant.d{transform:rotate(9deg)}
+.bloc:is(:hover,:focus-visible) .tete{transform:translateY(-10px)}
 .bloc:is(:hover,:focus-visible) .cran{transform:rotate(130deg)}
 .bloc:is(:hover,:focus-visible) .regard{animation:regard 1.8s ease-in-out infinite}
 .bloc:is(:hover,:focus-visible) .onde{animation:onde 1.2s calc(var(--k)*.16s) ease-out infinite}
@@ -151,5 +161,6 @@ html[data-theme=sombre] .b-medias{--f:#40352e}
 .petits .bloc[aria-current] b{text-decoration:underline wavy 2px;text-underline-offset:.22em}
 .visite{margin-top:64px}.visite h2{margin:0;font:700 26px/1.2 "Source Serif 4",Georgia,serif}.visite .blocs{margin:14px 0 0}
 @media(max-width:820px){.visite .blocs{gap:10px}.petits .bloc{height:116px}.petits .bloc>svg{left:auto;right:-6px;top:8px;width:54%;height:calc(100% - 16px)}.petits .bloc i{display:none}}
+.petits .b-a-propos::after{height:66px}.petits .b-a-propos>svg{top:10px;height:calc(100% - 66px)}@media(max-width:820px){.petits .b-a-propos::after{height:58px}.petits .b-a-propos>svg{top:6px;height:calc(100% - 54px)}}@media(max-width:820px) and (max-height:720px) and (orientation:portrait){.petits .b-a-propos>svg{z-index:2;top:8px;height:100%}}
 @media(prefers-reduced-motion:reduce){.bloc *{transition:none!important;animation:none!important}}
 """

@@ -16,7 +16,7 @@ GROUPES = [
   ('annexe-jaune-effort-financier', 'Subventions aux associations', 'Ministères économiques et financiers', 'Annexe jaune du projet de loi de finances pour 2025 : montants versés en 2023.'),
   ('aides-a-la-presse', 'Aides à la presse', 'Ministère de la Culture', 'Les aides individuelles reçues par chaque titre de presse.')]),
  ('medias', 'Médias', [
-  ('l26-156-3191', 'Crédits 2026 de l’audiovisuel public', 'Sénat, commission des finances', 'Le budget des sociétés de l’audiovisuel public.'),
+  ('l26-156-3191', 'Crédits 2026 de l’audiovisuel public', 'Sénat, commission des finances', 'Le budget de l’audiovisuel public, de l’AFP, de la presse et des radios associatives.'),
   ('AVISANR5L17B1990', 'Avis sur TV5 Monde', 'Assemblée nationale', 'La part de la France dans le budget de TV5 Monde.'),
   ('a26-162-10', 'Rapport sur les chaînes parlementaires', 'Sénat', 'Le budget de LCP et de Public Sénat.'),
   ('laudiovisuel-public-en-france', 'L’audiovisuel public en France', 'Arcom', 'L’organisation de l’audiovisuel public.'),
@@ -24,6 +24,9 @@ GROUPES = [
   ('results-2026-call', 'Appel paneuropéen 2026', 'Commission européenne', 'Les quatre projets retenus, dont ceux d’Euronews, et leur montant.'),
   ('four-media-consortia', 'ENTR et projets pour la jeunesse', 'Commission européenne', 'Les médias pour jeunes Européens financés par la Commission.'),
   ('multimedia-actions', 'Actions multimédias', 'Commission européenne', 'Le montant prévu pour 2026.'),
+  ('financial-transparency-system', 'Système de transparence financière', 'Commission européenne', 'Les subventions reçues par chaque média depuis 2014 : Euronews, Arte, StreetPress, etc.'),
+  ('rcr_euronews', 'Rapport sur Euronews', 'Cour des comptes européenne', 'Les sommes versées à Euronews de 2014 à 2018, pour vérifier le registre.'),
+  ('eu-supports-two-media-consortia', 'Réseaux Sphera et ENTR', 'Commission européenne', 'La convention de 2022, avec StreetPress parmi les neuf médias.'),
   ('wiki/Euronews', 'Actionnariat d’Euronews', 'Wikipédia', 'La liste des actionnaires. Source secondaire, à recouper.')]),
  ('taille', 'Organisation de l’État', [
   ('composition-du-gouvernement', 'Composition du gouvernement', 'info.gouv.fr', 'Les ministères et leurs titulaires.'),

@@ -9,6 +9,7 @@ CSS = """
 .acc[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
 .acc>summary:hover{background:var(--soft)}
 .acc .at{font:700 19px/1.25 "Source Serif 4",Georgia,serif;color:var(--ink)}
+.acc .at:only-child{flex:1}
 .acc .av{margin-left:auto;text-align:right;font-size:13px;color:var(--note);line-height:1.3}
 .acc .ab{padding:2px 18px 18px;border-top:1px solid var(--ligne2)}
 .acc .ab>h2:first-child,.acc .ab>h3:first-child{margin-top:16px}

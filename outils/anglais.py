@@ -5,7 +5,7 @@ Clé = texte français, espaces normalisées, nombres remplacés par #, mois par
 import re, json, html, pathlib, sys
 R = pathlib.Path(__file__).resolve().parent.parent
 DICO = pathlib.Path(__file__).resolve().parent/'en.json'
-PAGES = ['', 'taille/', 'medias/', 'medias/pieuvre/', 'cout/', 'sources/']
+PAGES = ['', 'taille/', 'medias/', 'medias/pieuvre/', 'cout/', 'sources/', 'a-propos/']
 MOIS = dict(zip('janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(),
                 'January February March April May June July August September October November December'.split()))
 NB = re.compile(r'\d+(?: \d{3})*(?:,\d+)?'); RM = re.compile(r'\b(' + '|'.join(MOIS) + r')\b')

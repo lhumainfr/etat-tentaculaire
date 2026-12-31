@@ -1,7 +1,7 @@
 """Accueil : question, trois entrées, puis le contenu tiré des données (journée de dépense, cases, médias, évolution).
 Chaque section renvoie à la page qui détaille. Les médias restent sans montant."""
 import html
-import entrees
+import entrees, heros
 e = html.escape
 def fr(x, d=1): return f'{x:,.{d}f}'.replace(',', ' ').replace('.', ',')
 def lien(h, t): return f'<a class="suite" href="{h}">{t}{entrees.FLECHE}</a>'
@@ -44,7 +44,7 @@ def medias(pr):
     m = lambda l: ''.join(f'<li>{e(x)}</li>' for x in l)
     return (f'<section class="ac mur" id="chaines"><h2>Les médias financés sur fonds publics</h2><ul class="m-et" aria-label="Médias d’État">{m(ETAT)}</ul>'
             f'<div class="m-eu"><div><h3>Avec d’autres États ou l’Union européenne</h3><ul>{m(SUPRA)}</ul></div>'
-            f'<div><h3>Presse financée</h3><p><b>{d["beneficiaires"]}</b> bénéficiaires en {d["annee"]}</p></div></div>{lien("medias/", "Voir qui ils sont")}</section>')
+            f'<div><h3>Médias subventionnés</h3><p><b>{d["beneficiaires"]}</b> bénéficiaires en {d["annee"]}</p></div></div>{lien("medias/", "Voir qui ils sont")}</section>')
 
 def evolution(co):
     S = co['serie_depenses_pib']; lo, hi = 50, 63; N = len(S) - 1
@@ -66,33 +66,24 @@ def evolution(co):
             f'<div class="cx" aria-hidden="true"><span>{S[0]["annee"]}</span><span>2005</span><span>2015</span><span>{S[-1]["annee"]}</span></div></figure>'
             f'<figure><figcaption>En Europe, en {E[0]["annee"]}</figcaption><ul class="eu">{eu}</ul></figure></div>{lien("cout/#evolution", "Voir les dépenses et la dette")}</section>')
 
-def corps(hero, co, pr, arbre):
+def corps(co, pr, arbre):
     h = f"""<section class="hero"><div class="hero-t"><h1>Combien coûte l’État ?</h1>
 <p class="rep"><b>{fr(co["depenses_meur"]/1000, 0)} milliards d’euros</b> dépensés en {co["annee"]} par l’État, les collectivités et la Sécurité sociale.</p>
 <p class="lead">L’organigramme de tout ce qui le compose, les médias qu’il finance, et ce que tout cela coûte.</p></div>
-<div class="hero-v">{hero}</div></section>
+{heros.corps(co, arbre, FONC)}</section>
 {entrees.HTML}
 {jour(co)}{cases(arbre)}{medias(pr)}{evolution(co)}
 <section class="ac fin"><h2>Chaque chiffre a sa source</h2><p>Eurostat, lois de finances, ministère de la Culture, Commission européenne : l’année et l’origine sont indiquées partout.</p>{lien("sources/", "Voir les sources")}</section>
 """
-    return h.replace(" :", "\u00a0:") + JS
+    return h.replace(" :", "\u00a0:") + JS + heros.JS
 
 # les tentacules poussent quand la section arrive à l'écran ; sans script, tout est déjà visible
 JS = """<script>(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 var o=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting){x.target.classList.remove('att');o.unobserve(x.target)}})},{threshold:.15});
 document.querySelectorAll('.jour,.evo').forEach(function(s){if(s.getBoundingClientRect().top>innerHeight){s.classList.add('att');o.observe(s)}})})()</script>"""
 
-CSS = """
-.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:center;margin:20px 0 24px}
-.hero h1{font-size:clamp(40px,6.6vw,76px);line-height:1;margin:0 0 18px;letter-spacing:-.025em;text-wrap:balance}
-.hero .rep{font-size:clamp(20px,2.3vw,26px);line-height:1.3;margin:0 0 8px}.hero .rep b{color:var(--acc)}
-.hero .lead{font-size:18px;line-height:1.5;color:var(--gris);margin:0;max-width:32em}
-.hero-v{display:grid;place-items:center}.hero-pieuvre{width:100%;max-width:310px;height:auto}
-.hero-pieuvre .t{transform-box:fill-box;transform-origin:50% 0;animation:balance 5s ease-in-out infinite}
-.hero-pieuvre .t1,.hero-pieuvre .t3,.hero-pieuvre .t5,.hero-pieuvre .t7{animation-delay:-2.5s;animation-direction:reverse}
-.hero-pieuvre .t2,.hero-pieuvre .t4{animation-delay:-1.2s}
-@keyframes balance{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-@media(prefers-reduced-motion:reduce){.hero-pieuvre .t{animation:none}}
+CSS = heros.CSS + """
+
 .ac{margin:84px 0 0;scroll-margin-top:20px}
 .ac h2{font-size:clamp(28px,4.2vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
 .ac>p{font-size:18px;color:var(--gris);margin:0 0 30px;max-width:44em;text-wrap:pretty}
@@ -139,9 +130,9 @@ CSS = """
 .eu i{grid-column:1/-1;grid-row:2;height:9px;border-radius:5px;background:var(--ligne);transition:width .9s cubic-bezier(.2,.8,.2,1)}.att .eu i{width:0!important}
 .eu b{font-variant-numeric:tabular-nums}.eu .f{color:var(--ink);font-weight:700}.eu .f i{background:var(--cor)}.eu .u{color:var(--ink)}.eu .u i{background:var(--ink)}
 .fin{margin-bottom:20px}.fin>p{margin-bottom:0}
-@media(max-width:820px){.hero{grid-template-columns:1fr auto;gap:8px;margin:18px 0 20px}.hero-pieuvre{width:210px}.ac{margin-top:64px}
+@media(max-width:820px){.ac{margin-top:64px}
 .jour li{grid-template-columns:1fr;gap:2px;padding-bottom:12px}.jl{text-align:left}.jl small{display:inline}.jl b{display:block}.jt{min-height:46px;padding-right:74px}.jour .suite{margin-left:0;margin-top:14px}
 .cases ul{columns:2;column-gap:28px}.eg{grid-template-columns:1fr;gap:40px}.mur{padding:32px 22px}.m-eu{grid-template-columns:1fr}}
-@media(max-width:600px){.hero{grid-template-columns:1fr;position:relative}.hero h1{padding-right:104px;font-size:clamp(38px,11.4vw,56px)}.hero-v{position:absolute;right:-14px;top:-8px}.hero-pieuvre{width:124px}
+@media(max-width:600px){
 .cases ul{columns:1}.cb{height:240px}.rp.d u{display:none}.rp.h:nth-of-type(n){font-size:12px}}
 """

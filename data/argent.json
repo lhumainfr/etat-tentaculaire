@@ -1,42 +1,284 @@
 {
-"sources": {
- "senat-credits": ["Crédits 2026 de l’audiovisuel public, commission des finances du Sénat","https://www.senat.fr/rap/l26-156-319/l26-156-3191.pdf"],
- "senat-parl": ["Chaînes parlementaires, rapport du Sénat","https://www.senat.fr/rap/a26-162-10/a26-162-10_mono.html"],
- "an-tv5": ["TV5 Monde, avis de l’Assemblée nationale","https://www.assemblee-nationale.fr/dyn/opendata/AVISANR5L17B1990-tVIII.html"],
- "arcom": ["L’audiovisuel public en France, Arcom","https://www.arcom.fr/nous-connaitre/notre-institution/laudiovisuel-public-en-france"],
- "smm-arte": ["Arte France et groupement Arte, State Media Monitor","https://statemediamonitor.com/?p=1850"],
- "ce-pan": ["Appel paneuropéen 2026, Commission européenne","https://digital-strategy.ec.europa.eu/en/news/results-2026-call-proposals-pan-european-reporting"],
- "ce-entr": ["ENTR et projets jeunesse, Commission européenne","https://digital-strategy.ec.europa.eu/en/news/four-media-consortia-selected-enrich-pan-european-debate-among-young-europeans"],
- "ce-multi": ["Actions multimédias, Commission européenne","https://digital-strategy.ec.europa.eu/en/policies/multimedia-actions"]
-},
-"groupes": [
- {"id":"fr","titre":"Audiovisuel public français","intro":"Crédits votés pour 2026. Chaque ligne est un organisme distinct.","lignes":[
-  {"nom":"France Télévisions","montant":"2 425,6","annee":"2026","source":"senat-credits","medias":"France 2, France 3, France 4, France 5, franceinfo, La 1ère, france.tv, Okoo, Lumni"},
-  {"nom":"Radio France","montant":"648","annee":"2026","source":"senat-credits","medias":"France Inter, franceinfo, France Culture, France Musique, Fip, Mouv’, Ici"},
-  {"nom":"France Médias Monde","montant":"303,9","annee":"2026","source":"senat-credits","medias":"France 24, RFI, Monte Carlo Doualiya"},
-  {"nom":"Arte France","montant":"298,1","annee":"2026","source":"senat-credits","medias":"Arte (programmes français)","note":"Comprend la part versée au groupement Arte (voir plus bas) : ne pas additionner avec elle."},
-  {"nom":"INA","montant":"103,5","annee":"2026","source":"senat-credits","medias":"Archives de la radio et de la télévision, dépôt légal"},
-  {"nom":"TV5 Monde (part de la France)","montant":"84,2","annee":"2026","source":"an-tv5","medias":"TV5 Monde"},
-  {"nom":"LCP Assemblée nationale","montant":"17,8","annee":"2026","source":"senat-parl","medias":"LCP"},
-  {"nom":"Public Sénat","montant":"17,8","annee":"2026","source":"senat-parl","medias":"Public Sénat"}
- ]},
- {"id":"arte","titre":"Groupement Arte (Strasbourg)","intro":"Arte est financé à parts égales par la France et l’Allemagne. Chiffres 2024.","lignes":[
-  {"nom":"Versement d’Arte France","montant":"70,8","annee":"2024","source":"smm-arte","note":"Déjà compris dans le budget d’Arte France ci-dessus."},
-  {"nom":"Versement d’Arte Deutschland (ARD, ZDF)","montant":"70,8","annee":"2024","source":"smm-arte"},
-  {"nom":"Ressources propres du groupement","montant":"10,9","annee":"2024","source":"smm-arte"}
- ]},
- {"id":"ue","titre":"Médias financés par l’Union européenne","intro":"Subventions de la Commission européenne. Les enveloppes contiennent les projets : elles ne s’additionnent pas avec eux.","lignes":[
-  {"nom":"Euronews, The New Europe","montant":"8,5","annee":"2026","source":"ce-pan","medias":"Euronews"},
-  {"nom":"Euronews, services hongrois, polonais et grec","montant":"3,1","annee":"2026","source":"ce-pan","medias":"Euronews"},
-  {"nom":"The European Correspondent","montant":"2,6","annee":"2026","source":"ce-pan"},
-  {"nom":"CEE EU-Bridge (Denník N, EUobserver)","montant":"2,4","annee":"2026","source":"ce-pan"},
-  {"nom":"ENTR (avec France Médias Monde et Deutsche Welle)","montant":"jusqu’à 3,14","annee":"2024","source":"ce-entr","medias":"ENTR"},
-  {"nom":"Pulse Z","montant":"jusqu’à 2,26","annee":"2024","source":"ce-entr"},
-  {"nom":"Perspectives 2","montant":"jusqu’à 1,76","annee":"2024","source":"ce-entr"},
-  {"nom":"Sphera Community","montant":"jusqu’à 1,75","annee":"2024","source":"ce-entr"},
-  {"nom":"Enveloppe : appel paneuropéen 2026","montant":"16,6","annee":"2026","source":"ce-pan","enveloppe":true,"note":"Quatre projets, dont les quatre lignes Euronews et presse ci-dessus."},
-  {"nom":"Enveloppe : actions multimédias","montant":"21,1","annee":"2026","source":"ce-multi","enveloppe":true,"note":"Montant prévu par la décision de financement 2026."}
- ]}
-],
-"avertissement":"Aucun total n’est affiché : les budgets se recoupent (Arte France verse au groupement Arte, les enveloppes européennes contiennent des projets) et les années diffèrent. Montants repris de l’organigramme V3, sources primaires à revérifier ligne par ligne."
+ "sources": {
+  "senat-credits": [
+   "Crédits 2026 de l’audiovisuel public, commission des finances du Sénat",
+   "https://www.senat.fr/rap/l26-156-319/l26-156-3191.pdf"
+  ],
+  "senat-parl": [
+   "Chaînes parlementaires, rapport du Sénat",
+   "https://www.senat.fr/rap/a26-162-10/a26-162-10_mono.html"
+  ],
+  "an-tv5": [
+   "TV5 Monde, avis de l’Assemblée nationale",
+   "https://www.assemblee-nationale.fr/dyn/opendata/AVISANR5L17B1990-tVIII.html"
+  ],
+  "arcom": [
+   "L’audiovisuel public en France, Arcom",
+   "https://www.arcom.fr/nous-connaitre/notre-institution/laudiovisuel-public-en-france"
+  ],
+  "smm-arte": [
+   "Arte France et groupement Arte, State Media Monitor",
+   "https://statemediamonitor.com/?p=1850"
+  ],
+  "ce-pan": [
+   "Appel paneuropéen 2026, Commission européenne",
+   "https://digital-strategy.ec.europa.eu/en/news/results-2026-call-proposals-pan-european-reporting"
+  ],
+  "ce-entr": [
+   "ENTR et projets jeunesse, Commission européenne",
+   "https://digital-strategy.ec.europa.eu/en/news/four-media-consortia-selected-enrich-pan-european-debate-among-young-europeans"
+  ],
+  "ce-multi": [
+   "Actions multimédias, Commission européenne",
+   "https://digital-strategy.ec.europa.eu/en/policies/multimedia-actions"
+  ],
+  "fts": [
+   "Système de transparence financière, Commission européenne",
+   "https://ec.europa.eu/budget/financial-transparency-system/"
+  ]
+ },
+ "groupes": [
+  {
+   "id": "fr",
+   "titre": "Audiovisuel public français",
+   "intro": "Crédits votés pour 2026. Chaque ligne est un organisme distinct.",
+   "lignes": [
+    {
+     "nom": "France Télévisions",
+     "montant": "2 425,6",
+     "annee": "2026",
+     "source": "senat-credits",
+     "medias": "France 2, France 3, France 4, France 5, franceinfo, La 1ère, france.tv, Okoo, Lumni"
+    },
+    {
+     "nom": "Radio France",
+     "montant": "648",
+     "annee": "2026",
+     "source": "senat-credits",
+     "medias": "France Inter, franceinfo, France Culture, France Musique, Fip, Mouv’, Ici"
+    },
+    {
+     "nom": "France Médias Monde",
+     "montant": "303,9",
+     "annee": "2026",
+     "source": "senat-credits",
+     "medias": "France 24, RFI, Monte Carlo Doualiya"
+    },
+    {
+     "nom": "Arte France",
+     "montant": "298,1",
+     "annee": "2026",
+     "source": "senat-credits",
+     "medias": "Arte (programmes français)",
+     "note": "Comprend la part versée au groupement Arte (voir plus bas) : ne pas additionner avec elle."
+    },
+    {
+     "nom": "INA",
+     "montant": "103,5",
+     "annee": "2026",
+     "source": "senat-credits",
+     "medias": "Archives de la radio et de la télévision, dépôt légal"
+    },
+    {
+     "nom": "TV5 Monde (part de la France)",
+     "montant": "84,2",
+     "annee": "2026",
+     "source": "an-tv5",
+     "medias": "TV5 Monde"
+    },
+    {
+     "nom": "LCP Assemblée nationale",
+     "montant": "17,8",
+     "annee": "2026",
+     "source": "senat-parl",
+     "medias": "LCP"
+    },
+    {
+     "nom": "Public Sénat",
+     "montant": "17,8",
+     "annee": "2026",
+     "source": "senat-parl",
+     "medias": "Public Sénat"
+    }
+   ]
+  },
+  {
+   "id": "arte",
+   "titre": "Groupement Arte (Strasbourg)",
+   "intro": "Arte est financé à parts égales par la France et l’Allemagne. Chiffres 2024.",
+   "lignes": [
+    {
+     "nom": "Versement d’Arte France",
+     "montant": "70,8",
+     "annee": "2024",
+     "source": "smm-arte",
+     "note": "Déjà compris dans le budget d’Arte France ci-dessus."
+    },
+    {
+     "nom": "Versement d’Arte Deutschland (ARD, ZDF)",
+     "montant": "70,8",
+     "annee": "2024",
+     "source": "smm-arte"
+    },
+    {
+     "nom": "Ressources propres du groupement",
+     "montant": "10,9",
+     "annee": "2024",
+     "source": "smm-arte"
+    }
+   ]
+  },
+  {
+   "id": "ue",
+   "titre": "Médias financés par l’Union européenne",
+   "intro": "Subventions de la Commission européenne. Les enveloppes contiennent les projets : elles ne s’additionnent pas avec eux.",
+   "lignes": [
+    {
+     "nom": "Euronews, The New Europe",
+     "montant": "8,5",
+     "annee": "2026",
+     "source": "ce-pan",
+     "medias": "Euronews"
+    },
+    {
+     "nom": "Euronews, services hongrois, polonais et grec",
+     "montant": "3,1",
+     "annee": "2026",
+     "source": "ce-pan",
+     "medias": "Euronews"
+    },
+    {
+     "nom": "The European Correspondent",
+     "montant": "2,6",
+     "annee": "2026",
+     "source": "ce-pan"
+    },
+    {
+     "nom": "CEE EU-Bridge (Denník N, EUobserver)",
+     "montant": "2,4",
+     "annee": "2026",
+     "source": "ce-pan"
+    },
+    {
+     "nom": "ENTR (avec France Médias Monde et Deutsche Welle)",
+     "montant": "jusqu’à 3,14",
+     "annee": "2024",
+     "source": "ce-entr",
+     "medias": "ENTR"
+    },
+    {
+     "nom": "Pulse Z",
+     "montant": "jusqu’à 2,26",
+     "annee": "2024",
+     "source": "ce-entr"
+    },
+    {
+     "nom": "Perspectives 2",
+     "montant": "jusqu’à 1,76",
+     "annee": "2024",
+     "source": "ce-entr"
+    },
+    {
+     "nom": "Sphera Community",
+     "montant": "1,58",
+     "annee": "2024",
+     "source": "fts"
+    },
+    {
+     "nom": "ENTR, nouvelle convention (Deutsche Welle, chef de file)",
+     "montant": "3,17",
+     "annee": "2025",
+     "source": "fts",
+     "medias": "ENTR"
+    },
+    {
+     "nom": "Gen.EU (Telex, chef de file)",
+     "montant": "2,72",
+     "annee": "2025",
+     "source": "fts"
+    },
+    {
+     "nom": "AskEU (Agence France-Presse)",
+     "montant": "2,68",
+     "annee": "2025",
+     "source": "fts",
+     "medias": "AFP"
+    },
+    {
+     "nom": "The European Correspondent",
+     "montant": "2,16",
+     "annee": "2025",
+     "source": "fts"
+    },
+    {
+     "nom": "Sphera Movement (Médianes, chef de file)",
+     "montant": "1,67",
+     "annee": "2025",
+     "source": "fts"
+    },
+    {
+     "nom": "Perspectives 3 (Goethe-Institut, chef de file)",
+     "montant": "1,45",
+     "annee": "2025",
+     "source": "fts"
+    },
+    {
+     "nom": "Enveloppe : appel paneuropéen 2026",
+     "montant": "16,6",
+     "annee": "2026",
+     "source": "ce-pan",
+     "enveloppe": true,
+     "note": "Quatre projets, dont les quatre lignes Euronews et presse ci-dessus."
+    },
+    {
+     "nom": "Enveloppe : actions multimédias",
+     "montant": "21,1",
+     "annee": "2026",
+     "source": "ce-multi",
+     "enveloppe": true,
+     "note": "Montant prévu par la décision de financement 2026."
+    }
+   ]
+  },
+  {
+   "id": "prog180",
+   "titre": "Médias subventionnés par l’État",
+   "intro": "Programme budgétaire « Presse et médias », crédits de paiement pour 2026. Les crédits de la presse sont une enveloppe : une partie est détaillée titre par titre dans la section suivante.",
+   "lignes": [
+    {
+     "nom": "Presse",
+     "montant": "176,3",
+     "annee": "2026",
+     "source": "senat-credits"
+    },
+    {
+     "nom": "Agence France-Presse",
+     "montant": "147,2",
+     "annee": "2026",
+     "source": "senat-credits",
+     "note": "Missions d’intérêt général et abonnements de l’État."
+    },
+    {
+     "nom": "Radios locales associatives",
+     "montant": "35,3",
+     "annee": "2026",
+     "source": "senat-credits",
+     "note": "Fonds de soutien à l’expression radiophonique, plus de 750 radios."
+    },
+    {
+     "nom": "Médias de proximité",
+     "montant": "1,8",
+     "annee": "2026",
+     "source": "senat-credits"
+    },
+    {
+     "nom": "Compagnie internationale de radio et de télévision",
+     "montant": "1,7",
+     "annee": "2026",
+     "source": "senat-credits"
+    }
+   ]
+  }
+ ],
+ "avertissement": "Aucun total n’est affiché : les budgets se recoupent (Arte France verse au groupement Arte, les enveloppes européennes contiennent des projets) et les années diffèrent. Montants repris de l’organigramme V3, sources primaires à revérifier ligne par ligne."
 }
