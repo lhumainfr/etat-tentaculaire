@@ -11,8 +11,7 @@ SRC = D['sources']
 
 CSS = marque.VARS + marque.CSS + marque.themed("""*{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:#222;font:17px/1.5 "Source Serif 4",Georgia,serif}
 a{color:#a8431f}main{max-width:860px;margin:0 auto;padding:0 18px 64px}
-.top{display:flex;gap:16px;align-items:baseline;padding:18px 0 14px;font:14px/1.3 Roboto,"Helvetica Neue",Arial,sans-serif}
-.top a{color:#545454;text-decoration:none}.top a:hover{text-decoration:underline}.top b{font:800 18px Georgia,serif;color:#222}
+.top{display:flex;gap:14px;align-items:center;padding:16px 0 12px}
 h1{font-size:38px;line-height:1.15;margin:44px 0 8px}h2{font-size:22px;margin:40px 0 4px}p.i{color:#545454;margin:4px 0 14px}
 .cartes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:28px 0}
 .carte{display:block;background:#fff;border:1px solid #c9c9c9;border-radius:8px;padding:20px;color:#222;text-decoration:none}
@@ -25,10 +24,13 @@ td.m,th.m{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .note{display:block;color:#6a6a6a;font-size:13px;margin-top:2px}.avert{background:#fff;border-left:4px solid #d85a30;padding:12px 16px;margin:22px 0;font-size:15px}
 .tw{overflow-x:auto}.fiche{background:#fff;border:1px solid #c9c9c9;border-radius:8px;padding:14px 18px;margin:12px 0}
 .fiche h3{margin:0;font-size:19px}.fiche .mt{font:700 15px Roboto,"Helvetica Neue",Arial,sans-serif;color:#a8431f}.fiche p{margin:4px 0;font-size:15px;color:#444}
-.top .marque-titre{color:#222}.top .marque a.lh{color:#222}.top .marque a:hover{text-decoration:none}.top .soc-btn{color:#545454}.top{align-items:center;flex-wrap:wrap;padding:16px 0 12px}.top nav{align-items:center}.top nav{display:flex;gap:16px;margin-left:auto}
+.top{flex-wrap:wrap}.top .onglets{margin-left:auto}.top .theme-btn{flex-shrink:0}.top .marque a:hover{text-decoration:none}
+@media(max-width:600px){.top .onglets{order:3;margin-left:0}.top .theme-btn{margin-left:auto}}
+.carte.focus{display:flex;align-items:center;gap:18px;border-style:dashed}.carte.focus h3{margin:0 0 4px}.carte.focus .go{margin:0 0 0 auto;white-space:nowrap}
+.carte.off{opacity:.6}.carte small{font:600 11px Roboto,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--note);display:block;margin-bottom:6px}
 footer{margin-top:44px;font:13px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:#6a6a6a}footer a{color:#545454}""")
 
-def page(titre, desc, corps, prefixe, canon):
+def page(titre, desc, corps, prefixe, canon, actif=""):
     return f"""<!DOCTYPE html>
 <html lang="fr" data-theme="clair"><head><meta charset="utf-8">{marque.HEAD_JS}<title>{e(titre)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -37,7 +39,7 @@ def page(titre, desc, corps, prefixe, canon):
 <meta property="og:url" content="https://etattentaculaire.lhumain.info/{canon}"><meta property="og:locale" content="fr_FR"><meta property="og:image" content="https://etattentaculaire.lhumain.info/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://etattentaculaire.lhumain.info/{canon}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23d85a30%27/%3E%3Ccircle cx=%2711%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2721%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3C/svg%3E"><style>{CSS}</style></head><body><main>
-<div class="top">{marque.bloc(prefixe)}<nav><a href="{prefixe}taille/">Taille</a><a href="{prefixe}argent/">Dépenses</a><a href="{prefixe}medias/">Médias</a>{marque.bouton_theme()}</nav></div><div class="vague" aria-hidden="true"></div>
+<header class="top">{marque.bloc(prefixe)}{marque.nav(prefixe, actif)}{marque.bouton_theme()}</header><div class="vague" aria-hidden="true"></div>
 {corps}
 <footer>Un projet de <a href="https://www.lhumain.info/">L’humain</a>, en construction : les données sont corrigées au fur et à mesure.</footer>
 </main>{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
@@ -52,11 +54,11 @@ PIEUVRE = '<svg class="pieuvre" viewBox="-130 -135 260 270" aria-hidden="true"><
 home = f"""<h1>L’État tentaculaire</h1>
 <p class="i">Combien ça coûte ? Trois entrées pour répondre.</p>
 <div class="cartes">
-<a class="carte" href="taille/"><h3>Taille de l’État</h3><p>Tout ce qu’il y a dedans : ministères, autorités, agences, audiovisuel public, entreprises publiques. Organigramme interactif en forme de pieuvre.</p><span>Ouvrir l’organigramme →</span></a>
-<a class="carte" href="argent/"><h3>Dépenses de l’État</h3><p>L’argent dépensé, organisme par organisme, avec la source et l’année. Aucun total global.</p><span>Voir les dépenses →</span></a>
-<div class="carte"><h3>Coût de l’État</h3><p>Ce que tout cela coûte au final. En préparation.</p><span style="color:#6a6a6a">Bientôt</span></div>
+<a class="carte" href="taille/"><small>1 · Entrée</small><h3>Taille de l’État</h3><p>Tout ce qu’il y a dedans : ministères, autorités, agences, audiovisuel public, entreprises publiques. Un organigramme interactif en forme de pieuvre.</p><span>Ouvrir l’organigramme →</span></a>
+<a class="carte" href="argent/"><small>2 · Entrée</small><h3>Dépenses de l’État</h3><p>L’argent dépensé, organisme par organisme, avec la source et l’année. Aucun total global.</p><span>Voir les dépenses →</span></a>
+<div class="carte off"><small>3 · Entrée</small><h3>Coût de l’État</h3><p>Ce que tout cela coûte au final.</p><span style="color:var(--note)">En préparation</span></div>
 </div>
-<p class="i">Entrée directe : <a href="medias/">les médias de l’État</a>, avec leurs montants.</p>"""
+<a class="carte focus" href="medias/"><div><small>Focus</small><h3>Les médias de l’État</h3><p>Audiovisuel public français et médias européens subventionnés : qui, combien, d’où vient l’argent.</p></div><span class="go">Voir les médias →</span></a>"""
 
 # Médias
 med = ['<h1>Les médias de l’État</h1><p class="i">Organismes financés sur fonds publics, français et européens. Montants en millions d’euros, avec l’année et la source.</p>']
@@ -83,7 +85,7 @@ for g in D['groupes']:
 def ecrire(chemin, contenu):
     p = R/chemin; p.parent.mkdir(exist_ok=True); p.write_text(contenu, encoding='utf8')
 ecrire('index.html', page('L’État tentaculaire','Taille de l’État, médias de l’État et argent dépensé : un projet de L’humain.', home, '', ''))
-ecrire('medias/index.html', page('Les médias de l’État · État tentaculaire','Audiovisuel public français et médias européens subventionnés, avec montants, années et sources.', ''.join(med), '../', 'medias/'))
-ecrire('argent/index.html', page('Dépenses de l’État · État tentaculaire','Argent public par organisme, avec source et année, sans total global trompeur.', ''.join(arg), '../', 'argent/'))
+ecrire('medias/index.html', page('Les médias de l’État · État tentaculaire','Audiovisuel public français et médias européens subventionnés, avec montants, années et sources.', ''.join(med), '../', 'medias/', 'medias'))
+ecrire('argent/index.html', page('Dépenses de l’État · État tentaculaire','Argent public par organisme, avec source et année, sans total global trompeur.', ''.join(arg), '../', 'argent/', 'depenses'))
 
 import taille_marque

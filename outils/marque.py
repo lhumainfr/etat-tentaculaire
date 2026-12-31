@@ -66,3 +66,26 @@ ICONE_THEME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 def bouton_theme(extra=''):
     return f'<button type="button" class="theme-btn" data-theme-toggle {extra} aria-label="Changer de thème, clair ou sombre" title="Clair / sombre">{ICONE_THEME}</button>'
 TOGGLE_JS = '''<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-theme-toggle]');if(!b)return;var n=document.documentElement.dataset.theme==='sombre'?'clair':'sombre';document.documentElement.dataset.theme=n;try{localStorage.etTheme=n}catch(x){}})</script>'''
+
+# ---------- Menu : onglets identiques sur toutes les pages ----------
+ONGLETS = [('taille','Taille','taille/'),('depenses','Dépenses','argent/'),('cout','Coût',None),('medias','Médias','medias/')]
+NAV_CSS = '''.onglets{display:flex;align-items:center;gap:2px;background:var(--soft);border:1px solid var(--ligne2);padding:3px;border-radius:999px;pointer-events:auto;font:600 14px/1 Roboto,"Helvetica Neue",Arial,sans-serif}
+.onglets a,.onglets .off{padding:9px 15px;border-radius:999px;color:var(--gris);text-decoration:none;white-space:nowrap;display:block;line-height:1}
+.onglets a:hover{color:var(--ink)}
+.onglets a[aria-current=page]{background:var(--carte);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.onglets .off{opacity:.55;cursor:default}.onglets .off small{font-weight:500;font-size:10px;margin-left:5px;color:var(--note)}
+.onglets .sep{width:1px;height:18px;background:var(--ligne);margin:0 4px}
+@media(max-width:600px){.onglets{width:100%;font-size:13px}.onglets a,.onglets .off{flex:1;text-align:center;padding:9px 4px}.onglets .off small{display:none}.onglets .sep{display:none}}
+'''
+def nav(prefixe, actif=''):
+    out = ['<nav class="onglets" aria-label="Sections du site">']
+    for k, nom, chemin in ONGLETS:
+        if k == 'medias': out.append('<span class="sep" aria-hidden="true"></span>')
+        if chemin is None:
+            out.append(f'<span class="off" aria-disabled="true" title="En préparation">{nom}<small>bientôt</small></span>')
+        else:
+            cur = ' aria-current="page"' if k == actif else ''
+            out.append(f'<a href="{prefixe}{chemin}"{cur}>{nom}</a>')
+    out.append('</nav>')
+    return ''.join(out)
+CSS = CSS + themed(NAV_CSS)
