@@ -51,7 +51,7 @@ def run(propre):
     for bi, b in enumerate(media[2]):
         chips += f'<div class="fg"><button class="fb" data-p="{bi}" aria-pressed="true">{b[0]}</button><div class="fc">'
         for ci, c in enumerate(b[2]):
-            chips += f'<button data-p="{bi}.{ci}" aria-pressed="true">{c[0]}</button>'
+            if c[0] != 'Qui nomme ?': chips += f'<button data-p="{bi}.{ci}" aria-pressed="true">{c[0]}</button>'
         chips += '</div></div>'
     panneau = ('<div id="flt" hidden role="dialog" aria-label="Filtres"><div class="fh"><b>Médias affichés</b><button class="fx" aria-label="Fermer">×</button></div>'
                '<p>Active ou désactive chaque média pour ne garder que ceux que tu veux voir.</p>'
@@ -72,6 +72,8 @@ def run(propre):
 #flt button[aria-pressed=true]{background:var(--cor);border-color:var(--cor);color:#fff}
 #flt button[aria-pressed=false]{opacity:.65;text-decoration:line-through}
 #flt .fc button.mere{opacity:.5}
+#flt .fg.off .fc{opacity:.4}
+#bf{white-space:nowrap}
 html[data-theme] #outils #bf{width:auto;height:42px;padding:0 16px;font-size:14px;color:var(--gris);background:none;border:0;border-right:1px solid var(--ligne);border-radius:0;margin:0}
 html[data-theme] #outils #bf:hover{color:var(--ink)}
 #bf i{font-style:normal;margin-left:6px;background:var(--cor);color:#fff;border-radius:999px;padding:1px 7px;font-size:11px}
@@ -83,8 +85,8 @@ tous.forEach(n=>{n.cc=n.c;n.off=false});
 const flt=$('#flt'),pate=p=>p.split('.').reduce((n,i)=>n.cc[+i],R);
 function applique(){
  tous.forEach(n=>{n.c=n.cc.filter(k=>!k.off);if(n.el){const b=n.el.querySelector('i');if(b)b.textContent=n.c.length}});
- flt.querySelectorAll('[data-p]').forEach(b=>{const n=pate(b.dataset.p),m=b.dataset.p.indexOf('.')<0&&!n.off&&n.cc.some(k=>k.off);b.setAttribute('aria-pressed',String(!n.off));b.classList.toggle('mere',m)});
- const off=tous.filter(n=>n!==R&&n.off).length,bf=$('#bf');bf.querySelector('i')?.remove();if(off){const i=document.createElement('i');i.textContent=off+' masqué'+(off>1?'s':'');bf.append(i)}
+ flt.querySelectorAll('[data-p]').forEach(b=>{const n=pate(b.dataset.p),m=b.dataset.p.indexOf('.')<0&&!n.off&&n.cc.some(k=>k.off);b.setAttribute('aria-pressed',String(!n.off));b.classList.toggle('mere',m);if(b.dataset.p.indexOf('.')<0)b.closest('.fg').classList.toggle('off',n.off)});
+ const off=tous.filter(n=>n!==R&&n.off).length,bf=$('#bf');bf.querySelector('i')?.remove();if(off){const i=document.createElement('i');i.textContent=off;bf.append(i)}
  tous.forEach(n=>{if(n!==R&&n.par!==R&&n.open&&n.off)n.open=false});
  if(courant.off||(courant.par&&courant.par.off))courant=R;
  va(courant)}
