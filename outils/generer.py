@@ -33,15 +33,6 @@ h1{font-size:38px;line-height:1.15;margin:44px 0 8px}h2{font-size:22px;margin:40
 h2{scroll-margin-top:12px}
 footer{margin-top:44px;font:13px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:#6a6a6a}footer a{color:#545454}""")
 
-SRC_CSS = '''
-dialog#src{border:0;border-radius:23px;padding:26px 28px;max-width:560px;width:calc(100vw - 32px);max-height:80vh;color:var(--ink);background:var(--carte)}
-dialog#src::backdrop{background:#0008}
-dialog#src .dh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}dialog#src h2{margin:0;font-size:24px}
-dialog#src button.dx{width:36px;height:36px;padding:0;border-radius:11px;flex-shrink:0;display:grid;place-items:center;background:var(--soft);color:var(--ink);border:1px solid var(--ligne);cursor:pointer}
-dialog#src button.dx:hover{border-color:var(--cor)}
-dialog#src ul{margin:8px 0 0;padding:0;list-style:none}dialog#src li{border-top:1px solid var(--ligne2)}dialog#src li a{display:block;padding:10px 0;color:inherit;font:15px/1.35 Roboto,"Helvetica Neue",Arial,sans-serif}
-'''
-CSS += SRC_CSS
 
 HOME_CSS = """
 footer.pied{margin-top:64px;padding-top:28px;border-top:1px solid var(--ligne);font:14px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--note)}
@@ -49,6 +40,9 @@ footer.pied{margin-top:64px;padding-top:28px;border-top:1px solid var(--ligne);f
 .pied b{display:block;color:var(--ink);font:700 12px Roboto,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
 .pied p{margin:0 0 8px}.pied a{display:block;color:var(--gris);text-decoration:none;padding:2px 0}.pied a:hover{color:var(--acc);text-decoration:underline}
 .pied .journal-socials{display:flex;gap:6px;margin:4px 0 8px}.pied .journal-socials a{display:inline-flex;padding:0}
+.pied-s{margin-top:22px;border-top:1px solid var(--ligne2)}.pied-s summary{cursor:pointer;padding:12px 0;font-size:13px;color:var(--note)}.pied-s summary:hover{color:var(--acc)}
+.pied-s[open]+.pied-b{margin-top:14px}.pied-s div{columns:2;column-gap:34px;padding-bottom:10px}.pied-s section{break-inside:avoid-column;margin-bottom:16px}.pied-s a{font-size:13px;line-height:1.4;padding:4px 0;overflow-wrap:anywhere}
+@media(max-width:820px){.pied-s div{columns:1}}
 .pied-b{margin:26px 0 8px;padding-top:16px;border-top:1px solid var(--ligne2);font-size:13px}
 @media(max-width:820px){.pied-g{grid-template-columns:1fr 1fr}}@media(max-width:520px){.pied-g{grid-template-columns:1fr}}
 
@@ -83,27 +77,44 @@ footer.pied{margin-top:64px;padding-top:28px;border-top:1px solid var(--ligne);f
 @media(max-width:820px){.hero{grid-template-columns:1fr}.hero-v{order:-1}.hero-pieuvre{max-width:260px}.entrees{grid-template-columns:1fr}.chiffres{grid-template-columns:1fr}.chiffres a{display:flex;align-items:baseline;gap:14px}.chiffres span{margin:0}}
 """
 CSS += HOME_CSS
-SRC_JS = '''<script>(function(){var b=document.getElementById('bs'),d=document.getElementById('src');if(!b||!d||!d.showModal)return;b.onclick=function(){d.showModal()};d.querySelector('.dx').onclick=function(){d.close()};d.addEventListener('click',function(e){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()})})()</script>'''
 def sources_de(corps):
     vus = {}
     for u, t in re.findall(r'<a href="(https?://[^"]+)" rel="noopener">(.*?)</a>', corps):
         vus.setdefault(html.unescape(u), re.sub('<[^>]+>', '', t))
     return list(vus.items())
 
-def pied(p):
+def sources_taille():
+    t = (R/'taille/index.html').read_text(encoding='utf8'); i = t.index('const SOURCES = ') + 16
+    return [(u, n) for n, u in json.loads(t[i:t.index('];', i) + 1])]
+
+JEUX = {'gov_10a_main': 'dépenses et recettes publiques', 'nama_10_gdp': 'produit intérieur brut', 'demo_pjan': 'population',
+        'gov_10a_exp': 'dépenses publiques par fonction', 'gov_10dd_edpt1': 'dette publique'}
+def nom_source(t):
+    code = t.replace('Eurostat, ', '')
+    return f'Eurostat, {JEUX[code]} ({code})' if code in JEUX else t
+
+def bloc_sources(corps):
+    """Toutes les sources du site, repliées dans le pied de page de Coût (seul endroit où elles sont listées)."""
+    vus, out, nb = set(), '', 0
+    for titre, liste in (('Coût', sources_de(corps)), ('Taille et médias', sources_taille())):
+        neuf = []
+        for u, t in liste:
+            t = nom_source(html.unescape(t))
+            if u in vus or t in vus: continue
+            vus |= {u, t}; neuf.append((u, t)); nb += 1
+        if neuf: out += f'<section><b>{titre}</b>' + ''.join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>' for u, t in neuf) + '</section>'
+    return f'<details class="pied-s" id="sources"><summary>Sources ({nb})</summary><div>{out}</div></details>'
+
+def pied(p, sources=''):
     maj = datefr(CO['sources']['collecte']) if 'CO' in globals() else ''
     return f'''<footer class="pied"><div class="pied-g">
 <div><b>État tentaculaire</b><p>Combien coûte l’État ? Sa taille, ses médias et son coût, à partir de données publiques.</p></div>
 <div><b>Explorer</b><a href="{p}taille/">Taille de l’État</a><a href="{p}medias/">Médias d’État</a><a href="{p}cout/">Coût de l’État</a></div>
 <div><b>Données</b><p>Eurostat, ministère de la Culture, data.gouv.fr, budget de l’État. Chaque chiffre a sa source et son année.</p><a href="https://github.com/lhumainfr/etat-tentaculaire" target="_blank" rel="noopener">Données et code sur GitHub</a></div>
 <div><b>Proposé par L’humain</b><p>Journal indépendant, numérique.</p><span class="journal-socials">{marque.SOCIALS}</span><a href="https://www.lhumain.info" target="_blank" rel="noopener">www.lhumain.info</a></div>
-</div><div class="pied-b">Projet en construction : les données sont corrigées au fur et à mesure.{f" Dernière collecte : {maj}." if maj else ""}</div></footer>'''
+</div>{sources}<div class="pied-b">Projet en construction : les données sont corrigées au fur et à mesure.{f" Dernière collecte : {maj}." if maj else ""}</div></footer>'''
 
 def page(titre, desc, corps, prefixe, canon, actif=""):
-    srcs = sources_de(corps)
-    bsrc = marque.bouton_sources() if srcs else ''
-    dlg = ('<dialog id="src"><div class="dh"><h2>Sources de cette page</h2><button type="button" class="dx" aria-label="Fermer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><ul>'
-           + ''.join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for u, t in srcs) + '</ul></dialog>' + SRC_JS) if srcs else ''
     return f"""<!DOCTYPE html>
 <html lang="fr" data-theme="clair"><head><meta charset="utf-8">{marque.HEAD_JS}<title>{e(titre)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -112,10 +123,10 @@ def page(titre, desc, corps, prefixe, canon, actif=""):
 <meta property="og:url" content="https://etattentaculaire.lhumain.info/{canon}"><meta property="og:locale" content="fr_FR"><meta property="og:image" content="https://etattentaculaire.lhumain.info/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://etattentaculaire.lhumain.info/{canon}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23d85a30%27/%3E%3Ccircle cx=%2711%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2721%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3C/svg%3E"><style>{CSS}</style></head><body><main>
-<header class="top">{marque.bloc(prefixe)}{marque.nav(prefixe, actif)}{bsrc}{marque.bouton_theme()}</header><div class="vague" aria-hidden="true"></div>
+<header class="top">{marque.bloc(prefixe)}{marque.nav(prefixe, actif)}{marque.bouton_theme()}</header><div class="vague" aria-hidden="true"></div>
 {corps}
-{pied(prefixe)}
-</main>{dlg}{accordeon.JS}{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
+{pied(prefixe, bloc_sources(corps) if actif == 'cout' else '')}
+</main>{accordeon.JS}{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
 
 def src(k):
     t,u = SRC[k]; return f'<a href="{e(u)}" rel="noopener">{e(t)}</a>'

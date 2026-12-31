@@ -49,13 +49,13 @@ CSS = themed(CSS[:_i]) + CSS[_i:]
 VARS = '''html[data-theme=clair],:root{color-scheme:light;--fond:#f6f1ea;--carte:#fffdf9;--ink:#2a2420;--gris:#5c524a;--note:#7a6f66;--ligne:#d6cbbf;--ligne2:#e8dfd4;--soft:#ebe3d8;--acc:#a8431f;--cor:#d85a30;--env:#f6ece4;--tx:#4a413a;--corail:#d85a30;--corail-f:#99431d}
 html[data-theme=sombre]{color-scheme:dark;--fond:#15110e;--carte:#211a16;--ink:#f3ece4;--gris:#b5a89c;--note:#968a7f;--ligne:#3b312a;--ligne2:#2e2621;--soft:#2c2420;--acc:#f08a63;--cor:#ee7a52;--env:#2a201b;--tx:#d9cfc5;--corail:#ee7a52;--corail-f:#c9552b}
 .theme-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--ligne);background:var(--carte);color:var(--gris);display:inline-grid;place-items:center;cursor:pointer;padding:0;pointer-events:auto}
-.theme-btn:hover{border-color:var(--cor);color:var(--acc)}.src-btn+.theme-btn{margin-left:0}.theme-btn svg{width:17px;height:17px}
+.theme-btn:hover{border-color:var(--cor);color:var(--acc)}.theme-btn svg{width:17px;height:17px}
 .marque-ico:hover{animation:etBalance 1s ease}
 .vague{height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12' viewBox='0 0 48 12'%3E%3Cpath d='M0 6q6-7 12 0t12 0 12 0 12 0' fill='none' stroke='%23d85a30' stroke-width='1.6' stroke-opacity='.75' stroke-linecap='round'/%3E%3Ccircle cx='6' cy='9.2' r='1' fill='%23d85a30' fill-opacity='.5'/%3E%3Ccircle cx='30' cy='9.2' r='1' fill='%23d85a30' fill-opacity='.5'/%3E%3C/svg%3E") repeat-x left center}
 '''
 TAILLE_THEME = '''html[data-theme] .n.p i,html[data-theme] #outils button:hover{background:var(--soft)}
 html[data-theme] header{background:linear-gradient(var(--fond) 62%,transparent)}
-html[data-theme] #fil,html[data-theme] #outils,html[data-theme] #bs,html[data-theme] #bd,html[data-theme] dialog{background:var(--carte)}
+html[data-theme] #fil,html[data-theme] #outils,html[data-theme] #bd,html[data-theme] dialog{background:var(--carte)}
 html[data-theme] dialog li{border-top-color:var(--ligne2)}
 html[data-theme] .n.o,html[data-theme] dialog button{color:var(--fond)}html[data-theme] .n.o span{color:var(--fond);opacity:.8}html[data-theme] .n.o i{background:var(--soft);color:var(--ink)}
 html[data-theme] header a{color:var(--gris)}html[data-theme] #fil button+button::before{color:var(--note)}
@@ -65,9 +65,6 @@ HEAD_JS = '''<script>(function(){try{var q=new URLSearchParams(location.search).
 ICONE_THEME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>'
 def bouton_theme(extra=''):
     return f'<button type="button" class="theme-btn" data-theme-toggle {extra} aria-label="Changer de thème, clair ou sombre" title="Clair / sombre">{ICONE_THEME}</button>'
-ICONE_SRC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M9 8h7"/></svg>'
-def bouton_sources():
-    return f'<button type="button" class="theme-btn src-btn" id="bs" aria-label="Sources de cette page" title="Sources">{ICONE_SRC}</button>'
 TOGGLE_JS = '''<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-theme-toggle]');if(!b)return;var n=document.documentElement.dataset.theme==='sombre'?'clair':'sombre';document.documentElement.dataset.theme=n;try{localStorage.etTheme=n}catch(x){}})</script>'''
 
 # ---------- Menu : onglets identiques sur toutes les pages ----------

@@ -39,14 +39,12 @@ def run(propre):
     s = t[:i] + json.dumps(media, ensure_ascii=False, indent=1) + t[j:]
     s = s.replace("const GAUCHE=['Ministères','Haute administration','Justice','Collectivités et agences'];", "const GAUCHE=['Presse financée','Tutelle et régulation'];")
     s = s.replace('/(l.length-1)', '/Math.max(1,l.length-1)')
-    # sources : on garde les sources des médias et ajoute celle des aides à la presse
-    s = s.replace('const SOURCES = [', 'const SOURCES = [\n ["' + pr['source']['titre'].replace('"', '\\"') + '","' + pr['source']['url'] + '"],', 1)
     # tête de page
     s = s.replace('<title>La taille de l’État · État tentaculaire</title>', '<title>La pieuvre des médias d’État · État tentaculaire</title>')
     s = s.replace('og:url" content="https://etattentaculaire.lhumain.info/taille/">', 'og:url" content="https://etattentaculaire.lhumain.info/medias/pieuvre/">')
-    old = marque.bloc('../') + marque.nav('../', 'taille') + marque.bouton_sources() + marque.bouton_theme()
+    old = marque.bloc('../') + marque.nav('../', 'taille') + marque.bouton_theme()
     assert old in s, 'barre introuvable'
-    s = s.replace(old, marque.bloc('../../') + marque.nav('../../', 'medias') + marque.bouton_sources() + marque.bouton_theme())
+    s = s.replace(old, marque.bloc('../../') + marque.nav('../../', 'medias') + marque.bouton_theme())
     s = s.replace('font-size="38" fill="#fff">L’État</text>', 'font-size="38" fill="#fff">Médias</text>').replace('font-size="17" fill="#fff">Pouvoir exécutif</text>', 'font-size="17" fill="#fff">de l’État</text>')
     s = s.replace('aria-label="Position dans l’organigramme"', 'aria-label="Position dans la pieuvre des médias"')
     # panneau de filtres
