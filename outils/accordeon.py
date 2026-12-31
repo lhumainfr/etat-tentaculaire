@@ -1,0 +1,45 @@
+"""Sections repliables (accordéon) et bulles d'info au survol."""
+import html
+e = html.escape
+CSS = """
+.acc{margin:14px 0;border:1px solid var(--ligne);border-radius:14px;background:var(--carte);overflow:hidden;scroll-margin-top:12px}
+.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px;font-family:Roboto,"Helvetica Neue",Arial,sans-serif}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--note);border-bottom:2px solid var(--note);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s;margin-left:6px}
+.acc[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.acc>summary:hover{background:var(--soft)}
+.acc .at{font:700 19px/1.25 "Source Serif 4",Georgia,serif;color:var(--ink)}
+.acc .av{margin-left:auto;text-align:right;font-size:13px;color:var(--note);line-height:1.3}
+.acc .ab{padding:2px 18px 18px;border-top:1px solid var(--ligne2)}
+.acc .ab>h2:first-child,.acc .ab>h3:first-child{margin-top:16px}
+.acc .acc{margin:12px 0;background:var(--fond)}.acc .acc .at{font-size:16px}
+.accbar{display:flex;gap:8px;margin:6px 0 0}.accbar button{font:600 13px Roboto,"Helvetica Neue",Arial,sans-serif;border:1px solid var(--ligne);background:var(--carte);color:var(--gris);border-radius:999px;padding:7px 13px;cursor:pointer}
+.accbar button:hover{border-color:var(--cor);color:var(--acc)}
+.tip{border-bottom:1px dotted var(--note);cursor:help}
+.tip:focus{outline:2px solid var(--cor);outline-offset:2px;border-radius:3px}
+#tipbulle{position:fixed;z-index:200;max-width:300px;background:var(--ink);color:var(--fond);font:13px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif;padding:9px 12px;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.28);pointer-events:none;opacity:0;transition:opacity .12s}
+#tipbulle.on{opacity:1}
+@media(max-width:600px){.acc>summary{flex-wrap:wrap;gap:4px 12px;padding:14px}.acc .av{margin-left:0;text-align:left;flex-basis:100%;order:3}.acc .at{font-size:17px}.acc .ab{padding:2px 12px 14px}}
+"""
+JS = """<script>(function(){
+var t=document.createElement('div');t.id='tipbulle';t.setAttribute('role','tooltip');document.body.appendChild(t);var cur=null;
+function show(el){cur=el;t.textContent=el.getAttribute('data-tip');t.classList.add('on');var r=el.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;
+ var x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)),y=r.top-h-8;if(y<8)y=r.bottom+8;t.style.left=x+'px';t.style.top=y+'px'}
+function hide(){cur=null;t.classList.remove('on')}
+document.addEventListener('mouseover',function(e){var el=e.target.closest&&e.target.closest('[data-tip]');if(el)show(el);else if(cur)hide()});
+document.addEventListener('focusin',function(e){var el=e.target.closest&&e.target.closest('[data-tip]');if(el)show(el)});
+document.addEventListener('focusout',hide);
+document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('[data-tip]');if(el&&matchMedia('(hover:none)').matches){cur===el?hide():show(el)}else if(!el)hide()});
+addEventListener('scroll',hide,{passive:true});
+function ouvre(id){var d=document.getElementById(id);if(!d)return;for(var p=d;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+document.addEventListener('click',function(e){var a=e.target.closest('.sauts a');if(a){var id=a.getAttribute('href').slice(1);e.preventDefault();history.replaceState(null,'','#'+id);ouvre(id)}
+ var b=e.target.closest('[data-acc]');if(b){var o=b.dataset.acc==='ouvrir';document.querySelectorAll('details.acc').forEach(function(d){d.open=o})}});
+if(location.hash)ouvre(location.hash.slice(1));
+})()</script>"""
+
+def tip(texte, label):
+    return f'<span class="tip" tabindex="0" data-tip="{e(texte, quote=True)}">{label}</span>'
+
+def acc(ident, titre, resume, corps, ouvert=False):
+    return (f'<details class="acc" id="{ident}"{" open" if ouvert else ""}><summary><span class="at">{titre}</span>'
+            + (f'<span class="av">{resume}</span>' if resume else '') + f'</summary><div class="ab">{corps}</div></details>')

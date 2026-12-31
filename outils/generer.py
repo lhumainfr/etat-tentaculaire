@@ -65,7 +65,7 @@ def page(titre, desc, corps, prefixe, canon, actif=""):
 <header class="top">{marque.bloc(prefixe)}{marque.nav(prefixe, actif)}{bsrc}{marque.bouton_theme()}</header><div class="vague" aria-hidden="true"></div>
 {corps}
 <footer>Un projet de <a href="https://www.lhumain.info/">L’humain</a>, en construction : les données sont corrigées au fur et à mesure.</footer>
-</main>{dlg}{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
+</main>{dlg}{accordeon.JS}{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
 
 def src(k):
     t,u = SRC[k]; return f'<a href="{e(u)}" rel="noopener">{e(t)}</a>'
@@ -214,11 +214,96 @@ cout = [f'<h1>Coût de l’État</h1><p class="i">Ce que coûtent les administra
    [{'p': e(NOMS.get(l['geo'], l['geo'])), 'v': fr(l['part'],1)+' %', 'variante': 'env' if l['geo']=='EU27_2020' else None} for l in CO['comparaison_pib']]),
  '<p class="avert">Les dépenses publiques en part du PIB dépendent aussi de ce que chaque pays fait passer par l’État (retraites, santé) plutôt que par le privé : cet écart seul ne dit pas quel pays dépense « mieux ».</p>']
 
-# --- Coût = tous les prix : indicateurs, fonctions, Europe, puis dépenses par organisme ---
-cout = [x.replace('<h2>Où va l’argent', '<h2 id="fonctions">Où va l’argent').replace('<h2>Comparaison européenne', '<h2 id="europe">Comparaison européenne') for x in cout]
-SAUTS = '<nav class="sauts" aria-label="Sur cette page"><a href="#fonctions">Par fonction</a><a href="#europe">Comparaison européenne</a><a href="#medias">Médias</a><a href="#presse">Aides à la presse</a><a href="#operateurs">Subventions aux opérateurs</a><a href="#associations">Subventions aux associations</a><a href="#autres">À documenter</a></nav>'
-cout_final = [cout[0].replace('Ce sont des dépenses, pas des impôts : la différence est le déficit.', 'Ce sont des dépenses, pas des impôts : la différence est le déficit. Tous les prix du site sont ici, avec la source et l’année de chaque chiffre.'), SAUTS] + cout[1:] + [
-    '<h2 id="organismes">Dépenses par organisme</h2><p class="i">En millions d’euros. Médias de l’État, aides à la presse, subventions aux opérateurs et aux associations. Le budget par ministère suivra.</p>', arg[2]] + arg[3:]
+# --- Coût = tous les prix : indicateurs, puis sections repliables ---
+import accordeon
+from accordeon import tip, acc
+CSS += accordeon.CSS
+def sans_h2(x): return re.sub(r'<h2[^>]*>.*?</h2>', '', x, count=1)
+assert cout[3].startswith('<h2') and cout[7].startswith('<h2') and cout[4].startswith('<div class="gr">')
+md = lambda x: fr(x/1000, 1) + ' Md€'
+
+# indicateurs avec bulles
+_ch = ('<div class="_ch">'
+ + f'<div><b>{fr(CO["depenses_meur"]/1000,0)} Md€</b><span>{tip("Total des dépenses des administrations publiques selon Eurostat (poste TE) : État, collectivités locales, Sécurité sociale et organismes rattachés. Donnée provisoire.", "dépenses des administrations publiques")} en {e(an)}</span></div>'
+ + f'<div><b>{fr(CO["part_pib"],1)} %</b><span>{tip("Les dépenses publiques rapportées à la richesse produite en un an (PIB) : un repère pour comparer les pays et les époques.", "du produit intérieur brut")} ({fr(CO["pib_meur"]/1000,0)} Md€)</span></div>'
+ + f'<div><b>{fr(CO["par_habitant_eur"],0)} €</b><span>par habitant et par an ({fr(hab/1e6,2)} millions d’habitants)</span></div>'
+ + f'<div><b>{fr(CO["par_jour_eur"],1)} €</b><span>par habitant et {tip("Dépenses de l’année divisées par la population et par 365. Ce n’est pas un prix payé par chacun : c’est un ordre de grandeur.", "par jour")}</span></div>'
+ + f'<div><b>{fr(-CO["solde_meur"]/1000,0)} Md€</b><span>de {tip("Dépenses moins recettes de l’année. Il est financé par l’emprunt et s’ajoute à la dette publique.", "déficit")} : recettes de {fr(CO["recettes_meur"]/1000,0)} Md€ pour {fr(CO["depenses_meur"]/1000,0)} Md€ de dépenses</span></div></div>')
+
+# fonctions : tableau avec bulles + sous-fonctions
+DEF_FONC = {'GF01':'Administration générale, affaires étrangères, aide économique extérieure, recherche fondamentale, charge d’intérêt de la dette.','GF02':'Défense militaire, aide militaire à l’étranger, recherche et développement en défense.','GF03':'Police, incendie et secours, tribunaux, administration pénitentiaire.','GF04':'Agriculture, énergie, transports, communications, industrie, tourisme, administration du travail, recherche appliquée.','GF05':'Gestion des déchets et des eaux usées, lutte contre la pollution, protection de la biodiversité.','GF06':'Logement, aménagement urbain, distribution d’eau, éclairage public.','GF07':'Hôpitaux, soins de ville, produits et appareils médicaux, santé publique.','GF08':'Sport, culture, services de radio et de télévision et d’édition (dont l’audiovisuel public), cultes.','GF09':'Enseignement de la maternelle à l’université et services annexes.','GF10':'Retraites, maladie et invalidité, famille, chômage, aide au logement, lutte contre l’exclusion.'}
+fonc_tab = tableau.tableau([tableau.col('f','Fonction'), tableau.col('m','Montant','num'), tableau.col('p','Part du total','meta'), tableau.col('h','Par habitant','meta')],
+   [{'f': tip(DEF_FONC.get(f['code'], ''), e(f['nom'])) if f['code'] in DEF_FONC else e(f['nom']), 'm': fr(f['meur']/1000,1)+' Md€', 'p': fr(f['meur']/tf*100,1)+' %', 'h': fr(f['meur']*1e6/hab,0)+' €'} for f in fonc_rows])
+SF = {'GF1002':'Vieillesse (retraites)','GF0703':'Services hospitaliers','GF0702':'Soins de ville et services ambulatoires','GF1001':'Maladie et invalidité','GF1004':'Famille et enfants','GF0902':'Enseignement secondaire','GF0405':'Transports','GF0107':'Charge de la dette publique','GF0103':'Services généraux','GF1005':'Chômage','GF0201':'Défense militaire','GF0401':'Affaires économiques générales, commerciales et du travail','GF0701':'Produits, appareils et matériels médicaux','GF0101':'Organes exécutifs et législatifs, affaires financières et étrangères','GF0901':'Enseignement préélémentaire et primaire','GF1003':'Survivants (pensions de réversion)','GF1007':'Exclusion sociale','GF0301':'Services de police','GF0602':'Aménagement et développement collectif','GF0408':'Recherche et développement en affaires économiques'}
+SFD = CO['sous_fonctions']
+sous_f = acc('sousfonctions', 'Le détail : les vingt plus gros postes', f'sous-fonctions {e(SFD["annee"])}',
+  f'<p class="i">Les fonctions se décomposent en sous-fonctions. Voici les vingt plus importantes, tous niveaux d’administration confondus. Source : {lien(cs["cofog"], "Eurostat, gov_10a_exp")}.</p>'
+  + graphes.barres([(SF.get(l['code'], l['code']), l['meur'], md(l['meur']), l['code']) for l in SFD['lignes']]))
+a_fonc = acc('fonctions', 'Où va l’argent, par fonction', f'Protection sociale {fr(fonc_rows[0]["meur"]/tf*100,1)} %, santé et enseignement ensuite', 
+  cout[4] + sous_f + f'<p class="i" style="margin-top:18px">Classification internationale des fonctions des administrations publiques (COFOG), {e(af)}. Passe la souris sur une fonction pour voir ce qu’elle recouvre.</p>' + fonc_tab + cout[6].replace('<p class="i">', '<p class="i">', 1), True)
+
+# nature de la dépense
+NA = CO['nature']
+NAT = {'prestations': ('Prestations sociales', 'Retraites, remboursements de soins, allocations familiales, indemnités de chômage, minima sociaux : en espèces ou en nature.'),
+       'remuneration': ('Rémunération des agents publics', 'Salaires et cotisations sociales employeur de tous les agents publics : État, hôpitaux, collectivités.'),
+       'achats': ('Achats de biens et de services', 'Consommations intermédiaires : fournitures, énergie, entretien, prestations achetées au privé.'),
+       'investissement': ('Investissement', 'Routes, bâtiments, équipements, matériels militaires : ce qui est acheté pour durer.'),
+       'interets': ('Intérêts de la dette', 'Ce que les administrations paient chaque année à ceux qui leur ont prêté de l’argent.'),
+       'subventions': ('Subventions', 'Aides versées aux entreprises et aux producteurs, par exemple pour l’énergie, l’emploi ou les transports.'),
+       'autres_transferts': ('Autres transferts courants', 'Transferts divers : contributions versées à l’Union européenne, coopération internationale, transferts aux associations.'),
+       'autres': ('Autres dépenses', 'Aides à l’investissement (transferts en capital), impôts payés par les administrations, acquisitions d’actifs.')}
+nat_rows = sorted(NA['lignes'], key=lambda l: -l['meur'])
+nt = NA['total_meur']
+nat_tab = tableau.tableau([tableau.col('n','Nature'), tableau.col('m','Montant','num'), tableau.col('p','Part','meta'), tableau.col('h','Par habitant','meta')],
+   [{'n': tip(NAT[l['cle']][1], NAT[l['cle']][0]), 'm': md(l['meur']), 'p': fr(l['meur']/nt*100,1)+' %', 'h': fr(l['meur']*1e6/hab,0)+' €'} for l in nat_rows])
+a_nat = acc('nature', 'À quoi sert l’argent, par nature de dépense', f'{NAT[nat_rows[0]["cle"]][0]} {fr(nat_rows[0]["meur"]/nt*100,1)} %',
+  f'<p class="i">Autre façon de découper le même total ({e(NA["annee"])}) : non pas pour quoi, mais sous quelle forme l’argent sort. Source : {lien(NA["source"], "Eurostat, gov_10a_main")}.</p>'
+  + graphes.empile([(NAT[l['cle']][0], l['meur'], md(l['meur'])) for l in nat_rows], None, nt) + nat_tab)
+
+# qui dépense
+SE = CO['secteurs']
+SEC = {'S1311': ('État et organismes d’administration centrale', 'Ministères et opérateurs nationaux (universités, agences…).'),
+       'S1313': ('Collectivités territoriales', 'Communes, départements, régions et leurs groupements.'),
+       'S1314': ('Sécurité sociale', 'Retraites, assurance maladie, allocations familiales, assurance chômage.')}
+se_rows = sorted(SE['lignes'], key=lambda l: -l['meur'])
+a_sec = acc('secteurs', 'Qui dépense : État, collectivités, Sécurité sociale', f'Sécurité sociale {md(se_rows[0]["meur"])}',
+  f'<p class="i">Dépenses de chaque niveau d’administration en {e(SE["annee"])}. Source : {lien(NA["source"], "Eurostat, gov_10a_main")}.</p>'
+  + graphes.barres([(SEC[l['cle']][0], l['meur'], md(l['meur']), SEC[l['cle']][1]) for l in se_rows])
+  + '<p class="avert">Ces trois montants ne s’additionnent pas : une partie de l’argent passe d’un niveau à l’autre (dotations de l’État aux collectivités, transferts vers la Sécurité sociale) et serait comptée deux fois. Le total des administrations publiques est de ' + md(nt) + '.</p>')
+
+# évolution
+SD = CO['serie_depenses_pib']; DD = CO['dette_pib']
+def etiq(i, a): return a if (int(a) % 5 == 0 or i == len(SD)-1) else ''
+a_evo = acc('evolution', 'Depuis 1995 : dépenses et dette', f'dépenses {fr(SD[-1]["part"],1)} % du PIB en {SD[-1]["annee"]}, dette {fr(DD[-1]["part"],1)} %',
+  f'<p class="i">Dépenses publiques en part du PIB. Source : {lien(cs["eurostat"], "Eurostat, gov_10a_main")}.</p>'
+  + graphes.colonnes([(etiq(i, l['annee']), l['part'], '' if (i % 6 and i != len(SD)-1) else fr(l['part'],0) + ' %', 'h' if l['annee'] in ('2020',) else '') for i, l in enumerate(SD)], 'Dépenses publiques, en % du PIB')
+  + f'<p class="i">Le pic de 2020 s’explique par la baisse du PIB pendant la crise sanitaire et par les mesures de soutien.</p>'
+  + graphes.colonnes([(l['annee'], l['part'], fr(l['part'],0), '') for l in DD], 'Dette publique brute, en % du PIB')
+  + f'<p class="avert">La dette est un stock accumulé ; les dépenses sont un flux annuel. Source de la dette : {lien("https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=en", "Eurostat, gov_10dd_edpt1")}.</p>')
+
+# Europe
+fr_part = CO['comparaison_pib'][0]['part']; ue_part = next(l['part'] for l in CO['comparaison_pib'] if l['geo']=='EU27_2020')
+a_eur = acc('europe', 'Comparaison européenne', f'France {fr(fr_part,1)} %, Union européenne {fr(ue_part,1)} %', sans_h2(cout[7]) + cout[8] + cout[9] + cout[10])
+
+# médias, presse, subventions (arg)
+grp = []
+for x in arg[3:]:
+    if x.startswith('<h2'): grp.append([x])
+    else: grp[-1].append(x)
+def corps_g(gr): return ''.join(gr)
+med_html = ''.join(g[0].replace('<h2', '<h3').replace('</h2>', '</h3>') + corps_g(g[1:]) for g in grp[:3])
+n_med = sum(1 for g in D['groupes'] for l in g['lignes'] if not l.get('enveloppe'))
+a_med = acc('medias', 'Médias de l’État', f'{n_med} lignes : audiovisuel public, Arte, médias européens', f'<p class="avert" style="margin-top:14px">{e(D["avertissement"])}</p>' + med_html)
+a_presse = acc('presse', 'Aides à la presse', f'{fr(PR["par_annee"][-1]["euros"]/1e6,0)} M€ en {PR["par_annee"][-1]["annee"]}', sans_h2(corps_g(grp[3])))
+a_ope = acc('operateurs', 'Subventions aux opérateurs de l’État', f'{mdeur(OPS["total_lfi_2026"])} votés pour 2026', sans_h2(corps_g(grp[4])))
+a_ass = acc('associations', 'Subventions aux associations', f'{mdeur(ASS["total"])} (données 2023)', sans_h2(corps_g(grp[5])))
+a_aut = acc('autres', 'Autres subventions : à documenter', 'entreprises et collectivités', sans_h2(corps_g(grp[6])))
+
+SAUTS = '<nav class="sauts" aria-label="Sur cette page"><a href="#fonctions">Par fonction</a><a href="#nature">Par nature</a><a href="#secteurs">Qui dépense</a><a href="#evolution">Depuis 1995</a><a href="#europe">Europe</a><a href="#medias">Médias</a><a href="#presse">Presse</a><a href="#operateurs">Opérateurs</a><a href="#associations">Associations</a><a href="#autres">À documenter</a></nav>'
+cout_final = [cout[0].replace('Ce sont des dépenses, pas des impôts : la différence est le déficit.', 'Ce sont des dépenses, pas des impôts : la différence est le déficit. Tous les prix du site sont ici, avec la source et l’année de chaque chiffre.'),
+              _ch, cout[2], SAUTS,
+              '<div class="accbar"><button type="button" data-acc="ouvrir">Tout ouvrir</button><button type="button" data-acc="fermer">Tout fermer</button></div>',
+              a_fonc, a_nat, a_sec, a_evo, a_eur, a_med, a_presse, a_ope, a_ass, a_aut]
 
 def ecrire(chemin, contenu):
     p = R/chemin; p.parent.mkdir(exist_ok=True); p.write_text(contenu, encoding='utf8')

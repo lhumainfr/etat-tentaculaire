@@ -118,3 +118,26 @@ associations = {
 }
 (R/'data/subventions.json').write_text(json.dumps({'operateurs': operateurs, 'associations': associations}, ensure_ascii=False, indent=1), encoding='utf8')
 print('subventions: opérateurs', operateurs['nb_operateurs'], round(op_tot26/1e9, 1), '| associations', round(tot_as['total']/1e9, 2), tot_as['n'])
+
+# ---------- Coût : détail par nature, sous-secteur, sous-fonction, séries (Eurostat) ----------
+CO = json.loads((R/'data/cout.json').read_text(encoding='utf8'))
+AN = '2024'
+_, nat = eurostat('gov_10a_main', 'unit=MIO_EUR&sector=S13&geo=FR&time=' + AN)
+N = {c['na_item']: v for c, v in nat}
+te = N['TE']
+parts = [('prestations', N['D62_D632PAY']), ('remuneration', N['D1PAY']), ('achats', N['P2']), ('investissement', N['P5']),
+         ('interets', N['D4PAY']), ('subventions', N['D3PAY']), ('autres_transferts', N['D7PAY'])]
+reste = te - sum(v for _, v in parts)
+CO['nature'] = {'annee': AN, 'total_meur': te, 'lignes': [{'cle': k, 'meur': v} for k, v in parts] + [{'cle': 'autres', 'meur': round(reste, 1)}],
+                'source': 'https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table?lang=en'}
+_, sec = eurostat('gov_10a_main', 'unit=MIO_EUR&na_item=TE&geo=FR&time=%s&sector=S1311&sector=S1313&sector=S1314' % AN)
+CO['secteurs'] = {'annee': AN, 'lignes': [{'cle': c['sector'], 'meur': v} for c, v in sec]}
+_, ser = eurostat('gov_10a_main', 'unit=PC_GDP&sector=S13&na_item=TE&geo=FR&sinceTimePeriod=1995')
+CO['serie_depenses_pib'] = [{'annee': c['time'], 'part': v} for c, v in sorted(ser, key=lambda x: x[0]['time'])]
+_, det = eurostat('gov_10dd_edpt1', 'unit=PC_GDP&sector=S13&na_item=GD&geo=FR&sinceTimePeriod=2015')
+CO['dette_pib'] = [{'annee': c['time'], 'part': v} for c, v in sorted(det, key=lambda x: x[0]['time'])]
+_, sf = eurostat('gov_10a_exp', 'unit=MIO_EUR&sector=S13&na_item=TE&geo=FR&time=' + AN)
+sf2 = sorted([(c['cofog99'], v) for c, v in sf if len(c['cofog99']) == 6], key=lambda x: -x[1])
+CO['sous_fonctions'] = {'annee': AN, 'lignes': [{'code': k, 'meur': v} for k, v in sf2[:20]]}
+(R/'data/cout.json').write_text(json.dumps(CO, ensure_ascii=False, indent=1), encoding='utf8')
+print('détail du coût ajouté')

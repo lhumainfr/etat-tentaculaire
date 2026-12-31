@@ -117,5 +117,318 @@
    "part": 45.2,
    "annee": "2025"
   }
- ]
+ ],
+ "nature": {
+  "annee": "2024",
+  "total_meur": 1672708.2,
+  "lignes": [
+   {
+    "cle": "prestations",
+    "meur": 747419.0
+   },
+   {
+    "cle": "remuneration",
+    "meur": 363038.0
+   },
+   {
+    "cle": "achats",
+    "meur": 162408.5
+   },
+   {
+    "cle": "investissement",
+    "meur": 129487.9
+   },
+   {
+    "cle": "interets",
+    "meur": 60214.9
+   },
+   {
+    "cle": "subventions",
+    "meur": 57467.0
+   },
+   {
+    "cle": "autres_transferts",
+    "meur": 93479.9
+   },
+   {
+    "cle": "autres",
+    "meur": 59193.0
+   }
+  ],
+  "source": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table?lang=en"
+ },
+ "secteurs": {
+  "annee": "2024",
+  "lignes": [
+   {
+    "cle": "S1311",
+    "meur": 671253.2
+   },
+   {
+    "cle": "S1313",
+    "meur": 330484.0
+   },
+   {
+    "cle": "S1314",
+    "meur": 777288.0
+   }
+  ]
+ },
+ "serie_depenses_pib": [
+  {
+   "annee": "1995",
+   "part": 56.1
+  },
+  {
+   "annee": "1996",
+   "part": 56.0
+  },
+  {
+   "annee": "1997",
+   "part": 55.6
+  },
+  {
+   "annee": "1998",
+   "part": 54.0
+  },
+  {
+   "annee": "1999",
+   "part": 53.7
+  },
+  {
+   "annee": "2000",
+   "part": 52.6
+  },
+  {
+   "annee": "2001",
+   "part": 52.8
+  },
+  {
+   "annee": "2002",
+   "part": 53.9
+  },
+  {
+   "annee": "2003",
+   "part": 54.4
+  },
+  {
+   "annee": "2004",
+   "part": 54.0
+  },
+  {
+   "annee": "2005",
+   "part": 54.3
+  },
+  {
+   "annee": "2006",
+   "part": 53.8
+  },
+  {
+   "annee": "2007",
+   "part": 53.6
+  },
+  {
+   "annee": "2008",
+   "part": 54.3
+  },
+  {
+   "annee": "2009",
+   "part": 58.0
+  },
+  {
+   "annee": "2010",
+   "part": 57.7
+  },
+  {
+   "annee": "2011",
+   "part": 57.0
+  },
+  {
+   "annee": "2012",
+   "part": 57.9
+  },
+  {
+   "annee": "2013",
+   "part": 58.6
+  },
+  {
+   "annee": "2014",
+   "part": 58.4
+  },
+  {
+   "annee": "2015",
+   "part": 57.6
+  },
+  {
+   "annee": "2016",
+   "part": 57.4
+  },
+  {
+   "annee": "2017",
+   "part": 57.7
+  },
+  {
+   "annee": "2018",
+   "part": 56.4
+  },
+  {
+   "annee": "2019",
+   "part": 55.3
+  },
+  {
+   "annee": "2020",
+   "part": 61.7
+  },
+  {
+   "annee": "2021",
+   "part": 59.5
+  },
+  {
+   "annee": "2022",
+   "part": 58.4
+  },
+  {
+   "annee": "2023",
+   "part": 56.8
+  },
+  {
+   "annee": "2024",
+   "part": 57.0
+  },
+  {
+   "annee": "2025",
+   "part": 57.3
+  }
+ ],
+ "dette_pib": [
+  {
+   "annee": "2015",
+   "part": 97.0
+  },
+  {
+   "annee": "2016",
+   "part": 98.1
+  },
+  {
+   "annee": "2017",
+   "part": 98.8
+  },
+  {
+   "annee": "2018",
+   "part": 98.5
+  },
+  {
+   "annee": "2019",
+   "part": 98.2
+  },
+  {
+   "annee": "2020",
+   "part": 114.9
+  },
+  {
+   "annee": "2021",
+   "part": 112.8
+  },
+  {
+   "annee": "2022",
+   "part": 111.4
+  },
+  {
+   "annee": "2023",
+   "part": 109.5
+  },
+  {
+   "annee": "2024",
+   "part": 112.6
+  },
+  {
+   "annee": "2025",
+   "part": 115.7
+  }
+ ],
+ "sous_fonctions": {
+  "annee": "2024",
+  "lignes": [
+   {
+    "code": "GF1002",
+    "meur": 391954.3
+   },
+   {
+    "code": "GF0703",
+    "meur": 109338.1
+   },
+   {
+    "code": "GF0702",
+    "meur": 91789.0
+   },
+   {
+    "code": "GF1001",
+    "meur": 83898.9
+   },
+   {
+    "code": "GF1004",
+    "meur": 66711.4
+   },
+   {
+    "code": "GF0902",
+    "meur": 63778.9
+   },
+   {
+    "code": "GF0405",
+    "meur": 60688.9
+   },
+   {
+    "code": "GF0107",
+    "meur": 58870.2
+   },
+   {
+    "code": "GF0103",
+    "meur": 53780.4
+   },
+   {
+    "code": "GF1005",
+    "meur": 48520.9
+   },
+   {
+    "code": "GF0201",
+    "meur": 47701.9
+   },
+   {
+    "code": "GF0401",
+    "meur": 45256.9
+   },
+   {
+    "code": "GF0701",
+    "meur": 43714.6
+   },
+   {
+    "code": "GF0101",
+    "meur": 42818.4
+   },
+   {
+    "code": "GF0901",
+    "meur": 42176.4
+   },
+   {
+    "code": "GF1003",
+    "meur": 40608.3
+   },
+   {
+    "code": "GF1007",
+    "meur": 36460.8
+   },
+   {
+    "code": "GF0301",
+    "meur": 28896.2
+   },
+   {
+    "code": "GF0602",
+    "meur": 27229.9
+   },
+   {
+    "code": "GF0408",
+    "meur": 21428.7
+   }
+  ]
+ }
 }
