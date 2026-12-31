@@ -1,0 +1,260 @@
+{
+ "operateurs": {
+  "source": {
+   "titre": "PLF 2027, PAP Opérateurs : subventions LFI N-1 et PLF N (ministères économiques et financiers)",
+   "url": "https://data.economie.gouv.fr/explore/dataset/plf-2027-pap-operateurs-subventions-lfi-n-1-et-plf-n/",
+   "maj": "2026-11-09T10:34:19+00:00",
+   "collecte": "2026-12-31",
+   "licence": "Licence Ouverte v2.0 (Etalab)"
+  },
+  "perimetre": "crédits de paiement de l’État aux opérateurs : subvention pour charges de service public, dotations en fonds propres, subventions d’investissement et transferts",
+  "nb_operateurs": 168,
+  "total_lfi_2026": 50947686731,
+  "total_plf_2027": 50632940918,
+  "top": [
+   {
+    "operateur": "Universités et assimilés",
+    "lfi_2026": 13194810307,
+    "plf_2027": 13215705086
+   },
+   {
+    "operateur": "ASP - Agence de services et de paiement",
+    "lfi_2026": 6631127510,
+    "plf_2027": 6273835233
+   },
+   {
+    "operateur": "France Travail",
+    "lfi_2026": 3321491757,
+    "plf_2027": 3200742420
+   },
+   {
+    "operateur": "CNRS - Centre national de la recherche scientifique",
+    "lfi_2026": 3059478631,
+    "plf_2027": 3204409951
+   },
+   {
+    "operateur": "ANR - Agence nationale de la recherche",
+    "lfi_2026": 2168586637,
+    "plf_2027": 2284126288
+   },
+   {
+    "operateur": "CEA - Commissariat à l'énergie atomique et aux énergies alternatives",
+    "lfi_2026": 2082913289,
+    "plf_2027": 2174379210
+   },
+   {
+    "operateur": "CNES - Centre national d'études spatiales",
+    "lfi_2026": 1765158508,
+    "plf_2027": 1897127455
+   },
+   {
+    "operateur": "ANAH - Agence nationale de l'habitat",
+    "lfi_2026": 1535325022,
+    "plf_2027": 1232923834
+   },
+   {
+    "operateur": "ADEME - Agence de l'environnement et de la maîtrise de l'énergie",
+    "lfi_2026": 1208302749,
+    "plf_2027": 1396730086
+   },
+   {
+    "operateur": "Ecoles et formations d'ingénieurs",
+    "lfi_2026": 967502512,
+    "plf_2027": 974890760
+   },
+   {
+    "operateur": "Autres opérateurs d'enseignement supérieur et de recherche",
+    "lfi_2026": 957658992,
+    "plf_2027": 967847313
+   },
+   {
+    "operateur": "INRAE - Institut national pour la recherche en agriculture, alimentation et environnement",
+    "lfi_2026": 897623493,
+    "plf_2027": 910602127
+   },
+   {
+    "operateur": "ENIM - Etablissement national des invalides de la marine",
+    "lfi_2026": 814767991,
+    "plf_2027": 792161970
+   },
+   {
+    "operateur": "Réseau des œuvres universitaires et scolaires",
+    "lfi_2026": 797030251,
+    "plf_2027": 892539589
+   },
+   {
+    "operateur": "INSERM - Institut national de la santé et de la recherche médicale",
+    "lfi_2026": 738759000,
+    "plf_2027": 749203375
+   }
+  ]
+ },
+ "associations": {
+  "source": {
+   "titre": "PLF 2025, annexe jaune « Effort financier de l’État en faveur des associations » (ministères économiques et financiers)",
+   "url": "https://data.economie.gouv.fr/explore/dataset/plf25-donnees-de-l-annexe-jaune-effort-financier-de-l-etat-en-faveur-des-associations/",
+   "maj": "2024-12-23T18:05:29+00:00",
+   "collecte": "2026-12-31",
+   "licence": "Licence Ouverte v2.0 (Etalab)",
+   "programmes_libelles": "PLF 2025, dépenses du budget général selon destination et nature"
+  },
+  "total": 11765705476,
+  "lignes": 112722,
+  "par_programme": [
+   {
+    "programme": "177",
+    "libelle": "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
+    "euros": 2374916654,
+    "lignes": 2996
+   },
+   {
+    "programme": "110",
+    "libelle": "Aide économique et financière au développement",
+    "euros": 1004676933,
+    "lignes": 4
+   },
+   {
+    "programme": "304",
+    "libelle": "Inclusion sociale et protection des personnes",
+    "euros": 962873783,
+    "lignes": 4264
+   },
+   {
+    "programme": "303",
+    "libelle": "Immigration et asile",
+    "euros": 810282424,
+    "lignes": 732
+   },
+   {
+    "programme": "139",
+    "libelle": "Enseignement privé du premier et du second degrés",
+    "euros": 784724813,
+    "lignes": 5772
+   },
+   {
+    "programme": "102",
+    "libelle": "Accès et retour à l'emploi",
+    "euros": 673901128,
+    "lignes": 1349
+   },
+   {
+    "programme": "101",
+    "libelle": "Accès au droit et à la justice",
+    "euros": 664210094,
+    "lignes": 868
+   },
+   {
+    "programme": "143",
+    "libelle": "Enseignement technique agricole",
+    "euros": 410404411,
+    "lignes": 1309
+   },
+   {
+    "programme": "103",
+    "libelle": "Accompagnement des mutations économiques et développement de l'emploi",
+    "euros": 348710764,
+    "lignes": 1163
+   },
+   {
+    "programme": "131",
+    "libelle": "Création",
+    "euros": 326018952,
+    "lignes": 3673
+   },
+   {
+    "programme": "209",
+    "libelle": "Solidarité à l'égard des pays en développement",
+    "euros": 287585138,
+    "lignes": 309
+   },
+   {
+    "programme": "182",
+    "libelle": "Protection judiciaire de la jeunesse",
+    "euros": 287137883,
+    "lignes": 2674
+   }
+  ],
+  "top_beneficiaires": [
+   {
+    "siren": "316344233",
+    "nom": "UNION NATIONALE DES CARPA",
+    "programme": "101",
+    "libelle_programme": "Accès au droit et à la justice",
+    "euros": 596973638,
+    "lignes": 2
+   },
+   {
+    "siren": "417752805",
+    "nom": "FONGECFA TRANSPORT",
+    "programme": "203",
+    "libelle_programme": "Infrastructures et services de transports",
+    "euros": 149663836,
+    "lignes": 1
+   },
+   {
+    "siren": "341062404",
+    "nom": "GROUPE SOS SOLIDARITES",
+    "programme": "177",
+    "libelle_programme": "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
+    "euros": 105160324,
+    "lignes": 150
+   },
+   {
+    "siren": "431968601",
+    "nom": "FONDATION DE L ARMEE DU SALUT",
+    "programme": "177",
+    "libelle_programme": "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
+    "euros": 89673809,
+    "lignes": 71
+   },
+   {
+    "siren": "317236248",
+    "nom": "EMMAUS SOLIDARITE",
+    "programme": "177",
+    "libelle_programme": "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
+    "euros": 78425857,
+    "lignes": 17
+   },
+   {
+    "siren": "353305238",
+    "nom": "CITES CARITAS",
+    "programme": "177",
+    "libelle_programme": "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
+    "euros": 64747742,
+    "lignes": 43
+   },
+   {
+    "siren": "318732161",
+    "nom": "CENTRE D ACTION SOCIALE PROTESTANT",
+    "programme": "177",
+    "libelle_programme": "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
+    "euros": 61676596,
+    "lignes": 24
+   },
+   {
+    "siren": "309065043",
+    "nom": "UNIFORMATION",
+    "programme": "103",
+    "libelle_programme": "Accompagnement des mutations économiques et développement de l'emploi",
+    "euros": 53300932,
+    "lignes": 15
+   },
+   {
+    "siren": "439808379",
+    "nom": "ENTRAIDE PIERRE VALDO",
+    "programme": "303",
+    "libelle_programme": "Immigration et asile",
+    "euros": 44512543,
+    "lignes": 39
+   },
+   {
+    "siren": "326922879",
+    "nom": "FORUM REFUGIES",
+    "programme": "303",
+    "libelle_programme": "Immigration et asile",
+    "euros": 35340171,
+    "lignes": 44
+   }
+  ]
+ }
+}

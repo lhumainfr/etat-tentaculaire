@@ -28,6 +28,9 @@ h1{font-size:38px;line-height:1.15;margin:44px 0 8px}h2{font-size:22px;margin:40
 ._ch{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:18px 0 8px}
 ._ch div{background:#fff;border:1px solid #c9c9c9;border-radius:10px;padding:14px 16px}
 ._ch b{display:block;font:700 28px/1.1 Georgia,serif;color:#222}._ch span{display:block;font-size:13px;color:#6a6a6a;margin-top:6px;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.35}
+.sauts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;font:600 13px Roboto,"Helvetica Neue",Arial,sans-serif}
+.sauts a{padding:7px 12px;border:1px solid #c9c9c9;border-radius:999px;color:#545454;text-decoration:none;background:#fff}.sauts a:hover{border-color:#d85a30;color:#a8431f}
+h2{scroll-margin-top:12px}
 footer{margin-top:44px;font:13px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:#6a6a6a}footer a{color:#545454}""")
 
 def page(titre, desc, corps, prefixe, canon, actif=""):
@@ -55,7 +58,7 @@ home = f"""<h1>L’État tentaculaire</h1>
 <p class="i">Combien ça coûte ? Trois entrées pour répondre.</p>
 <div class="cartes">
 <a class="carte" href="taille/"><small>1 · Entrée</small><h3>Taille de l’État</h3><p>Tout ce qu’il y a dedans : ministères, autorités, agences, audiovisuel public, entreprises publiques. Un organigramme interactif en forme de pieuvre.</p><span>Ouvrir l’organigramme →</span></a>
-<a class="carte" href="argent/"><small>2 · Entrée</small><h3>Dépenses de l’État</h3><p>L’argent dépensé, organisme par organisme, avec la source et l’année. Aucun total global.</p><span>Voir les dépenses →</span></a>
+<a class="carte" href="argent/"><small>2 · Entrée</small><h3>Dépenses de l’État</h3><p>L’argent dépensé, organisme par organisme : médias, aides à la presse, subventions aux opérateurs et aux associations, avec la source et l’année. Aucun total global.</p><span>Voir les dépenses →</span></a>
 <a class="carte" href="cout/"><small>3 · Entrée</small><h3>Coût de l’État</h3><p>Ce que coûtent les administrations publiques : par habitant, par jour, par fonction, et comparé aux autres pays européens.</p><span>Voir le coût →</span></a>
 </div>
 <a class="carte focus" href="medias/"><div><small>Focus</small><h3>Les médias de l’État</h3><p>Audiovisuel public français et médias européens subventionnés : qui, combien, d’où vient l’argent.</p></div><span class="go">Voir les médias →</span></a>"""
@@ -73,10 +76,11 @@ for g in D['groupes']:
 med.append('<p class="avert">Pour la structure de ces organismes (chaînes, antennes, conseil d’administration, nominations), voir <a href="../taille/">l’organigramme</a>. Tableau complet : <a href="../argent/">les dépenses par organisme</a>.</p>')
 
 # Argent
-arg = ['<h1>Dépenses de l’État</h1><p class="i">Par organisme, en millions d’euros. Périmètre actuel : les médias de l’État. Les autres branches suivront.</p>',
+arg = ['<h1>Dépenses de l’État</h1><p class="i">Par organisme, en millions d’euros, avec la source et l’année de chaque chiffre. Périmètre actuel : les médias de l’État et les subventions. Le budget par ministère suivra.</p>',
+       '<nav class="sauts" aria-label="Sur cette page"><a href="#medias">Audiovisuel et médias européens</a><a href="#presse">Aides à la presse</a><a href="#operateurs">Subventions aux opérateurs</a><a href="#associations">Subventions aux associations</a><a href="#autres">Autres subventions</a></nav>',
        f'<p class="avert">{e(D["avertissement"])}</p>']
 for g in D['groupes']:
-    arg.append(f'<h2>{e(g["titre"])}</h2><p class="i">{e(g["intro"])}</p>')
+    arg.append(f'<h2{" id=medias" if g["id"] == "fr" else ""}>{e(g["titre"])}</h2><p class="i">{e(g["intro"])}</p>')
     arg.append(tableau.tableau(
         [tableau.col('nom','Organisme'), tableau.col('montant','Montant','num'), tableau.col('annee','Année','meta'), tableau.col('source','Source','meta')],
         [{'nom': e(l['nom']), 'note': l.get('note'), 'montant': mt(l), 'annee': e(l['annee']), 'source': src(l['source']),
@@ -112,7 +116,7 @@ def propre(t):
     FIX = {'Liberation':'Libération','Telerama':'Télérama','Les Echos':'Les Échos','L’humanité':'L’Humanité','L\'opinion':'L’Opinion','Aujourd\'hui en France':'Aujourd’hui en France',
            'Le Progrès - les Depeches - la Tribune':'Le Progrès - Les Dépêches - La Tribune'}
     return e(FIX.get(r, r))
-arg.append(f'<h2>Aides à la presse</h2><p class="i">Aides individuelles versées aux titres de presse par le ministère de la Culture, {e(sp["couverture"])}. Ce fichier recense les aides budgétaires individuelles : il n’inclut pas l’audiovisuel public ni les avantages fiscaux (taux réduit de TVA, par exemple). Source : {lien(sp["url"], sp["titre"])}, collecte du {datefr(sp["collecte"])}.</p>')
+arg.append(f'<h2 id="presse">Aides à la presse</h2><p class="i">Aides individuelles versées aux titres de presse par le ministère de la Culture, {e(sp["couverture"])}. Ce fichier recense les aides budgétaires individuelles : il n’inclut pas l’audiovisuel public ni les avantages fiscaux (taux réduit de TVA, par exemple). Source : {lien(sp["url"], sp["titre"])}, collecte du {datefr(sp["collecte"])}.</p>')
 arg.append(tableau.tableau([tableau.col('an','Année'), tableau.col('m','Total des aides','num'), tableau.col('n','Bénéficiaires','num')],
     [{'an': e(l['annee']), 'm': meur(l['euros']), 'n': str(l['beneficiaires'])} for l in PR['par_annee']]))
 arg.append('<p class="i">La somme double en 2023 (194 M€ contre 93 M€ en 2022) et le nombre de bénéficiaires passe de 446 à 809 : le fichier ne l’explique pas, la notice du ministère doit être consultée avant d’interpréter cette hausse. En 2023 s’ajoute une aide exceptionnelle papier de 29,4 M€.</p>')
@@ -125,6 +129,32 @@ arg.append(tableau.tableau([tableau.col('t','Titre'), tableau.col('m','Cumul 201
 arg.append('<h3 style="margin:28px 0 4px">Par type d’aide en 2023</h3>')
 arg.append(tableau.tableau([tableau.col('t','Type d’aide'), tableau.col('m','Montant','num')],
     [{'t': e(l['type']), 'm': meur(l['euros'])} for l in PR['types_2023'] if l['euros']]))
+
+
+SUB = _j.load(open(R/'data/subventions.json', encoding='utf8'))
+OPS, ASS = SUB['operateurs'], SUB['associations']
+def meur2(x): return fr(x/1e6, 1) + ' M€'
+def mdeur(x): return fr(x/1e9, 2) + ' Md€'
+so = OPS['source']; sa = ASS['source']
+arg.append(f'<h2 id="operateurs">Subventions aux opérateurs de l’État</h2><p class="i">Les opérateurs sont des organismes publics (universités, agences, établissements de recherche, France Travail…) financés surtout par l’État. Ici : les crédits de paiement qu’il leur verse ({e(OPS["perimetre"])}). Budget voté pour 2026 et projet de loi de finances pour 2027, pour {OPS["nb_operateurs"]} opérateurs : {mdeur(OPS["total_lfi_2026"])} en 2026, {mdeur(OPS["total_plf_2027"])} prévus pour 2027. Source : {lien(so["url"], so["titre"])}, mise à jour du {datefr(so["maj"])}, collecte du {datefr(so["collecte"])}.</p>')
+def evol(a, b):
+    if not a: return '—'
+    p = (b - a) / a * 100
+    return ('+' if p > 0 else '') + fr(p, 1) + ' %'
+arg.append(tableau.tableau([tableau.col('o','Opérateur'), tableau.col('a','Voté 2026','num'), tableau.col('b','Prévu 2027','num'), tableau.col('v','Évolution','meta')],
+    [{'o': e(l['operateur']), 'a': meur2(l['lfi_2026']), 'b': meur2(l['plf_2027']), 'v': evol(l['lfi_2026'], l['plf_2027'])} for l in OPS['top']]))
+arg.append('<p class="i">Quinze premiers opérateurs sur ' + str(OPS['nb_operateurs']) + '. Les universités représentent à elles seules la première ligne : une subvention à un opérateur n’est pas forcément un « cadeau », c’est souvent le budget de fonctionnement d’un service public.</p>')
+arg.append(f'<h2 id="associations">Subventions aux associations</h2><p class="i">L’annexe jaune du budget recense les sommes versées par l’État aux associations : {mdeur(ASS["total"])} sur {fr(ASS["lignes"],0)} lignes, dans les données 2023 publiées avec le projet de loi de finances pour 2025 (la plus récente disponible en données ouvertes). Source : {lien(sa["url"], sa["titre"])}, collecte du {datefr(sa["collecte"])}.</p>')
+arg.append('<h3 style="margin:22px 0 4px">Par programme budgétaire</h3>')
+arg.append(tableau.tableau([tableau.col('p','Programme'), tableau.col('m','Montant','num'), tableau.col('n','Lignes','meta')],
+    [{'p': e(l['libelle'] or ('Programme ' + l['programme'])), 'note': 'Programme ' + l['programme'], 'm': mdeur(l['euros']), 'n': fr(l['lignes'],0) + ' lignes'} for l in ASS['par_programme'][:10]]))
+arg.append('<h3 style="margin:28px 0 4px">Les plus gros bénéficiaires</h3>')
+arg.append(tableau.tableau([tableau.col('b','Bénéficiaire'), tableau.col('m','Montant','num'), tableau.col('n','Lignes','meta')],
+    [{'b': e(l['nom'].title()), 'note': 'Programme ' + l['programme'] + (' : ' + l['libelle_programme'] if l['libelle_programme'] else ''), 'm': meur2(l['euros']), 'n': fr(l['lignes'],0) + (' ligne' if l['lignes']==1 else ' lignes')} for l in ASS['top_beneficiaires']]))
+arg.append('<p class="avert">L’annexe jaune classe sous « associations » tout organisme de statut associatif ou assimilé, y compris des structures qui servent de relais à des politiques publiques (aide juridictionnelle, formation professionnelle, hébergement d’urgence). Un gros montant n’est pas en soi une subvention de fonctionnement : le programme budgétaire indique à quoi sert l’argent. Les noms sont ceux du fichier officiel.</p>')
+arg.append('<h2 id="autres">Autres subventions : à documenter</h2><p class="i">Deux familles manquent encore, avec les sources publiques repérées :</p>')
+arg.append('<p class="i"><b>Aides aux entreprises.</b> Registre public des aides de minimis (plateforme aides d’État, ministères économiques et financiers, données ouvertes mises à jour fin 2026) et rapports de la Cour des comptes et du Sénat pour les estimations d’ensemble. Aucun total n’est repris tant qu’il n’est pas vérifié ligne par ligne.</p>')
+arg.append('<p class="i"><b>Transferts aux collectivités territoriales.</b> Annexe jaune du budget consacrée aux transferts financiers de l’État aux collectivités : non disponible en données ouvertes sous une forme exploitable pour l’instant.</p>')
 
 # --- Coût ---
 an = CO['annee']; hab = CO['population']
