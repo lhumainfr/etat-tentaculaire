@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Génère index.html, medias/index.html, argent/index.html depuis data/argent.json.
 Usage : python3 outils/generer.py  (depuis la racine du dépôt). La page taille/ est écrite à la main."""
-import json, html, pathlib, sys
+import json, html, pathlib, sys, re
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import marque, tableau, graphes
 R = pathlib.Path(__file__).resolve().parent.parent
@@ -33,7 +33,27 @@ h1{font-size:38px;line-height:1.15;margin:44px 0 8px}h2{font-size:22px;margin:40
 h2{scroll-margin-top:12px}
 footer{margin-top:44px;font:13px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:#6a6a6a}footer a{color:#545454}""")
 
+SRC_CSS = '''
+dialog#src{border:0;border-radius:23px;padding:26px 28px;max-width:560px;width:calc(100vw - 32px);max-height:80vh;color:var(--ink);background:var(--carte)}
+dialog#src::backdrop{background:#0008}
+dialog#src .dh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}dialog#src h2{margin:0;font-size:24px}
+dialog#src button.dx{width:36px;height:36px;padding:0;border-radius:11px;flex-shrink:0;display:grid;place-items:center;background:var(--soft);color:var(--ink);border:1px solid var(--ligne);cursor:pointer}
+dialog#src button.dx:hover{border-color:var(--cor)}
+dialog#src ul{margin:8px 0 0;padding:0;list-style:none}dialog#src li{border-top:1px solid var(--ligne2)}dialog#src li a{display:block;padding:10px 0;color:inherit;font:15px/1.35 Roboto,"Helvetica Neue",Arial,sans-serif}
+'''
+CSS += SRC_CSS
+SRC_JS = '''<script>(function(){var b=document.getElementById('bs'),d=document.getElementById('src');if(!b||!d||!d.showModal)return;b.onclick=function(){d.showModal()};d.querySelector('.dx').onclick=function(){d.close()};d.addEventListener('click',function(e){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()})})()</script>'''
+def sources_de(corps):
+    vus = {}
+    for u, t in re.findall(r'<a href="(https?://[^"]+)" rel="noopener">(.*?)</a>', corps):
+        vus.setdefault(html.unescape(u), re.sub('<[^>]+>', '', t))
+    return list(vus.items())
+
 def page(titre, desc, corps, prefixe, canon, actif=""):
+    srcs = sources_de(corps)
+    bsrc = marque.bouton_sources() if srcs else ''
+    dlg = ('<dialog id="src"><div class="dh"><h2>Sources de cette page</h2><button type="button" class="dx" aria-label="Fermer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><ul>'
+           + ''.join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for u, t in srcs) + '</ul></dialog>' + SRC_JS) if srcs else ''
     return f"""<!DOCTYPE html>
 <html lang="fr" data-theme="clair"><head><meta charset="utf-8">{marque.HEAD_JS}<title>{e(titre)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -42,10 +62,10 @@ def page(titre, desc, corps, prefixe, canon, actif=""):
 <meta property="og:url" content="https://etattentaculaire.lhumain.info/{canon}"><meta property="og:locale" content="fr_FR"><meta property="og:image" content="https://etattentaculaire.lhumain.info/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://etattentaculaire.lhumain.info/{canon}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23d85a30%27/%3E%3Ccircle cx=%2711%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2721%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3C/svg%3E"><style>{CSS}</style></head><body><main>
-<header class="top">{marque.bloc(prefixe)}{marque.nav(prefixe, actif)}{marque.bouton_theme()}</header><div class="vague" aria-hidden="true"></div>
+<header class="top">{marque.bloc(prefixe)}{marque.nav(prefixe, actif)}{bsrc}{marque.bouton_theme()}</header><div class="vague" aria-hidden="true"></div>
 {corps}
 <footer>Un projet de <a href="https://www.lhumain.info/">L’humain</a>, en construction : les données sont corrigées au fur et à mesure.</footer>
-</main>{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
+</main>{dlg}{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
 
 def src(k):
     t,u = SRC[k]; return f'<a href="{e(u)}" rel="noopener">{e(t)}</a>'

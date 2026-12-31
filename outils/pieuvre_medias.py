@@ -42,9 +42,9 @@ def run(propre):
     # tête de page
     s = s.replace('<title>La taille de l’État · État tentaculaire</title>', '<title>La pieuvre des médias de l’État · État tentaculaire</title>')
     s = s.replace('og:url" content="https://etattentaculaire.lhumain.info/taille/">', 'og:url" content="https://etattentaculaire.lhumain.info/medias/pieuvre/">')
-    old = marque.bloc('../') + marque.nav('../', 'taille') + marque.bouton_theme()
+    old = marque.bloc('../') + marque.nav('../', 'taille') + marque.bouton_sources() + marque.bouton_theme()
     assert old in s, 'barre introuvable'
-    s = s.replace(old, marque.bloc('../../') + marque.nav('../../', 'medias') + marque.bouton_theme())
+    s = s.replace(old, marque.bloc('../../') + marque.nav('../../', 'medias') + marque.bouton_sources() + marque.bouton_theme())
     s = s.replace('font-size="38" fill="#fff">L’État</text>', 'font-size="38" fill="#fff">Médias</text>').replace('font-size="17" fill="#fff">Pouvoir exécutif</text>', 'font-size="17" fill="#fff">de l’État</text>')
     s = s.replace('aria-label="Position dans l’organigramme"', 'aria-label="Position dans la pieuvre des médias"')
     # panneau de filtres
@@ -102,7 +102,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!flt.hidden){flt.hi
 '''
     k = s.index('taille();document.fonts.ready')
     s = s[:k] + js + s[k:]
-    s = s.replace('<div id="outils"><button id="bs">Sources</button>', '<div id="outils"><button id="bf">Filtres</button><button id="bs">Sources</button>', 1)
+    s = s.replace('<div id="outils"><button id="tout">', '<div id="outils"><button id="bf">Filtres</button><button id="tout">', 1)
     s = s.replace('</head>', css + '</head>', 1)
     s = s.replace('<div id="outils">', panneau + '<div id="outils">', 1)
     (R/'medias/pieuvre').mkdir(exist_ok=True)

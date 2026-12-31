@@ -37,12 +37,11 @@ h = re.sub(r'<style id="marque-css">.*?</style>', '', h, flags=re.S)
 h = h.replace('</head>', css+'</head>', 1)
 
 # 1. Barre du haut : marque + onglets + thème + vague
-barre = marque.bloc('../')+marque.nav('../','taille')+marque.bouton_theme()+'<div class="vague" aria-hidden="true"></div>'
+barre = marque.bloc('../')+marque.nav('../','taille')+marque.bouton_sources()+marque.bouton_theme()+'<div class="vague" aria-hidden="true"></div>'
 h = re.sub(r'<header>.*?</header>', lambda m: '<header>'+barre+'</header>', h, count=1, flags=re.S)
 
 # 2. Sources : bouton déplacé dans la barre d'outils du bas (il n'est plus dans la barre du haut)
 h = re.sub(r'<button id="bs">Sources</button>', '', h)
-h = re.sub(r'(<div id="outils">)(?:<button id="bs">Sources</button>)?', r'\1<button id="bs">Sources</button>', h, count=1)
 # anciens boutons de thème de la barre d'outils
 h = re.sub(r'<button type="button" class="theme-btn"[^>]*id="th".*?</button>', '', h, flags=re.S)
 
