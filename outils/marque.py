@@ -2,7 +2,7 @@
 Utilisé par generer.py (accueil, médias, dépenses) et injecté dans taille/index.html entre marqueurs."""
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import entrees, inscription
+import entrees, inscription, partage
 D = pathlib.Path(__file__).resolve().parent
 SOCIALS = (D/'socials.html').read_text(encoding='utf8')
 
@@ -80,7 +80,7 @@ addEventListener('pageshow',function(e){if(e.persisted){if(m.open)m.close();them
 function barre(){var y=scrollY,c=h.classList;if(innerHeight<=560||y>70)c.add('bas');else if(y<20)c.remove('bas')}
 addEventListener('scroll',barre,{passive:true});addEventListener('resize',barre);barre();
 if(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){var s=document.createElement('script');s.type='speculationrules';s.textContent='{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}';document.head.append(s)}
-})()</script>''' + inscription.JS
+})()</script>''' + inscription.JS + partage.OUVRE
 
 # ---------- Barre du haut : la même sur toutes les pages, toujours visible ----------
 BARRE_CSS = '''html{scroll-padding-top:84px}
@@ -120,7 +120,7 @@ def barre(prefixe, chemin):
         # téléphone : nom de la page sous le titre ; dans une sous-page, retour vers la page au-dessus
         ou = f'<a class="marque-ou haut" href="{prefixe}{et[-2][1]}">{et[-2][0]}</a>' if len(et) > 1 else f'<span class="marque-ou" aria-hidden="true">{et[0][0]}</span>'
         m = m.replace('<div class="marque-pub">', ou + '<div class="marque-pub">', 1)
-    return f'<header class="barre"><div class="barre-l">{m}{ici}{bouton_menu()}</div><div class="vague" aria-hidden="true"></div></header>'
+    return f'<header class="barre"><div class="barre-l">{m}{ici}{partage.BOUTON}{bouton_menu()}</div><div class="vague" aria-hidden="true"></div></header>'
 
 # ---------- Menu : panneau sous la barre (ordinateur), pleine page (téléphone) ; cinq blocs, puis Apparence, Newsletter, Langue ----------
 MENU_CSS = '''.menu-o,.menu-x{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px;margin-left:auto;border-radius:999px;border:1px solid var(--ligne);background:var(--carte);color:var(--ink);font:600 15px/1 Roboto,"Helvetica Neue",Arial,sans-serif;cursor:pointer;pointer-events:auto;flex-shrink:0;transition:border-color .2s,color .2s}
@@ -187,5 +187,5 @@ def menu(prefixe, chemin):
             f'<nav class="blocs petits" aria-label="Sections du site">{entrees.blocs(prefixe, actif, entrees.NOMS, "page" if chemin == actif + "/" else "true")}</nav>'
             '<div class="menu-b"><div><span id="menu-a">Apparence</span><div class="seg" role="group" aria-labelledby="menu-a"><button type="button" data-th="clair">Clair</button><button type="button" data-th="sombre">Sombre</button><button type="button" data-th="systeme">Système</button></div></div>'
             f'<button type="button" class="news-o" aria-haspopup="dialog">{ICONE_LETTRE}<span>Newsletter de L’humain</span></button>'
-            f'<div><span id="menu-l">Langue</span>{langues((prefixe or "./") + chemin, prefixe + "en/" + chemin, "fr")}</div></div></dialog>' + NEWS)
-CSS = CSS + entrees.CSS + MENU_CSS + BARRE_CSS + inscription.CSS + '.news-b .ns p{margin:8px 0 0;font-size:12.5px}@media(max-width:480px){.news-b{padding:20px 10px 16px}.news-b>:is(h2,p){margin-inline:8px}}'
+            f'<div><span id="menu-l">Langue</span>{langues((prefixe or "./") + chemin, prefixe + "en/" + chemin, "fr")}</div></div></dialog>' + NEWS + partage.fenetre(chemin))
+CSS = CSS + entrees.CSS + MENU_CSS + BARRE_CSS + partage.CSS + inscription.CSS + '.news-b .ns p{margin:8px 0 0;font-size:12.5px}@media(max-width:480px){.news-b{padding:20px 10px 16px}.news-b>:is(h2,p){margin-inline:8px}}'

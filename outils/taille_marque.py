@@ -14,10 +14,11 @@ html[data-theme] #fil,html[data-theme] #outils{background:var(--carte)}
 html[data-theme] .n.o{color:var(--fond)}html[data-theme] .n.o span{color:var(--fond);opacity:.8}html[data-theme] .n.o i{background:var(--soft);color:var(--ink)}
 html[data-theme] #fil button+button::before{color:var(--note)}
 '''
+h = re.sub(r'<meta (?:property="og:image|name="twitter:)[^>]*>', '', h)
 css = '<style id="marque-css">'+marque.VARS+marque.CSS+CSS_LOCAL+'</style>'
 h = re.sub(r'<style id="marque-css">.*?</style>', '', h, flags=re.S)
 h = re.sub(r'<link rel="alternate"[^>]*>', '', h)
-h = h.replace('</head>', marque.hreflang('taille/')+css+'</head>', 1)
+h = h.replace('</head>', marque.partage.meta('taille/')+marque.hreflang('taille/')+css+'</head>', 1)
 
 # 1. Barre du haut : marque + bouton Menu + vague
 h = re.sub(r'<header[^>]*>.*?</header>', lambda m: marque.barre('../', 'taille/'), h, count=1, flags=re.S)
@@ -34,9 +35,10 @@ h = re.sub(r'<button type="button" class="theme-btn"[^>]*id="th".*?</button>', '
 h = re.sub(r'<script id="theme-head">.*?</script>', '', h, flags=re.S)
 h = h.replace('<head>', '<head>'+marque.HEAD_JS.replace('<script>','<script id="theme-head">',1), 1)
 h = h.replace('<html lang="fr">','<html lang="fr" data-theme="clair">',1)
-for ident in ('toggle','splash','srcx'):
+h = re.sub(r'<script>\(function\(\)\{var H=\{380:366.*?</script>', '', h, flags=re.S)
+for ident in ('toggle','splash','srcx','part-js','insc'):
     h = re.sub(r'<script id="%s">.*?</script>' % ident, '', h, flags=re.S)
-h = re.sub(r'<dialog class="(?:menu|news)".*?</dialog>', '', h, flags=re.S)
+h = re.sub(r'<dialog class="(?:menu|news|part)".*?</dialog>', '', h, flags=re.S)
 h = h.replace('</body>', marque.menu('../','taille/')+marque.TOGGLE_JS.replace('<script>','<script id="toggle">',1)+marque.SPLASH.replace('<script>','<script id="splash">',1)+'</body>', 1)
 
 # 4. Le dessin laisse la place exacte de la barre du haut

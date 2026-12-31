@@ -20,7 +20,7 @@ footer.pied .pied-ns :focus-visible{outline-color:#a8431f}
 @media(max-width:820px){.pied-ns{grid-template-columns:minmax(0,1fr);margin:0 0 34px;padding:24px 20px 18px}.pied-ns .ns{margin:0}}
 @media(max-width:480px){.pied-ns{margin-inline:-6px;padding:22px 14px 16px}.pied-ns h2{font-size:26px}.pied-ns .ns{margin:0 auto}}
 """
-JS = """<script>(function(){var H={380:366,300:389};
+JS = """<script id="insc">(function(){var H={380:366,300:389};
 function pose(b){var c=b.clientWidth,W=c>=380?380:300,k=Math.min(1,c/W),i=b.firstChild;if(!c)return;if(!i){i=document.createElement('iframe');i.src='""" + EMBED + """';i.title=b.getAttribute('aria-label');b.appendChild(i)}
 i.style.width=W+'px';i.style.top=-H[W]*k+'px';i.style.transform='scale('+k+') translateX(-50%)';b.style.height=146*k+'px'}
 function tous(){document.querySelectorAll('.ns-f').forEach(function(b){if(b.firstChild)pose(b)})}

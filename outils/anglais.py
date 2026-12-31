@@ -65,6 +65,7 @@ def page(chemin, tr):
     p = '../' * chemin.count('/')
     h = re.sub(r'(rel="canonical" href="|og:url" content=")' + re.escape(base), r'\1' + base + 'en/', h).replace('content="fr_FR"', 'content="en_GB"')
     import marque
+    h = marque.partage.anglais(h)
     a = marque.langues((p or './') + chemin, p + 'en/' + chemin, 'fr'); assert a in h, chemin
     h = h.replace(a, marque.langues(p + '../' + chemin, (p or './') + chemin, 'en'))
     f = R/'en'/chemin/'index.html'; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(h, encoding='utf8')

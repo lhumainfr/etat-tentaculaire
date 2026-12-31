@@ -80,7 +80,7 @@ def page(titre, desc, corps, prefixe, canon):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(titre)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website">
-<meta property="og:url" content="https://etattentaculaire.lhumain.info/{canon}"><meta property="og:locale" content="fr_FR"><meta property="og:image" content="https://etattentaculaire.lhumain.info/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://etattentaculaire.lhumain.info/{canon}"><meta property="og:locale" content="fr_FR">{marque.partage.meta(canon)}
 <link rel="canonical" href="https://etattentaculaire.lhumain.info/{canon}">
 {marque.hreflang(canon)}
 <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>{marque.FAVICON}<style>{CSS}</style></head><body class="page">
