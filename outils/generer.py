@@ -81,6 +81,12 @@ arg = ['<h1>Dépenses de l’État</h1><p class="i">Par organisme, en millions d
        f'<p class="avert">{e(D["avertissement"])}</p>']
 for g in D['groupes']:
     arg.append(f'<h2{" id=medias" if g["id"] == "fr" else ""}>{e(g["titre"])}</h2><p class="i">{e(g["intro"])}</p>')
+    _b = []
+    for l in g['lignes']:
+        try: _v = float(l['montant'].replace('\u202f','').replace('\xa0','').replace(' ','').replace(',','.'))
+        except ValueError: continue
+        if not l.get('enveloppe'): _b.append((l['nom'], _v, l['montant'] + ' M€'))
+    if len(_b) > 1: arg.append(graphes.barres(_b))
     arg.append(tableau.tableau(
         [tableau.col('nom','Organisme'), tableau.col('montant','Montant','num'), tableau.col('annee','Année','meta'), tableau.col('source','Source','meta')],
         [{'nom': e(l['nom']), 'note': l.get('note'), 'montant': mt(l), 'annee': e(l['annee']), 'source': src(l['source']),
@@ -177,9 +183,9 @@ cout = [f'<h1>Coût de l’État</h1><p class="i">Ce que coûtent les administra
  + '</div>',
  f'<p class="avert">Division simple du total par le nombre d’habitants : ce n’est pas ce que chaque personne paie, ni ce qu’elle reçoit. Source : {lien(cs["eurostat"], "Eurostat, gov_10a_main")} (dépenses), {lien(cs["pib"], "nama_10_gdp")} (PIB) et {lien(cs["population"], "demo_pjan")} (population au 1er janvier {e(CO["annee_population"])}), mis à jour fin 2026 ; collecte du {datefr(cs["collecte"])}.</p>',
  f'<h2>Où va l’argent, par fonction ({e(af)})</h2><p class="i">Classification internationale des fonctions des administrations publiques (COFOG). Les administrations publiques réunissent l’État, les collectivités et la Sécurité sociale : « Protection sociale » (retraites, famille, chômage) et « Santé » pèsent donc le plus. Source : {lien(cs["cofog"], "Eurostat, gov_10a_exp")}.</p>',
+ graphes.empile([(f['nom'], f['meur'], fr(f['meur']*1e6/hab/365,1)+' € par jour · '+fr(f['meur']/tf*100,1)+' %') for f in fonc_rows], 'Les '+fr(tf*1e6/hab/365,0)+' € dépensés par habitant et par jour, par fonction ('+af+')', tf),
  tableau.tableau([tableau.col('f','Fonction'), tableau.col('m','Montant','num'), tableau.col('p','Part du total','meta'), tableau.col('h','Par habitant','meta')],
    [{'f': e(f['nom']), 'm': fr(f['meur']/1000,1)+' Md€', 'p': fr(f['meur']/tf*100,1)+' %', 'h': fr(f['meur']*1e6/hab,0)+' €'} for f in fonc_rows]),
- graphes.empile([(f['nom'], f['meur'], fr(f['meur']*1e6/hab/365,1)+' € par jour · '+fr(f['meur']/tf*100,1)+' %') for f in fonc_rows], 'Les '+fr(tf*1e6/hab/365,0)+' € dépensés par habitant et par jour, par fonction ('+af+')', tf),
  f'<p class="i">Par habitant : montant {e(af)} divisé par la population {e(CO["annee_population"])}. « Services publics généraux » comprend la charge d’intérêt de la dette publique.</p>',
  f'<h2>Comparaison européenne ({e(CO["comparaison_pib"][0]["annee"])})</h2><p class="i">Dépenses publiques totales en part du PIB. Source : {lien(cs["eurostat"], "Eurostat, gov_10a_main")}.</p>',
  graphes.barres([(NOMS.get(l['geo'], l['geo']), l['part'], fr(l['part'],1)+' % du PIB', None, 'env' if l['geo']=='EU27_2020' else ('fr' if l['geo']=='FR' else 'i2')) for l in CO['comparaison_pib']], 'Dépenses publiques, en % du PIB'),

@@ -97,8 +97,8 @@ def treemap(items, titre=None, ratio=0.5):
     h = '<div class="gr">' + (f'<p class="gr-t">{e(titre)}</p>' if titre else '')
     h += f'<div class="gt" style="padding-bottom:{ratio*100:.1f}%" role="img" aria-label="Carte proportionnelle">'
     for i, ((lab, v, txt), (x, y, w, hh)) in enumerate(zip(items, rects)):
-        col = PAL[i % len(PAL)] if i < 10 else PAL[-1]
+        col = '#6f6a66' if lab.startswith('Autres op') else (PAL[i % 10] if i < 10 else '#8c8782')
         sty = f'left:{x:.3f}%;top:{y/H*100:.3f}%;width:{w:.3f}%;height:{hh/H*100:.3f}%;background:{col}'
-        inner = f'<b>{e(lab)}</b><span>{e(txt)}</span>' if w > 7 and hh / H * 100 > 9 else ''
+        inner = f'<b>{e(lab)}</b><span>{e(txt)}</span>' if w > 9 and hh / H * 100 > 13 else (f'<b>{e(lab[:12])}</b>' if w > 7 and hh / H * 100 > 9 and len(lab) <= 12 else '')
         h += f'<div style="{sty}" title="{e(lab)} : {e(txt)}">{inner}</div>'
     return h + '</div></div>'
