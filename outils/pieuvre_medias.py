@@ -84,13 +84,12 @@ tous.forEach(n=>{n.cc=n.c;n.off=false});
 const flt=$('#flt'),pate=p=>p.split('.').reduce((n,i)=>n.cc[+i],R);
 function applique(){
  tous.forEach(n=>{n.c=n.cc.filter(k=>!k.off);if(n.el){const b=n.el.querySelector('i');if(b)b.textContent=n.c.length}});
- flt.querySelectorAll('[data-p]').forEach(b=>{const n=pate(b.dataset.p),m=b.dataset.p.indexOf('.')<0&&!n.off&&n.cc.some(k=>k.off);b.setAttribute('aria-pressed',String(!n.off));b.classList.toggle('mere',m);if(b.dataset.p.indexOf('.')<0)b.closest('.fg').classList.toggle('off',n.off)});
+ flt.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',String(!pate(b.dataset.p).off)));
  const off=tous.filter(n=>n!==R&&n.off).length,bf=$('#bf');bf.querySelector('i')?.remove();if(off){const i=document.createElement('i');i.textContent=off;bf.append(i)}
  tous.forEach(n=>{if(n!==R&&n.par!==R&&n.open&&n.off)n.open=false});
  if(courant.off||(courant.par&&courant.par.off))courant=R;
  va(courant)}
 flt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.id==='ft'||b.id==='fn'){tous.forEach(n=>{if(n!==R&&n.prof<=2)n.off=b.id==='fn'});applique();return}
  if(b.classList.contains('fx')){flt.hidden=true;return}
  const p=b.dataset.p;if(!p)return;const n=pate(p);n.off=!n.off;
  if(p.indexOf('.')<0&&!n.off)n.cc.forEach(k=>k.off=false);
