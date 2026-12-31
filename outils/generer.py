@@ -25,7 +25,7 @@ h1{font-size:38px;line-height:1.15;margin:44px 0 8px}h2{font-size:22px;margin:40
 @media(max-width:600px){.top .onglets{order:3;margin-left:0}.top .theme-btn{margin-left:auto}}
 .carte.focus{display:flex;align-items:center;gap:18px;border-style:dashed}.carte.focus h3{margin:0 0 4px}.carte.focus .go{margin:0 0 0 auto;white-space:nowrap}
 .carte.off{opacity:.6}.carte small{font:600 11px Roboto,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--note);display:block;margin-bottom:6px}
-._ch{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:18px 0 8px}
+._ch{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:18px 0 8px}
 ._ch div{background:#fff;border:1px solid #c9c9c9;border-radius:10px;padding:14px 16px}
 ._ch b{display:block;font:700 28px/1.1 Georgia,serif;color:#222}._ch span{display:block;font-size:13px;color:#6a6a6a;margin-top:6px;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.35}
 footer{margin-top:44px;font:13px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:#6a6a6a}footer a{color:#545454}""")
@@ -90,6 +90,9 @@ def fr(x, d=1):
     return s
 PR = _j.load(open(R/'data/presse.json', encoding='utf8'))
 CO = _j.load(open(R/'data/cout.json', encoding='utf8'))
+MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']
+def datefr(iso):
+    a, m, j = iso[:10].split('-'); return f"{int(j)} {MOIS[int(m)-1]} {a}"
 def lien(u, t): return f'<a href="{e(u)}" rel="noopener">{e(t)}</a>'
 def meur(x): return fr(x/1e6, 1) + ' M€'
 
@@ -109,7 +112,7 @@ def propre(t):
     FIX = {'Liberation':'Libération','Telerama':'Télérama','Les Echos':'Les Échos','L’humanité':'L’Humanité','L\'opinion':'L’Opinion','Aujourd\'hui en France':'Aujourd’hui en France',
            'Le Progrès - les Depeches - la Tribune':'Le Progrès - Les Dépêches - La Tribune'}
     return e(FIX.get(r, r))
-arg.append(f'<h2>Aides à la presse</h2><p class="i">Aides individuelles versées aux titres de presse par le ministère de la Culture, {e(sp["couverture"])}. Ce fichier recense les aides budgétaires individuelles : il n’inclut pas l’audiovisuel public ni les avantages fiscaux (taux réduit de TVA, par exemple). Source : {lien(sp["url"], sp["titre"])}, collecte du {e(sp["collecte"])}.</p>')
+arg.append(f'<h2>Aides à la presse</h2><p class="i">Aides individuelles versées aux titres de presse par le ministère de la Culture, {e(sp["couverture"])}. Ce fichier recense les aides budgétaires individuelles : il n’inclut pas l’audiovisuel public ni les avantages fiscaux (taux réduit de TVA, par exemple). Source : {lien(sp["url"], sp["titre"])}, collecte du {datefr(sp["collecte"])}.</p>')
 arg.append(tableau.tableau([tableau.col('an','Année'), tableau.col('m','Total des aides','num'), tableau.col('n','Bénéficiaires','num')],
     [{'an': e(l['annee']), 'm': meur(l['euros']), 'n': str(l['beneficiaires'])} for l in PR['par_annee']]))
 arg.append('<p class="i">La somme double en 2023 (194 M€ contre 93 M€ en 2022) et le nombre de bénéficiaires passe de 446 à 809 : le fichier ne l’explique pas, la notice du ministère doit être consultée avant d’interpréter cette hausse. En 2023 s’ajoute une aide exceptionnelle papier de 29,4 M€.</p>')
@@ -137,7 +140,7 @@ cout = [f'<h1>Coût de l’État</h1><p class="i">Ce que coûtent les administra
  + f'<div><b>{fr(CO["par_jour_eur"],1)} €</b><span>par habitant et par jour</span></div>'
  + f'<div><b>{fr(-CO["solde_meur"]/1000,0)} Md€</b><span>de déficit : recettes de {fr(CO["recettes_meur"]/1000,0)} Md€ pour {fr(CO["depenses_meur"]/1000,0)} Md€ de dépenses</span></div>'
  + '</div>',
- f'<p class="avert">Division simple du total par le nombre d’habitants : ce n’est pas ce que chaque personne paie, ni ce qu’elle reçoit. Source : {lien(cs["eurostat"], "Eurostat, gov_10a_main")} (dépenses), {lien(cs["pib"], "nama_10_gdp")} (PIB) et {lien(cs["population"], "demo_pjan")} (population au 1er janvier {e(CO["annee_population"])}), mis à jour fin 2026 ; collecte du {e(cs["collecte"])}.</p>',
+ f'<p class="avert">Division simple du total par le nombre d’habitants : ce n’est pas ce que chaque personne paie, ni ce qu’elle reçoit. Source : {lien(cs["eurostat"], "Eurostat, gov_10a_main")} (dépenses), {lien(cs["pib"], "nama_10_gdp")} (PIB) et {lien(cs["population"], "demo_pjan")} (population au 1er janvier {e(CO["annee_population"])}), mis à jour fin 2026 ; collecte du {datefr(cs["collecte"])}.</p>',
  f'<h2>Où va l’argent, par fonction ({e(af)})</h2><p class="i">Classification internationale des fonctions des administrations publiques (COFOG). Les administrations publiques réunissent l’État, les collectivités et la Sécurité sociale : « Protection sociale » (retraites, famille, chômage) et « Santé » pèsent donc le plus. Source : {lien(cs["cofog"], "Eurostat, gov_10a_exp")}.</p>',
  tableau.tableau([tableau.col('f','Fonction'), tableau.col('m','Montant','num'), tableau.col('p','Part du total','meta'), tableau.col('h','Par habitant','meta')],
    [{'f': e(f['nom']), 'm': fr(f['meur']/1000,1)+' Md€', 'p': fr(f['meur']/tf*100,1)+' %', 'h': fr(f['meur']*1e6/hab,0)+' €'} for f in fonc_rows]),
