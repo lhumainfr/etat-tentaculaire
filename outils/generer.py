@@ -145,7 +145,7 @@ HERO = ('<svg class="hero-pieuvre" viewBox="-220 -140 440 360" aria-hidden="true
 MINI_ORG = ('<svg class="mini" viewBox="0 0 200 70" aria-hidden="true"><g stroke="var(--cor)" stroke-width="3" fill="none" stroke-linecap="round">'
  '<path d="M100 35C70 35 60 12 30 12M100 35C70 35 60 35 30 35M100 35C70 35 60 58 30 58M100 35C130 35 140 12 170 12M100 35C130 35 140 35 170 35M100 35C130 35 140 58 170 58"/></g>'
  '<g fill="var(--cor)"><circle cx="100" cy="35" r="13"/><circle cx="30" cy="12" r="6"/><circle cx="30" cy="35" r="6"/><circle cx="30" cy="58" r="6"/><circle cx="170" cy="12" r="6"/><circle cx="170" cy="35" r="6"/><circle cx="170" cy="58" r="6"/></g></svg>')
-CHIPS = ''.join(f'<b>{e(x)}</b>' for x in ['France Télévisions', 'Radio France', 'Arte', 'Euronews', 'Presse aidée'])
+CHIPS = ''.join(f'<b>{e(x)}</b>' for x in ['France Télévisions', 'Radio France', 'Arte', 'Euronews', 'Presse financée'])
 home = f"""<section class="hero">
 <div class="hero-t"><h1>Combien coûte l’État ?</h1>
 <p class="lead">L’organigramme de tout ce qui le compose, les médias qu’il finance, et ce que tout cela coûte. Des données publiques, avec la source et l’année de chaque chiffre.</p>
@@ -159,14 +159,14 @@ home = f"""<section class="hero">
 </section>
 <div class="entrees">
 <a class="entree" href="taille/"><div class="ev">{MINI_ORG}</div><small>1 · Taille de l’État</small><h3>Tout ce qu’il y a dedans</h3><p>Ministères, autorités, agences, audiovisuel public, entreprises publiques : {N_CASES} cases dans un organigramme interactif en forme de pieuvre.</p><span>Ouvrir l’organigramme →</span></a>
-<a class="entree" href="medias/"><div class="ev chips">{CHIPS}</div><small>2 · Médias d’État</small><h3>Ceux que l’État finance</h3><p>Audiovisuel public, médias européens et presse aidée : qui ils sont, avec leurs tentacules en vue interactive et des filtres.</p><span>Voir les médias →</span></a>
+<a class="entree" href="medias/"><div class="ev chips">{CHIPS}</div><small>2 · Médias d’État</small><h3>Ceux que l’État finance</h3><p>Audiovisuel public, médias supranationaux et presse financée : qui ils sont, avec leurs tentacules en vue interactive et trois filtres.</p><span>Voir les médias →</span></a>
 <a class="entree" href="cout/"><div class="ev">{BARRE_HOME}</div><small>3 · Coût de l’État</small><h3>Ce que ça coûte</h3><p>Par habitant, par jour, par fonction, par nature de dépense, comparé à l’Europe, puis organisme par organisme. Tous les prix sont ici.</p><span>Voir le coût →</span></a>
 </div>
 """
 
 # Médias
-med = ['<h1>Médias d’État</h1><p class="i">Organismes financés sur fonds publics, français et européens, et presse aidée. Cette page décrit qui ils sont ; tous les montants, avec l’année et la source, sont dans <a href="../cout/#medias">l’onglet Coût</a>.</p>',
-       '<a class="carte focus" href="pieuvre/" style="margin:18px 0 6px"><small>Vue interactive</small><h3>La pieuvre des médias</h3><p>Les médias de l’État en tentacules : audiovisuel public, médias européens, presse aidée. Des filtres permettent d’activer ou de désactiver chaque média.</p><span>Ouvrir la pieuvre →</span></a>']
+med = ['<h1>Médias d’État</h1><p class="i">Organismes financés sur fonds publics, français et supranationaux, et presse financée. Cette page décrit qui ils sont ; tous les montants, avec l’année et la source, sont dans <a href="../cout/#medias">l’onglet Coût</a>.</p>',
+       '<a class="carte focus" href="pieuvre/" style="margin:18px 0 6px"><small>Vue interactive</small><h3>La pieuvre des médias</h3><p>Les médias de l’État en tentacules : médias d’État, médias supranationaux, presse financée. Trois filtres permettent de n’afficher que l’une ou l’autre de ces familles.</p><span>Ouvrir la pieuvre →</span></a>']
 INTROS = {'fr': 'Les sociétés et organismes de l’audiovisuel public français.', 'arte': 'Groupement franco-allemand, financé à parts égales par la France et l’Allemagne.', 'ue': 'Médias et projets soutenus par la Commission européenne.'}
 for g in D['groupes']:
     med.append(f'<h2>{e(g["titre"])}</h2><p class="i">{e(INTROS.get(g["id"], ""))}</p>')
@@ -175,7 +175,7 @@ for g in D['groupes']:
         med.append(f'<div class="fiche"><h3>{e(l["nom"])}</h3>'
                    + (f'<p>{e(l["medias"])}</p>' if l.get('medias') else '')
                    + '</div>')
-med.append('<h2>Presse aidée</h2><p class="i">Des titres de presse reçoivent des aides individuelles du ministère de la Culture. La liste des titres, les types d’aide et les montants sont dans <a href="../cout/#presse">l’onglet Coût</a>.</p>')
+med.append('<h2>Presse financée</h2><p class="i">Des titres de presse reçoivent des financements publics individuels du ministère de la Culture. La liste des titres, les types d’aide et les montants sont dans <a href="../cout/#presse">l’onglet Coût</a>.</p>')
 med.append('<p class="avert">Pour la structure de ces organismes (chaînes, antennes, conseil d’administration, nominations), voir <a href="../taille/">l’organigramme</a>. Tous les prix : <a href="../cout/#medias">l’onglet Coût</a>.</p>')
 
 # Argent
@@ -230,7 +230,7 @@ arg.append(graphes.colonnes([(l['annee'][2:] and "’"+l['annee'][2:], l['euros'
 arg.append(tableau.tableau([tableau.col('an','Année'), tableau.col('m','Total des aides','num'), tableau.col('n','Bénéficiaires','num')],
     [{'an': e(l['annee']), 'm': meur(l['euros']), 'n': str(l['beneficiaires'])} for l in PR['par_annee']]))
 arg.append('<p class="i">La somme double en 2023 (194 M€ contre 93 M€ en 2022) et le nombre de bénéficiaires passe de 446 à 809 : le fichier ne l’explique pas, la notice du ministère doit être consultée avant d’interpréter cette hausse. En 2023 s’ajoute une aide exceptionnelle papier de 29,4 M€.</p>')
-arg.append('<h3 style="margin:28px 0 4px">Les titres les plus aidés en 2023</h3>')
+arg.append('<h3 style="margin:28px 0 4px">Les titres de presse les plus financés en 2023</h3>')
 arg.append(graphes.barres([(propre(l['titre']), l['euros'], meur(l['euros'])) for l in PR['top_2023'][:10]]))
 arg.append(tableau.tableau([tableau.col('t','Titre'), tableau.col('m','Aides 2023','num')],
     [{'t': propre(l['titre']), 'm': meur(l['euros'])} for l in PR['top_2023']]))

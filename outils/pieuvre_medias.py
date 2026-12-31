@@ -19,9 +19,9 @@ def run(propre):
     a23 = next(l for l in pr['par_annee'] if l['annee'] == '2023')
     types = [[x['type'], ''] for x in pr['types_2023'] if x['euros'] > 0]
     titres = [[propre(x['titre']), ''] for x in pr['top_2023'][:10]]
-    presse = ['Presse aidée', f'Aides individuelles du ministère de la Culture, {a23["beneficiaires"]} bénéficiaires en 2023', [
-        ['Types d’aide en 2023', '', types],
-        ['Dix titres les plus aidés en 2023', 'Classés par montant d’aides', titres]]]
+    presse = ['Presse financée', f'Financements individuels du ministère de la Culture, {a23["beneficiaires"]} bénéficiaires en 2023', [
+        ['Types de financement en 2023', '', types],
+        ['Dix titres les plus financés en 2023', 'Classés par montant reçu', titres]]]
     arcom = None
     for g in par['Régulateurs'][2]:
         if g[0] == 'Médias et numérique':
@@ -30,12 +30,14 @@ def run(propre):
         ['Ministère de la Culture', 'Médias et industries culturelles (DGMIC), tutelle de l’audiovisuel public'], arcom]]
     media = ['Médias de l’État', '', [par['Audiovisuel public'], par['Médias européens'], presse, tutelle]]
     media = sansprix.arbre(media)
+    media[2][0][0] = 'Médias d’État'
+    media[2][1][0] = 'Médias supranationaux'
     # filtres : branches, puis organismes
     groupes = []
     for bi, b in enumerate(media[2]):
         groupes.append((b[0], [(c[0]) for c in (b[2] if len(b[2]) <= 12 else b[2])]))
     s = t[:i] + json.dumps(media, ensure_ascii=False, indent=1) + t[j:]
-    s = s.replace("const GAUCHE=['Ministères','Haute administration','Justice','Collectivités et agences'];", "const GAUCHE=['Presse aidée','Tutelle et régulation'];")
+    s = s.replace("const GAUCHE=['Ministères','Haute administration','Justice','Collectivités et agences'];", "const GAUCHE=['Presse financée','Tutelle et régulation'];")
     s = s.replace('/(l.length-1)', '/Math.max(1,l.length-1)')
     # sources : on garde les sources des médias et ajoute celle des aides à la presse
     s = s.replace('const SOURCES = [', 'const SOURCES = [\n ["' + pr['source']['titre'].replace('"', '\\"') + '","' + pr['source']['url'] + '"],', 1)
@@ -49,14 +51,11 @@ def run(propre):
     s = s.replace('aria-label="Position dans l’organigramme"', 'aria-label="Position dans la pieuvre des médias"')
     # panneau de filtres
     chips = ''
-    for bi, b in enumerate(media[2]):
-        chips += f'<div class="fg"><button class="fb" data-p="{bi}" aria-pressed="true">{b[0]}</button><div class="fc">'
-        for ci, c in enumerate(b[2]):
-            if c[0] != 'Qui nomme ?': chips += f'<button data-p="{bi}.{ci}" aria-pressed="true">{c[0]}</button>'
-        chips += '</div></div>'
+    for bi, b in enumerate(media[2][:3]):
+        chips += f'<button class="fb" data-p="{bi}" aria-pressed="true">{b[0]}</button>'
+    chips = '<div class="fl">' + chips + '</div>'
     panneau = ('<div id="flt" hidden role="dialog" aria-label="Filtres"><div class="fh"><b>Médias affichés</b><button class="fx" aria-label="Fermer">×</button></div>'
-               '<p>Active ou désactive chaque média pour ne garder que ceux que tu veux voir.</p>'
-               '<div class="fa"><button id="ft">Tout afficher</button><button id="fn">Tout masquer</button></div>' + chips + '</div>')
+               '<p>Affiche ou masque chaque famille. La tutelle et la régulation restent toujours visibles.</p>' + chips + '</div>')
     css = '''<style id="flt-css">
 #flt{position:fixed;right:22px;bottom:70px;width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 190px);overflow:auto;z-index:60;background:var(--carte);color:var(--ink);border:1px solid var(--ligne);border-radius:16px;padding:14px 16px 16px;box-shadow:0 18px 50px rgba(0,0,0,.28);font:14px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif}
 #flt[hidden]{display:none}
@@ -64,6 +63,7 @@ def run(propre):
 #flt .fx{border:0;background:var(--soft);color:var(--ink);width:30px;height:30px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
 #flt p{margin:6px 0 10px;color:var(--note);font-size:13px}
 #flt button{font:600 13px Roboto,"Helvetica Neue",Arial,sans-serif;cursor:pointer}
+#flt .fl{display:flex;flex-direction:column;gap:8px}
 #flt .fa{display:flex;gap:8px;margin-bottom:12px}
 #flt .fa button{border:1px solid var(--ligne);background:transparent;color:var(--gris);border-radius:999px;padding:6px 12px}
 #flt .fg{padding:10px 0;border-top:1px solid var(--ligne2)}
