@@ -68,7 +68,7 @@ def bouton_theme(extra=''):
 TOGGLE_JS = '''<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-theme-toggle]');if(!b)return;var n=document.documentElement.dataset.theme==='sombre'?'clair':'sombre';document.documentElement.dataset.theme=n;try{localStorage.etTheme=n}catch(x){}})</script>'''
 
 # ---------- Menu : onglets identiques sur toutes les pages ----------
-ONGLETS = [('taille','Taille','taille/'),('depenses','Dépenses','argent/'),('cout','Coût','cout/'),('medias','Médias','medias/')]
+ONGLETS = [('taille','Taille','taille/'),('cout','Coût','cout/'),('medias','Médias','medias/')]
 NAV_CSS = '''.onglets{display:flex;align-items:center;gap:2px;background:var(--soft);border:1px solid var(--ligne2);padding:3px;border-radius:999px;pointer-events:auto;font:600 14px/1 Roboto,"Helvetica Neue",Arial,sans-serif}
 .onglets a,.onglets .off{padding:9px 15px;border-radius:999px;color:var(--gris);text-decoration:none;white-space:nowrap;display:block;line-height:1}
 .onglets a:hover{color:var(--ink)}

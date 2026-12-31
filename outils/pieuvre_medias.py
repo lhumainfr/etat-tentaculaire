@@ -4,7 +4,7 @@ avec des filtres pour activer ou désactiver chaque média. Lancé par generer.p
 import json, re, pathlib, sys
 R = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import marque
+import marque, sansprix
 
 def fr(x, d=1):
     return f'{x:,.{d}f}'.replace(',', ' ').replace('.', ',')
@@ -17,11 +17,11 @@ def run(propre):
     par = {c[0]: c for c in tree[2]}
     pr = json.loads((R/'data/presse.json').read_text(encoding='utf8'))
     a23 = next(l for l in pr['par_annee'] if l['annee'] == '2023')
-    types = [[x['type'], fr(x['euros']/1e6) + ' M€'] for x in pr['types_2023'] if x['euros'] > 0]
-    titres = [[propre(x['titre']), fr(x['euros']/1e6) + ' M€'] for x in pr['top_2023'][:10]]
-    presse = ['Presse aidée', f'Aides individuelles du ministère de la Culture : {fr(a23["euros"]/1e6)} M€ en 2023, {a23["beneficiaires"]} bénéficiaires', [
+    types = [[x['type'], ''] for x in pr['types_2023'] if x['euros'] > 0]
+    titres = [[propre(x['titre']), ''] for x in pr['top_2023'][:10]]
+    presse = ['Presse aidée', f'Aides individuelles du ministère de la Culture, {a23["beneficiaires"]} bénéficiaires en 2023', [
         ['Types d’aide en 2023', '', types],
-        ['Dix titres les plus aidés en 2023', '', titres]]]
+        ['Dix titres les plus aidés en 2023', 'Classés par montant d’aides', titres]]]
     arcom = None
     for g in par['Régulateurs'][2]:
         if g[0] == 'Médias et numérique':
@@ -29,6 +29,7 @@ def run(propre):
     tutelle = ['Tutelle et régulation', 'Ministère de la Culture et Arcom', [
         ['Ministère de la Culture', 'Médias et industries culturelles (DGMIC), tutelle de l’audiovisuel public'], arcom]]
     media = ['Médias de l’État', '', [par['Audiovisuel public'], par['Médias européens'], presse, tutelle]]
+    media = sansprix.arbre(media)
     # filtres : branches, puis organismes
     groupes = []
     for bi, b in enumerate(media[2]):
