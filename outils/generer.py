@@ -3,13 +3,13 @@
 Usage : python3 outils/generer.py  (depuis la racine du dépôt). La page taille/ est écrite à la main."""
 import json, html, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import marque
+import marque, tableau
 R = pathlib.Path(__file__).resolve().parent.parent
 D = json.load(open(R/'data/argent.json', encoding='utf8'))
 e = html.escape
 SRC = D['sources']
 
-CSS = marque.VARS + marque.CSS + marque.themed("""*{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:#222;font:17px/1.5 "Source Serif 4",Georgia,serif}
+CSS = marque.VARS + marque.CSS + marque.themed(tableau.CSS) + marque.themed("""*{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:#222;font:17px/1.5 "Source Serif 4",Georgia,serif}
 a{color:#a8431f}main{max-width:860px;margin:0 auto;padding:0 18px 64px}
 .top{display:flex;gap:14px;align-items:center;padding:16px 0 12px}
 h1{font-size:38px;line-height:1.15;margin:44px 0 8px}h2{font-size:22px;margin:40px 0 4px}p.i{color:#545454;margin:4px 0 14px}
@@ -18,9 +18,6 @@ h1{font-size:38px;line-height:1.15;margin:44px 0 8px}h2{font-size:22px;margin:40
 .carte:hover,.carte:focus-visible{border-color:#d85a30;outline:none}.carte h3{margin:0 0 6px;font-size:21px}.carte p{margin:0;color:#545454;font-size:15px}
 .carte span{display:block;margin-top:14px;color:#a8431f;font:700 14px Roboto,"Helvetica Neue",Arial,sans-serif}
 .pieuvre{width:92px;height:auto;display:block;margin-top:30px}
-table{width:100%;border-collapse:collapse;font:15px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif;background:#fff;border:1px solid #c9c9c9}
-th,td{text-align:left;padding:9px 11px;border-bottom:1px solid #e3e3e3;vertical-align:top}th{background:#ebebeb;font-weight:700}
-td.m,th.m{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}tr.env td{background:#f7f1ee;color:#545454}
 .note{display:block;color:#6a6a6a;font-size:13px;margin-top:2px}.avert{background:#fff;border-left:4px solid #d85a30;padding:12px 16px;margin:22px 0;font-size:15px}
 .tw{overflow-x:auto}.fiche{background:#fff;border:1px solid #c9c9c9;border-radius:8px;padding:14px 18px;margin:12px 0}
 .fiche h3{margin:0;font-size:19px}.fiche .mt{font:700 15px Roboto,"Helvetica Neue",Arial,sans-serif;color:#a8431f}.fiche p{margin:4px 0;font-size:15px;color:#444}
@@ -28,18 +25,6 @@ td.m,th.m{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.top .onglets{order:3;margin-left:0}.top .theme-btn{margin-left:auto}}
 .carte.focus{display:flex;align-items:center;gap:18px;border-style:dashed}.carte.focus h3{margin:0 0 4px}.carte.focus .go{margin:0 0 0 auto;white-space:nowrap}
 .carte.off{opacity:.6}.carte small{font:600 11px Roboto,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--note);display:block;margin-bottom:6px}
-@media(max-width:600px){
-table,tbody{display:block;background:none;border:0}.tw{overflow:visible}
-tr.th{display:none}
-tr{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"n n m" "a s s";gap:4px 12px;background:var(--carte);border:1px solid var(--ligne);border-radius:10px;padding:12px 14px;margin-bottom:10px}
-tr.env{background:var(--env)}
-td{display:block;padding:0;border:0;background:none!important}
-td:nth-child(1){grid-area:n;font-weight:600;font-size:15px}
-td.m{grid-area:m;text-align:right;font-weight:700;color:var(--acc);font-size:16px}
-td.a{grid-area:a;color:var(--note);font-size:13px;align-self:center}
-td.s{grid-area:s;font-size:13px;text-align:right;overflow-wrap:anywhere;line-height:1.35}
-td .note{font-weight:400}
-}
 footer{margin-top:44px;font:13px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:#6a6a6a}footer a{color:#545454}""")
 
 def page(titre, desc, corps, prefixe, canon, actif=""):
@@ -88,11 +73,12 @@ med.append('<p class="avert">Pour la structure de ces organismes (chaînes, ante
 arg = ['<h1>Dépenses de l’État</h1><p class="i">Par organisme, en millions d’euros. Périmètre actuel : les médias de l’État. Les autres branches suivront.</p>',
        f'<p class="avert">{e(D["avertissement"])}</p>']
 for g in D['groupes']:
-    arg.append(f'<h2>{e(g["titre"])}</h2><p class="i">{e(g["intro"])}</p><div class="tw"><table><tr class="th"><th>Organisme</th><th class="m">Montant</th><th>Année</th><th>Source</th></tr>')
-    for l in g['lignes']:
-        note = f'<span class="note">{e(l["note"])}</span>' if l.get('note') else ''
-        arg.append(f'<tr{" class=env" if l.get("enveloppe") else ""}><td>{e(l["nom"])}{note}</td><td class="m" data-l="Montant">{mt(l)}</td><td class="a">{e(l["annee"])}</td><td class="s">{src(l["source"])}</td></tr>')
-    arg.append('</table></div>')
+    arg.append(f'<h2>{e(g["titre"])}</h2><p class="i">{e(g["intro"])}</p>')
+    arg.append(tableau.tableau(
+        [tableau.col('nom','Organisme'), tableau.col('montant','Montant','num'), tableau.col('annee','Année','meta'), tableau.col('source','Source','meta')],
+        [{'nom': e(l['nom']), 'note': l.get('note'), 'montant': mt(l), 'annee': e(l['annee']), 'source': src(l['source']),
+          'variante': 'env' if l.get('enveloppe') else None} for l in g['lignes']],
+        ))
 
 def ecrire(chemin, contenu):
     p = R/chemin; p.parent.mkdir(exist_ok=True); p.write_text(contenu, encoding='utf8')
