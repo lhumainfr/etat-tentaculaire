@@ -44,6 +44,14 @@ dialog#src ul{margin:8px 0 0;padding:0;list-style:none}dialog#src li{border-top:
 CSS += SRC_CSS
 
 HOME_CSS = """
+footer.pied{margin-top:64px;padding-top:28px;border-top:1px solid var(--ligne);font:14px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--note)}
+.pied-g{display:grid;grid-template-columns:1.3fr .8fr 1.3fr 1fr;gap:26px}
+.pied b{display:block;color:var(--ink);font:700 12px Roboto,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.pied p{margin:0 0 8px}.pied a{display:block;color:var(--gris);text-decoration:none;padding:2px 0}.pied a:hover{color:var(--acc);text-decoration:underline}
+.pied .journal-socials{display:flex;gap:6px;margin:4px 0 8px}.pied .journal-socials a{display:inline-flex;padding:0}
+.pied-b{margin:26px 0 8px;padding-top:16px;border-top:1px solid var(--ligne2);font-size:13px}
+@media(max-width:820px){.pied-g{grid-template-columns:1fr 1fr}}@media(max-width:520px){.pied-g{grid-template-columns:1fr}}
+
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;margin:26px 0 8px}
 .hero h1{font-size:clamp(34px,5.2vw,56px);line-height:1.05;margin:0 0 14px;letter-spacing:-.01em}
 .hero .lead{font-size:19px;line-height:1.5;color:var(--tx);margin:0 0 22px;max-width:30em}
@@ -82,6 +90,15 @@ def sources_de(corps):
         vus.setdefault(html.unescape(u), re.sub('<[^>]+>', '', t))
     return list(vus.items())
 
+def pied(p):
+    maj = datefr(CO['sources']['collecte']) if 'CO' in globals() else ''
+    return f'''<footer class="pied"><div class="pied-g">
+<div><b>État tentaculaire</b><p>Combien coûte l’État ? Sa taille, ses médias et son coût, à partir de données publiques.</p></div>
+<div><b>Explorer</b><a href="{p}taille/">Taille de l’État</a><a href="{p}medias/">Médias d’État</a><a href="{p}cout/">Coût de l’État</a></div>
+<div><b>Données</b><p>Eurostat, ministère de la Culture, data.gouv.fr, budget de l’État. Chaque chiffre a sa source et son année.</p><a href="https://github.com/lhumainfr/etat-tentaculaire" target="_blank" rel="noopener">Données et code sur GitHub</a></div>
+<div><b>Proposé par L’humain</b><p>Journal indépendant, numérique.</p><span class="journal-socials">{marque.SOCIALS}</span><a href="https://www.lhumain.info" target="_blank" rel="noopener">www.lhumain.info</a></div>
+</div><div class="pied-b">Projet en construction : les données sont corrigées au fur et à mesure.{f" Dernière collecte : {maj}." if maj else ""}</div></footer>'''
+
 def page(titre, desc, corps, prefixe, canon, actif=""):
     srcs = sources_de(corps)
     bsrc = marque.bouton_sources() if srcs else ''
@@ -97,7 +114,7 @@ def page(titre, desc, corps, prefixe, canon, actif=""):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23d85a30%27/%3E%3Ccircle cx=%2711%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2721%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3C/svg%3E"><style>{CSS}</style></head><body><main>
 <header class="top">{marque.bloc(prefixe)}{marque.nav(prefixe, actif)}{bsrc}{marque.bouton_theme()}</header><div class="vague" aria-hidden="true"></div>
 {corps}
-<footer>Un projet de <a href="https://www.lhumain.info/">L’humain</a>, en construction : les données sont corrigées au fur et à mesure.</footer>
+{pied(prefixe)}
 </main>{dlg}{accordeon.JS}{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
 
 def src(k):
