@@ -2,7 +2,7 @@
 Utilisé par generer.py (accueil, médias, dépenses) et injecté dans taille/index.html entre marqueurs."""
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import entrees
+import entrees, inscription
 D = pathlib.Path(__file__).resolve().parent
 SOCIALS = (D/'socials.html').read_text(encoding='utf8')
 
@@ -74,13 +74,13 @@ m.addEventListener('close',function(){o.setAttribute('aria-expanded','false')});
 m.addEventListener('click',function(e){var a=e.target.closest('a[aria-current=page]');if(a){e.preventDefault();m.close();scrollTo({top:0})}
 else if(e.target.closest('.menu-x')||(e.target===m&&e.clientY>m.getBoundingClientRect().bottom))m.close()});
 m.querySelectorAll('[data-lg]').forEach(function(a){['pointerdown','click'].forEach(function(t){a.addEventListener(t,function(){try{localStorage.etLangue=a.dataset.lg}catch(x){}})})});
-m.querySelector('.news-o').onclick=function(){n.showModal()};n.addEventListener('click',function(e){if(e.target===n||e.target.closest('.news-x,a'))n.close()});
+m.querySelector('.news-o').onclick=function(){n.showModal()};n.addEventListener('click',function(e){if(e.target===n||e.target.closest('.news-x'))n.close()});
 addEventListener('keydown',function(e){if(m.open)e.stopPropagation()},true);
 addEventListener('pageshow',function(e){if(e.persisted){if(m.open)m.close();themeSite();maj()}});
 function barre(){var y=scrollY,c=h.classList;if(innerHeight<=560||y>70)c.add('bas');else if(y<20)c.remove('bas')}
 addEventListener('scroll',barre,{passive:true});addEventListener('resize',barre);barre();
 if(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){var s=document.createElement('script');s.type='speculationrules';s.textContent='{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}';document.head.append(s)}
-})()</script>'''
+})()</script>''' + inscription.JS
 
 # ---------- Barre du haut : la même sur toutes les pages, toujours visible ----------
 BARRE_CSS = '''html{scroll-padding-top:84px}
@@ -150,8 +150,8 @@ dialog.news[open]{animation:newsIn .4s cubic-bezier(.2,.8,.2,1)}dialog.news[open
 .news-x{position:absolute;top:12px;right:12px;width:40px;height:40px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#2a2420;color:#fff6ea;cursor:pointer}.news-x:hover{background:#000}.news-x svg{width:17px;height:17px}
 .news-b{padding:24px 26px 26px}.news-b h2{margin:0 0 8px;padding:0;border:0;font:700 27px/1.15 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;color:var(--ink)}
 .news-b p{margin:0 0 20px;font:16px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--gris)}
-.news-b a{display:flex;align-items:center;justify-content:center;height:50px;border-radius:999px;background:var(--ink);color:var(--fond);font:700 16px/1 Roboto,"Helvetica Neue",Arial,sans-serif;text-decoration:none}.news-b a:hover{background:var(--acc)}
-:is(.news-o,.news-x,.news-b a):focus-visible{outline:3px solid var(--cor);outline-offset:3px}.news-x:focus-visible{outline-color:#fff}
+.news-b a{color:var(--acc)}
+:is(.news-o,.news-x):focus-visible{outline:3px solid var(--cor);outline-offset:3px}.news-x:focus-visible{outline-color:#fff}
 @media(prefers-reduced-motion:reduce){dialog.news[open],dialog.news[open] .env{animation:none}}
 @media(max-width:820px){.menu-b{flex-wrap:wrap}.news-o{order:-1;flex:1 0 100%;justify-content:center}}
 @media(max-width:1000px){.menu .bloc i{display:none}.menu .petits .bloc b,.menu .bloc b{font-size:20px;left:14px}}
@@ -171,8 +171,7 @@ ICONE_LETTRE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 # Fenêtre d'inscription : même texte et même lien que sur Europae Filius
 NEWS = ('<dialog class="news" id="news" aria-labelledby="news-t"><div class="news-c"><div class="news-v">' + entrees.LETTRE + '</div><button type="button" class="news-x" aria-label="Fermer">'
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'
-        '<div class="news-b"><h2 id="news-t">Recevez L’humain par e-mail</h2><p>Ce site est proposé par L’humain, journal indépendant 100 % numérique. Inscrivez-vous pour recevoir les prochains articles.</p>'
-        '<a href="https://www.lhumain.info/subscribe" target="_blank" rel="noopener" autofocus>S’inscrire</a></div></div></dialog>')
+        '<div class="news-b"><h2 id="news-t">Recevez L’humain par e-mail</h2><p>Ce site est proposé par L’humain, journal indépendant 100 % numérique. L’inscription est gratuite.</p>' + inscription.FORM + '</div></div></dialog>')
 def bouton_menu():
     return ('<button type="button" class="menu-o" id="menu-o" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">'
             '<path d="M3 9q3-3.5 6 0t6 0 6 0"/><path d="M3 16q3-3.5 6 0t6 0 6 0"/></svg><span>Menu</span></button>')
@@ -189,4 +188,4 @@ def menu(prefixe, chemin):
             '<div class="menu-b"><div><span id="menu-a">Apparence</span><div class="seg" role="group" aria-labelledby="menu-a"><button type="button" data-th="clair">Clair</button><button type="button" data-th="sombre">Sombre</button><button type="button" data-th="systeme">Système</button></div></div>'
             f'<button type="button" class="news-o" aria-haspopup="dialog">{ICONE_LETTRE}<span>Newsletter de L’humain</span></button>'
             f'<div><span id="menu-l">Langue</span>{langues((prefixe or "./") + chemin, prefixe + "en/" + chemin, "fr")}</div></div></dialog>' + NEWS)
-CSS = CSS + entrees.CSS + MENU_CSS + BARRE_CSS
+CSS = CSS + entrees.CSS + MENU_CSS + BARRE_CSS + inscription.CSS + '.news-b .ns p{margin:8px 0 0;font-size:12.5px}@media(max-width:480px){.news-b{padding:20px 10px 16px}.news-b>:is(h2,p){margin-inline:8px}}'

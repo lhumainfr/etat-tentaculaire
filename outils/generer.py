@@ -3,7 +3,7 @@
 Usage : python3 outils/generer.py  (depuis la racine du dépôt). La page taille/ est écrite à la main."""
 import json, html, pathlib, sys, re
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import marque, tableau, graphes, entrees, sources, accueil, medias, apropos, europe, pieuvre_pied
+import marque, tableau, graphes, entrees, sources, accueil, medias, apropos, europe, pieuvre_pied, inscription
 R = pathlib.Path(__file__).resolve().parent.parent
 D = json.load(open(R/'data/argent.json', encoding='utf8'))
 e = html.escape
@@ -43,7 +43,7 @@ footer.pied :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .pied p{margin:10px 0 0;max-width:30em;font-size:15px;color:var(--gris)}
 .pied-n{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:4px 40px;max-width:380px}.pied-n a{padding:5px 0;color:var(--gris);font-size:15px;text-decoration:none}.pied-n a:hover{color:var(--acc);text-decoration:underline;text-underline-offset:.2em}
 .pied-j{align-items:center;margin-top:34px;padding-top:32px;border-top:1px solid var(--ligne)}
-.pied-lh{display:inline-block;color:var(--ink)}.pied-lh svg{display:block;width:172px;height:auto}.pied-lh:hover{color:var(--acc)}
+.pied-de{display:block;margin-bottom:10px;font-size:15px;color:var(--note)}.pied-lh{display:block;width:max-content;color:var(--ink)}.pied-lh svg{display:block;width:172px;height:auto}.pied-lh:hover{color:var(--acc)}
 .pied-r{display:flex;align-items:center;gap:14px;margin-top:14px}.pied-r>a{color:var(--gris);font-size:14px}.pied-r>a:hover{color:var(--acc)}.pied .journal-socials{gap:7px}.pied .soc-btn{width:28px;height:28px;border-radius:8px}.pied .soc-btn svg{width:15px;height:15px}
 .pied-ef{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;background:var(--carte);color:var(--ink);text-decoration:none;transition:background .2s}.pied-ef>svg{width:56px;height:56px;flex-shrink:0;border-radius:13px}
 .pied-ef b{display:block;font:700 18px/1.25 "Source Serif 4",Georgia,serif}.pied-ef span span{display:block;margin-top:3px;font-size:14px;color:var(--note)}
@@ -52,7 +52,7 @@ footer.pied :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .pied-b{margin:34px 0 0;font-size:13px}
 @media(max-width:820px){.pied-a,.pied-j{grid-template-columns:1fr;gap:26px}.pied-j{margin-top:28px;padding-top:28px}}
 """
-CSS += HOME_CSS + pieuvre_pied.CSS + sources.CSS + accueil.CSS + medias.CSS + apropos.CSS
+CSS += HOME_CSS + inscription.PIED_CSS + pieuvre_pied.CSS + sources.CSS + accueil.CSS + medias.CSS + apropos.CSS
 def sources_de(corps):
     vus = {}
     for u, t in re.findall(r'<a href="(https?://[^"]+)" rel="noopener">(.*?)</a>', corps):
@@ -67,10 +67,10 @@ LH = (R/'outils/lhumain.svg').read_text(encoding='utf8').strip().replace('<svg '
 EF = (R/'outils/europae.svg').read_text(encoding='utf8').strip().replace('<svg ', '<svg aria-hidden="true" ', 1)
 def pied(p):
     maj = datefr(CO['sources']['collecte']) if 'CO' in globals() else ''
-    return f'''<footer class="pied">{pieuvre_pied.HTML}<div class="pied-i">
+    return f'''<footer class="pied">{pieuvre_pied.HTML}<div class="pied-i">{inscription.ENCART}
 <div class="pied-a"><div><a class="pied-t" href="{p or './'}">État tentaculaire</a><p>Combien coûte l’État ? Sa taille, ses médias et son coût, à partir de données publiques.</p></div>
-<nav class="pied-n" aria-label="Pages du site"><a href="{p or './'}">Accueil</a><a href="{p}sources/" id="sources">Sources</a><a href="{p}taille/">Taille de l’État</a><a href="{p}a-propos/">À propos</a><a href="{p}medias/">Médias d’État</a><a href="{p}a-propos/#faq">Questions fréquentes</a><a href="{p}cout/">Coût de l’État</a></nav></div>
-<div class="pied-j"><div><a class="pied-lh" href="https://www.lhumain.info" target="_blank" rel="noopener" aria-label="L’humain">{LH}</a><p>Journal indépendant, numérique.</p><div class="pied-r"><span class="journal-socials">{marque.SOCIALS}</span><a href="https://www.lhumain.info" target="_blank" rel="noopener">www.lhumain.info</a></div></div>
+<nav class="pied-n" aria-label="Pages du site"><a href="{p or './'}">Accueil</a><a href="{p}sources/" id="sources">Sources</a><a href="{p}taille/">Taille de l’État</a><a href="{p}a-propos/">À propos</a><a href="{p}medias/">Médias d’État</a><a href="{p}a-propos/#faq">Questions fréquentes</a><a href="{p}cout/">Coût de l’État</a><a href="{p}a-propos/#mentions">Mentions légales</a></nav></div>
+<div class="pied-j"><div><span class="pied-de">Un projet de</span><a class="pied-lh" href="https://www.lhumain.info" target="_blank" rel="noopener" aria-label="L’humain">{LH}</a><p>Journal indépendant, numérique.</p><div class="pied-r"><span class="journal-socials">{marque.SOCIALS}</span><a href="https://www.lhumain.info" target="_blank" rel="noopener">www.lhumain.info</a></div></div>
 <a class="pied-ef" href="https://europaefilius.lhumain.info/" target="_blank" rel="noopener">{EF}<span><b>Consulter le projet Europae Filius</b><span>Atlas de la civilisation européenne</span></span>{entrees.FLECHE}</a></div>
 <div class="pied-b">Projet en construction : les données sont corrigées au fur et à mesure.{f" Dernière collecte : {maj}." if maj else ""}</div></div></footer>'''
 

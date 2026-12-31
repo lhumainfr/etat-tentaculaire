@@ -1297,5 +1297,17 @@
 "Quand les données sont-elles mises à jour ?": "When are the data updated?",
 "Il n’y a pas de calendrier fixe : les données sont collectées de nouveau quand les sources publient. La dernière collecte date du # § #.": "There is no fixed schedule: the data are collected again when the sources publish. The last collection was on # § #.",
 "Le site me suit-il ?": "Does the site track me?",
-"Non. Il ne dépose pas de cookie et ne mesure pas l’audience. Il garde seulement vos choix d’apparence, de langue et d’affichage, dans votre navigateur.": "No. It sets no cookies and does not measure its audience. It only keeps your appearance, language and display choices, in your browser."
+"Non. Il ne dépose pas de cookie et ne mesure pas l’audience. Il garde seulement vos choix d’apparence, de langue et d’affichage, dans votre navigateur.": "No. It sets no cookies and does not measure its audience. It only keeps your appearance, language and display choices, in your browser.",
+"Inscrivez-vous à la newsletter": "Subscribe to the newsletter",
+"Les prochains articles de L’humain par e-mail, gratuitement.": "L’humain’s next articles by e-mail, free of charge, in French.",
+"Formulaire d’inscription à la newsletter, fourni par Substack": "Newsletter sign-up form, provided by Substack",
+"Le formulaire ne s’affiche pas ?": "Form not showing?",
+"L’ouvrir sur Substack": "Open it on Substack",
+"Mentions légales": "Legal notice",
+"Un projet de": "A project by",
+"Ce site est proposé par L’humain, journal indépendant # % numérique. L’inscription est gratuite.": "This site is published by L’humain, an independent, #% digital newspaper. Signing up is free.",
+"Non. Il ne mesure pas l’audience, et vos choix d’apparence, de langue et d’affichage restent dans votre navigateur. Seul le formulaire de la newsletter, chargé en bas de page, vient de Substack, qui dépose ses propres cookies.": "No. It does not measure its audience, and your appearance, language and display choices stay in your browser. Only the newsletter form, loaded at the bottom of the page, comes from Substack, which sets its own cookies.",
+"Ce site est édité par L’humain. L’éditeur, le directeur de la publication, le contact, les conditions d’utilisation et la politique de confidentialité sont indiqués sur": "This site is published by L’humain. The publisher, the publication director, the contact details, the terms of use and the privacy policy are given on",
+"le site de L’humain": "the L’humain website",
+"Seul l’hébergement est différent : ce site est hébergé par GitHub Pages, un service de GitHub, Inc., # Colin P. Kelly Jr. Street, San Francisco, CA #, États-Unis.": "Only the hosting is different: this site is hosted by GitHub Pages, a service of GitHub, Inc., # Colin P. Kelly Jr. Street, San Francisco, CA #, United States."
 }
