@@ -41,7 +41,8 @@ CSS = '''
 .tbl td,.tbl tbody tr:hover td,.tbl tr.env td{display:block;padding:0;border:0;background:none;color:inherit}
 .tbl td.t{grid-column:1/3;grid-row:1;font-size:15px}
 .tbl td.num{grid-column:3;grid-row:1;font-size:16px;color:var(--acc);font-weight:700}
-.tbl td.num~td.num{grid-column:1/-1;grid-row:auto;font-size:14px;color:var(--acc)}
+.tbl td.num~td.num{grid-column:1/-1;grid-row:auto;font-size:14px;color:var(--acc);display:flex;justify-content:space-between;gap:12px}
+.tbl td.num~td.num::before{content:attr(data-l);color:var(--note);font-weight:400}
 .tbl td.m1{grid-column:1;grid-row:2;font-size:13px;color:var(--note);align-self:center}
 .tbl td.m2{grid-column:2/4;grid-row:2;font-size:13px;text-align:right;line-height:1.35;overflow-wrap:anywhere}
 .tbl td.m1:last-child{grid-column:1/-1}

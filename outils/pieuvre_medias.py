@@ -41,9 +41,11 @@ def run(propre):
     s = s.replace('/(l.length-1)', '/Math.max(1,l.length-1)')
     # tête de page
     s = s.replace('<title>La taille de l’État · État tentaculaire</title>', '<title>La pieuvre des médias d’État · État tentaculaire</title>')
+    s = s.replace('og:title" content="La taille de l’État · État tentaculaire"', 'og:title" content="La pieuvre des médias d’État · État tentaculaire"')
+    s = s.replace('og:description" content="Organigramme interactif de l’État français en forme de pieuvre."', 'og:description" content="Organigramme interactif des médias d’État, supranationaux et de la presse financée."')
     s = s.replace('og:url" content="https://etattentaculaire.lhumain.info/taille/">', 'og:url" content="https://etattentaculaire.lhumain.info/medias/pieuvre/">')
-    for old, new in ((marque.bloc('../') + marque.bouton_menu(), marque.bloc('../../') + marque.bouton_menu()),
-                     (marque.menu('../', 'taille', 'taille/'), marque.menu('../../', 'medias', 'medias/pieuvre/'))):
+    for old, new in ((marque.barre('../', 'taille/'), marque.barre('../../', 'medias/pieuvre/')),
+                     (marque.menu('../', 'taille/'), marque.menu('../../', 'medias/pieuvre/'))):
         assert old in s, 'barre introuvable'
         s = s.replace(old, new)
     s = s.replace('font-size="38" fill="#fff">L’État</text>', 'font-size="38" fill="#fff">Médias</text>').replace('font-size="17" fill="#fff">Pouvoir exécutif</text>', 'font-size="17" fill="#fff">de l’État</text>')

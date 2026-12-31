@@ -53,7 +53,7 @@ addEventListener('scroll',hide,{passive:true});addEventListener('resize',hide);
 function ouvre(id){var d=document.getElementById(id);if(!d)return;for(var p=d;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'})},60)}
 document.addEventListener('click',function(e){var a=e.target.closest('.sauts a');if(a){var id=a.getAttribute('href').slice(1);e.preventDefault();history.replaceState(null,'','#'+id);ouvre(id)}
  var b=e.target.closest('[data-acc]');if(b){var o=b.dataset.acc==='ouvrir';document.querySelectorAll('details.acc').forEach(function(d){d.open=o})}});
-if(location.hash)ouvre(location.hash.slice(1));
+if(location.hash)ouvre(location.hash.slice(1));addEventListener('hashchange',function(){if(location.hash)ouvre(location.hash.slice(1))});
 })()</script>"""
 
 def tip(texte, label):

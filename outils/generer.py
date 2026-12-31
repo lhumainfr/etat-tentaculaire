@@ -11,7 +11,6 @@ SRC = D['sources']
 
 CSS = marque.VARS + marque.CSS + marque.themed(tableau.CSS) + marque.themed(graphes.CSS) + marque.themed("""*{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:#222;font:17px/1.5 "Source Serif 4",Georgia,serif}
 a{color:#a8431f}main{max-width:1040px;margin:0 auto;padding:0 18px}
-.top{display:flex;gap:14px;align-items:center;padding:16px 0 12px}
 h1{font-size:38px;line-height:1.15;margin:44px 0 8px}h2{font-size:22px;margin:40px 0 4px}p.i{color:#545454;margin:4px 0 14px;max-width:46em}
 .cartes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:28px 0}
 .carte{display:block;background:#fff;border:1px solid #c9c9c9;border-radius:8px;padding:20px;color:#222;text-decoration:none}
@@ -21,8 +20,6 @@ h1{font-size:38px;line-height:1.15;margin:44px 0 8px}h2{font-size:22px;margin:40
 .note{display:block;color:#6a6a6a;font-size:13px;margin-top:2px}.avert{background:#fff;border-left:4px solid #d85a30;padding:12px 16px;margin:22px 0;font-size:15px}
 .tw{overflow-x:auto}.fiche{background:#fff;border:1px solid #c9c9c9;border-radius:8px;padding:14px 18px;margin:12px 0}
 .fiche h3{margin:0;font-size:19px}.fiche .mt{font:700 15px Roboto,"Helvetica Neue",Arial,sans-serif;color:#a8431f}.fiche p{margin:4px 0;font-size:15px;color:#444}
-.top{flex-wrap:wrap}.top .marque a:hover{text-decoration:none}
-@media(max-width:600px){.top{gap:8px}}
 .carte.focus{display:flex;align-items:center;gap:18px;border-style:dashed}.carte.focus h3{margin:0 0 4px}.carte.focus .go{margin:0 0 0 auto;white-space:nowrap}
 .carte.focus span{margin-top:0;white-space:nowrap}@media(max-width:760px){.carte.focus{display:block}.carte.focus span{margin-top:14px}}
 .carte.off{opacity:.6}.carte small{font:600 11px Roboto,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--note);display:block;margin-bottom:6px}
@@ -67,11 +64,11 @@ def pied(p):
     maj = datefr(CO['sources']['collecte']) if 'CO' in globals() else ''
     return f'''<footer class="pied"><div class="pied-i"><div class="pied-o" aria-hidden="true">{entrees.TETE}</div><div class="pied-g">
 <div><b>État tentaculaire</b><p>Combien coûte l’État ? Sa taille, ses médias et son coût, à partir de données publiques.</p></div>
-<div><b>Explorer</b><a href="{p}taille/">Taille de l’État</a><a href="{p}medias/">Médias d’État</a><a href="{p}cout/">Coût de l’État</a><a href="{p}sources/" id="sources">Sources</a></div>
+<div><b>Explorer</b><a href="{p or './'}">Accueil</a><a href="{p}taille/">Taille de l’État</a><a href="{p}medias/">Médias d’État</a><a href="{p}cout/">Coût de l’État</a><a href="{p}sources/" id="sources">Sources</a></div>
 <div><b>Proposé par L’humain</b><p>Journal indépendant, numérique.</p><span class="journal-socials">{marque.SOCIALS}</span><a href="https://www.lhumain.info" target="_blank" rel="noopener">www.lhumain.info</a></div>
 </div><div class="pied-b">Projet en construction : les données sont corrigées au fur et à mesure.{f" Dernière collecte : {maj}." if maj else ""}</div></div></footer>'''
 
-def page(titre, desc, corps, prefixe, canon, actif=""):
+def page(titre, desc, corps, prefixe, canon):
     return f"""<!DOCTYPE html>
 <html lang="fr" data-theme="clair"><head><meta charset="utf-8">{marque.HEAD_JS}<title>{e(titre)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -80,11 +77,12 @@ def page(titre, desc, corps, prefixe, canon, actif=""):
 <meta property="og:url" content="https://etattentaculaire.lhumain.info/{canon}"><meta property="og:locale" content="fr_FR"><meta property="og:image" content="https://etattentaculaire.lhumain.info/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://etattentaculaire.lhumain.info/{canon}">
 {marque.hreflang(canon)}
-<link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23d85a30%27/%3E%3Ccircle cx=%2711%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2721%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3C/svg%3E"><style>{CSS}</style></head><body><main>
-<header class="top">{marque.bloc(prefixe)}{marque.bouton_menu()}</header><div class="vague" aria-hidden="true"></div>
+<link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23d85a30%27/%3E%3Ccircle cx=%2711%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2721%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3C/svg%3E"><style>{CSS}</style></head><body class="page">
+{marque.barre(prefixe, canon)}
+<main>
 {corps}
-</main>
-{pied(prefixe)}{marque.menu(prefixe, actif, canon)}{accordeon.JS}{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
+{entrees.suite(prefixe, canon.strip('/')) if canon else ''}</main>
+{pied(prefixe)}{marque.menu(prefixe, canon)}{accordeon.JS}{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
 
 def src(k):
     t,u = SRC[k]; return f'<a href="{e(u)}" rel="noopener">{e(t)}</a>'
@@ -321,8 +319,8 @@ cout_final = [cout[0].replace('Ce sont des dépenses, pas des impôts : la diff�
 def ecrire(chemin, contenu):
     p = R/chemin; p.parent.mkdir(exist_ok=True); p.write_text(contenu, encoding='utf8')
 ecrire('index.html', page('L’État tentaculaire','Taille de l’État, médias de l’État et argent dépensé : un projet de L’humain.', home, '', ''))
-ecrire('medias/index.html', page('Médias d’État · État tentaculaire','Les médias financés sur fonds publics : audiovisuel public français, médias supranationaux, presse.', medias.corps(ARBRE, PR, propre), '../', 'medias/', 'medias'))
-ecrire('cout/index.html', page('Coût de l’État · État tentaculaire','Ce que coûtent les administrations publiques : par habitant, par jour, par fonction, comparé à l’Europe.', ''.join(cout_final), '../', 'cout/', 'cout'))
+ecrire('medias/index.html', page('Médias d’État · État tentaculaire','Les médias financés sur fonds publics : audiovisuel public français, médias supranationaux, presse.', medias.corps(ARBRE, PR, propre), '../', 'medias/'))
+ecrire('cout/index.html', page('Coût de l’État · État tentaculaire','Ce que coûtent les administrations publiques : par habitant, par jour, par fonction, comparé à l’Europe.', ''.join(cout_final), '../', 'cout/'))
 ecrire('sources/index.html', page('Sources · État tentaculaire','Toutes les sources du site : ce que chacune contient et à quoi elle sert.', sources.corps(sources_de(''.join(cout_final)) + sources_taille(), datefr(CO['sources']['collecte'])), '../', 'sources/'))
 ecrire('argent/index.html', '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Dépenses de l’État · État tentaculaire</title><meta http-equiv="refresh" content="0;url=../cout/#organismes"><link rel="canonical" href="https://etattentaculaire.lhumain.info/cout/"><meta name="robots" content="noindex"></head><body><p>Les dépenses sont maintenant dans l’onglet <a href="../cout/#organismes">Coût</a>.</p></body></html>')
 

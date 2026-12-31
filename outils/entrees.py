@@ -92,19 +92,33 @@ def _cout():
              f'<path d="M117 74a17 17 0 1 0 0 28M82 84h24M82 92h22" fill="none" stroke="{ENCRE}" stroke-width="6" stroke-linecap="round"/>')
     return _svg(piles + f'<g class="prise">{piece}{bras}</g>')
 
+def _sources():
+    # une page de comptes, lue à la loupe
+    page = (f'<g class="feuille"><g transform="rotate(-7 120 140)"><rect x="40" y="26" width="156" height="212" rx="14" fill="{CREME}"/><rect x="62" y="50" width="66" height="13" rx="6.5" fill="{CORAIL}"/>'
+            f'<path d="M62 86h112M62 108h112M62 130h84M62 152h112M62 174h58M62 196h112" stroke="{ENCRE}" stroke-opacity=".32" stroke-width="7" stroke-linecap="round"/></g></g>')
+    bras = tentacule([((980, 200), (780, 262), (560, 292), (400, 286)), ((400, 286), (320, 283), (262, 268), (250, 236)), ((250, 236), (243, 214), (270, 200), (280, 220))], 96, 9, CORAIL, CLAIR, -1, debut=.02)
+    loupe = (f'<path d="M212 184L258 238" stroke="{ENCRE}" stroke-width="20" stroke-linecap="round"/><circle cx="178" cy="142" r="54" fill="#fff"/>'
+             f'<g class="oeil"><circle cx="178" cy="146" r="25" fill="{ENCRE}"/><circle cx="187" cy="136" r="8" fill="#fff"/></g><circle cx="178" cy="142" r="54" fill="none" stroke="{ENCRE}" stroke-width="13"/>')
+    return _svg(page + f'<g class="loupe">{loupe}{bras}</g>')
+
 FLECHE = '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>'
 LETTRE = _lettre()
 PETITE = _medias()
-_IMG = {'taille': _taille(), 'medias': _medias(), 'cout': _cout()}
-def blocs(prefixe='', actif=''):
-    return ''.join(f'<a class="bloc b-{k}" href="{prefixe}{k}/"{" aria-current=" + chr(34) + "page" + chr(34) if k == actif else ""}>{_IMG[k]}<b>{t}</b>{FLECHE}</a>'
-                   for k, t in (('taille', 'Taille de l’État'), ('medias', 'Médias d’État'), ('cout', 'Coût de l’État')))
+_IMG = {'taille': _taille(), 'medias': _medias(), 'cout': _cout(), 'sources': _sources()}
+NOMS = {'taille': 'Taille de l’État', 'medias': 'Médias d’État', 'cout': 'Coût de l’État', 'sources': 'Sources'}
+def blocs(prefixe='', actif='', cles=('taille', 'medias', 'cout'), courant='page'):
+    """actif : bloc à marquer ; courant : « page » si c'est la page affichée, « true » si c'en est une sous-page."""
+    return ''.join(f'<a class="bloc b-{k}" href="{prefixe}{k}/"' + (f' aria-current="{courant}"' if k == actif else '') + f'>{_IMG[k]}<b>{NOMS[k]}</b>{FLECHE}</a>' for k in cles)
+def suite(prefixe, actif):
+    """Bas de page : les autres parties du site."""
+    return ('<nav class="visite" aria-labelledby="visite-t"><h2 id="visite-t">Continuer la visite</h2><div class="blocs petits">'
+            + blocs(prefixe, cles=[k for k in NOMS if k != actif]) + '</div></nav>')
 HTML = '<nav class="blocs" aria-label="Les trois parties du site">' + blocs() + '</nav>'
 
 CSS = """
 .blocs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 8px}
 .bloc{--f:#d85a30;--t:#fff;position:relative;display:block;height:372px;overflow:hidden;border-radius:20px;background:var(--f);color:var(--t);text-decoration:none;isolation:isolate}
-.b-medias{--f:#2f2823}.b-cout{--f:#eeb04a;--t:#2a2420}
+.b-medias{--f:#2f2823}.b-cout{--f:#eeb04a;--t:#2a2420}.b-sources{--f:#3f6b78}
 html[data-theme=sombre] .b-medias{--f:#40352e}
 .bloc>svg{position:absolute;left:0;top:18px;width:100%;height:calc(100% - 96px);overflow:visible}
 .bloc b{position:absolute;left:20px;bottom:22px;font:700 25px/1.1 "Source Serif 4",Georgia,serif;letter-spacing:-.01em}
@@ -112,7 +126,7 @@ html[data-theme=sombre] .b-medias{--f:#40352e}
 .bloc i svg{width:20px;height:20px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .bloc:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .bloc svg g,.bloc svg path,.bloc svg circle{transform-box:view-box}
-.bloc .br,.bloc .yeux,.bloc .ant,.bloc .regard,.bloc .cran,.bloc .piece,.bloc .prise{transition:transform .55s cubic-bezier(.2,.9,.25,1.15)}
+.bloc .br,.bloc .yeux,.bloc .ant,.bloc .regard,.bloc .cran,.bloc .piece,.bloc .prise,.bloc .loupe,.bloc .oeil,.bloc .feuille{transition:transform .55s cubic-bezier(.2,.9,.25,1.15)}
 .bloc .br{transition-delay:calc(var(--k)*22ms)}
 .bloc .ant.g{transform-origin:140px 92px}.bloc .ant.d{transform-origin:160px 92px}.bloc .cran{transform-origin:231px 122px}
 .bloc .onde{opacity:0;transition:opacity .3s}.bloc .onde:first-child{opacity:.9}
@@ -127,8 +141,15 @@ html[data-theme=sombre] .b-medias{--f:#40352e}
 .bloc:is(:hover,:focus-visible) .onde{animation:onde 1.2s calc(var(--k)*.16s) ease-out infinite}
 .bloc:is(:hover,:focus-visible) .piece{transform:translateY(calc(var(--k)*-3px))}
 .bloc:is(:hover,:focus-visible) .prise{transform:rotate(5deg) translateY(-6px)}
+.bloc:is(:hover,:focus-visible) .loupe{transform:translate(-34px,-22px)}.bloc:is(:hover,:focus-visible) .oeil{transform:translate(-9px,5px)}.bloc:is(:hover,:focus-visible) .feuille{transform:translate(4px,4px)}
 @keyframes regard{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}70%{transform:translateX(9px)}}
 @keyframes onde{0%{opacity:0}35%{opacity:.9}100%{opacity:0}}
 @media(max-width:820px){.blocs{grid-template-columns:1fr}.bloc{height:300px}.bloc>svg{height:calc(100% - 84px);top:14px}}
+/* version basse : menu et bas de page */
+.petits .bloc{height:200px;border-radius:16px}.petits .bloc>svg{top:14px;height:calc(100% - 70px)}
+.petits .bloc b{left:18px;bottom:17px;font-size:22px}.petits .bloc i{right:14px;bottom:13px;width:32px;height:32px}.petits .bloc i svg{width:16px;height:16px}
+.petits .bloc[aria-current] b{text-decoration:underline wavy 2px;text-underline-offset:.22em}
+.visite{margin-top:64px}.visite h2{margin:0;font:700 26px/1.2 "Source Serif 4",Georgia,serif}.visite .blocs{margin:14px 0 0}
+@media(max-width:820px){.visite .blocs{gap:10px}.petits .bloc{height:116px}.petits .bloc>svg{left:auto;right:-6px;top:8px;width:54%;height:calc(100% - 16px)}.petits .bloc i{display:none}}
 @media(prefers-reduced-motion:reduce){.bloc *{transition:none!important;animation:none!important}}
 """

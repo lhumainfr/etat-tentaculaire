@@ -35,7 +35,7 @@ class Trad:
         j = iter(mois); e = re.sub('§', lambda _: MOIS[next(j)], e)
         return av + e + ap
 
-ATTR = re.compile(r'\b(title|aria-label|data-tip|alt|content)="([^"]*)"')
+ATTR = re.compile(r'\b(title|aria-label|data-tip|data-l|alt|content)="([^"]*)"')
 def page(chemin, tr):
     h = (R/chemin/'index.html').read_text(encoding='utf8')
     h = re.sub(r'<html lang="fr"', '<html lang="en"', h, count=1)
