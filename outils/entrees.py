@@ -29,6 +29,11 @@ def tentacule(segs, w0, w1, fill, vent=None, cote=1, n=18, debut=0.0):
 CREME, ENCRE, CORAIL, CLAIR, OCRE = '#fff6ea', '#2a2420', '#d85a30', '#f19a78', '#eeb04a'
 CORPS = 'M0-128C68-128 104-82 102-28C101 6 84 24 88 52C92 84 64 104 0 104C-64 104-92 84-88 52C-84 24-101 6-102-28C-104-82-68-128 0-128Z'
 
+# tête qui dépasse du pied de page
+TETE = (f'<svg viewBox="-108 -132 216 240"><path d="{CORPS}" fill="{CORAIL}"/><path d="M-64-84C-40-108 0-112 22-104" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/>'
+        f'<g fill="#fff"><ellipse cx="-36" cy="-8" rx="22" ry="25"/><ellipse cx="36" cy="-8" rx="22" ry="25"/></g><g fill="{ENCRE}"><circle cx="-36" cy="2" r="10"/><circle cx="36" cy="2" r="10"/></g>'
+        '<path d="M-62-36L-14-26M62-36L14-26" stroke="#8a3512" stroke-width="7" stroke-linecap="round"/></svg>')
+
 def _svg(corps): return f'<svg viewBox="0 0 300 280" aria-hidden="true">{corps}</svg>'
 
 def _taille():

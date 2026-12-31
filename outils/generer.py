@@ -10,7 +10,7 @@ e = html.escape
 SRC = D['sources']
 
 CSS = marque.VARS + marque.CSS + marque.themed(tableau.CSS) + marque.themed(graphes.CSS) + marque.themed("""*{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:#222;font:17px/1.5 "Source Serif 4",Georgia,serif}
-a{color:#a8431f}main{max-width:860px;margin:0 auto;padding:0 18px 64px}
+a{color:#a8431f}main{max-width:860px;margin:0 auto;padding:0 18px}
 .top{display:flex;gap:14px;align-items:center;padding:16px 0 12px}
 h1{font-size:38px;line-height:1.15;margin:44px 0 8px}h2{font-size:22px;margin:40px 0 4px}p.i{color:#545454;margin:4px 0 14px}
 .cartes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:28px 0}
@@ -36,7 +36,12 @@ footer{margin-top:44px;font:13px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;co
 
 
 HOME_CSS = """
-footer.pied{margin-top:64px;padding-top:28px;border-top:1px solid var(--ligne);font:14px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--note)}
+footer.pied{--pf:#2f2823;--ink:#fff6ea;--gris:#e3d8cb;--note:#b9ab9d;--ligne:#5d5047;--ligne2:#483d35;--carte:#3b322c;--acc:#f19a78;position:relative;margin-top:150px;padding:44px 18px 26px;background:var(--pf);font:14px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--note)}
+html[data-theme=sombre] footer.pied{--pf:#33291f;--ligne:#65574a;--ligne2:#4d4136;--carte:#42362b}
+footer.pied::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:22px;background:var(--pf);-webkit-mask:var(--vg) repeat-x center bottom/88px 22px;mask:var(--vg) repeat-x center bottom/88px 22px;--vg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 22' preserveAspectRatio='none'%3E%3Cpath d='M0 22V11Q22-7 44 11T88 11V22Z'/%3E%3C/svg%3E")}
+.pied-i{position:relative;max-width:824px;margin:0 auto}
+.pied-o{position:absolute;right:10px;bottom:calc(100% + 34px);width:104px;height:114px;z-index:-1;overflow:hidden}.pied-o svg{display:block;width:104px;height:auto}
+footer.pied :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .pied-g{display:grid;grid-template-columns:1.3fr .8fr 1.3fr 1fr;gap:26px}
 .pied b{display:block;color:var(--ink);font:700 12px Roboto,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
 .pied p{margin:0 0 8px}.pied a{display:block;color:var(--gris);text-decoration:none;padding:2px 0}.pied a:hover{color:var(--acc);text-decoration:underline}
@@ -44,7 +49,7 @@ footer.pied{margin-top:64px;padding-top:28px;border-top:1px solid var(--ligne);f
 .pied-s{margin-top:22px;border-top:1px solid var(--ligne2)}.pied-s summary{cursor:pointer;padding:12px 0;font-size:13px;color:var(--note)}.pied-s summary:hover{color:var(--acc)}
 .pied-s[open]+.pied-b{margin-top:14px}.pied-s div{columns:2;column-gap:34px;padding-bottom:10px}.pied-s section{break-inside:avoid-column;margin-bottom:16px}.pied-s a{font-size:13px;line-height:1.4;padding:4px 0;overflow-wrap:anywhere}
 @media(max-width:820px){.pied-s div{columns:1}}
-.pied-b{margin:26px 0 8px;padding-top:16px;border-top:1px solid var(--ligne2);font-size:13px}
+.pied-b{margin:26px 0 0;padding-top:16px;border-top:1px solid var(--ligne2);font-size:13px}
 @media(max-width:820px){.pied-g{grid-template-columns:1fr 1fr}}@media(max-width:520px){.pied-g{grid-template-columns:1fr}}
 
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;margin:26px 0 8px}
@@ -97,12 +102,12 @@ def bloc_sources(corps):
 
 def pied(p, sources=''):
     maj = datefr(CO['sources']['collecte']) if 'CO' in globals() else ''
-    return f'''<footer class="pied"><div class="pied-g">
+    return f'''<footer class="pied"><div class="pied-i"><div class="pied-o" aria-hidden="true">{entrees.TETE}</div><div class="pied-g">
 <div><b>État tentaculaire</b><p>Combien coûte l’État ? Sa taille, ses médias et son coût, à partir de données publiques.</p></div>
 <div><b>Explorer</b><a href="{p}taille/">Taille de l’État</a><a href="{p}medias/">Médias d’État</a><a href="{p}cout/">Coût de l’État</a></div>
 <div><b>Données</b><p>Eurostat, ministère de la Culture, data.gouv.fr, budget de l’État. Chaque chiffre a sa source et son année.</p><a href="https://github.com/lhumainfr/etat-tentaculaire" target="_blank" rel="noopener">Données et code sur GitHub</a></div>
 <div><b>Proposé par L’humain</b><p>Journal indépendant, numérique.</p><span class="journal-socials">{marque.SOCIALS}</span><a href="https://www.lhumain.info" target="_blank" rel="noopener">www.lhumain.info</a></div>
-</div>{sources}<div class="pied-b">Projet en construction : les données sont corrigées au fur et à mesure.{f" Dernière collecte : {maj}." if maj else ""}</div></footer>'''
+</div>{sources}<div class="pied-b">Projet en construction : les données sont corrigées au fur et à mesure.{f" Dernière collecte : {maj}." if maj else ""}</div></div></footer>'''
 
 def page(titre, desc, corps, prefixe, canon, actif=""):
     return f"""<!DOCTYPE html>
@@ -116,8 +121,8 @@ def page(titre, desc, corps, prefixe, canon, actif=""):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23d85a30%27/%3E%3Ccircle cx=%2711%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2721%27 cy=%2716%27 r=%273.5%27 fill=%27%23fff%27/%3E%3C/svg%3E"><style>{CSS}</style></head><body><main>
 <header class="top">{marque.bloc(prefixe)}{marque.bouton_menu()}</header><div class="vague" aria-hidden="true"></div>
 {corps}
-{pied(prefixe, bloc_sources(corps) if actif == 'cout' else '')}
-</main>{marque.menu(prefixe, actif, canon)}{accordeon.JS}{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
+</main>
+{pied(prefixe, bloc_sources(corps) if actif == 'cout' else '')}{marque.menu(prefixe, actif, canon)}{accordeon.JS}{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
 
 def src(k):
     t,u = SRC[k]; return f'<a href="{e(u)}" rel="noopener">{e(t)}</a>'
