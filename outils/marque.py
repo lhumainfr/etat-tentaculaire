@@ -74,13 +74,13 @@ NAV_CSS = '''.onglets{display:flex;align-items:center;gap:2px;background:var(--s
 .onglets a:hover{color:var(--ink)}
 .onglets a[aria-current=page]{background:var(--carte);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .onglets .off{opacity:.55;cursor:default}.onglets .off small{font-weight:500;font-size:10px;margin-left:5px;color:var(--note)}
-.onglets .sep{width:1px;height:18px;background:var(--ligne);margin:0 4px}
-@media(max-width:600px){.onglets{width:100%;font-size:13px}.onglets a,.onglets .off{flex:1;text-align:center;padding:9px 4px}.onglets .off small{display:none}.onglets .sep{display:none}}
+.onglets .sep{flex:0 0 1px;width:1px;height:18px;background:var(--ligne);margin:0 4px}
+@media(max-width:600px){.onglets{width:100%;font-size:13px}.onglets a,.onglets .off{flex:1;text-align:center;padding:9px 4px}.onglets .off small{display:none}.onglets .sep{margin:0}}
 '''
 def nav(prefixe, actif=''):
     out = ['<nav class="onglets" aria-label="Sections du site">']
-    for k, nom, chemin in ONGLETS:
-        if k == 'medias': out.append('<span class="sep" aria-hidden="true"></span>')
+    for i, (k, nom, chemin) in enumerate(ONGLETS):
+        if i: out.append('<span class="sep" aria-hidden="true"></span>')
         if chemin is None:
             out.append(f'<span class="off" aria-disabled="true" title="En préparation">{nom}<small>bientôt</small></span>')
         else:
