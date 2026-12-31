@@ -73,9 +73,9 @@ o.onclick=function(){m.showModal();o.setAttribute('aria-expanded','true')};
 m.addEventListener('close',function(){o.setAttribute('aria-expanded','false')});
 m.addEventListener('click',function(e){var a=e.target.closest('a[aria-current=page]');if(a){e.preventDefault();m.close();scrollTo({top:0})}
 else if(e.target.closest('.menu-x')||(e.target===m&&e.clientY>m.getBoundingClientRect().bottom))m.close()});
-m.querySelectorAll('[data-lg]').forEach(function(a){['pointerdown','click'].forEach(function(t){a.addEventListener(t,function(){try{localStorage.etLangue=a.dataset.lg}catch(x){}})})});
-m.querySelector('.news-o').onclick=function(){n.showModal()};n.addEventListener('click',function(e){if(e.target===n||e.target.closest('.news-x'))n.close()});
-addEventListener('keydown',function(e){if(m.open)e.stopPropagation()},true);
+document.querySelectorAll('[data-lg]').forEach(function(a){['pointerdown','click'].forEach(function(t){a.addEventListener(t,function(){try{localStorage.etLangue=a.dataset.lg}catch(x){}})})});
+document.querySelectorAll('[data-news]').forEach(function(b){b.onclick=function(){n.showModal()}});n.addEventListener('click',function(e){if(e.target===n||e.target.closest('.news-x'))n.close()});
+addEventListener('keydown',function(e){if(m.open||n.open)e.stopPropagation()},true);
 addEventListener('pageshow',function(e){if(e.persisted){if(m.open)m.close();themeSite();maj()}});
 function barre(){var y=scrollY,c=h.classList;if(innerHeight<=560||y>70)c.add('bas');else if(y<20)c.remove('bas')}
 addEventListener('scroll',barre,{passive:true});addEventListener('resize',barre);barre();
@@ -122,7 +122,7 @@ def barre(prefixe, chemin):
         m = m.replace('<div class="marque-pub">', ou + '<div class="marque-pub">', 1)
     return f'<header class="barre"><div class="barre-l">{m}{ici}{partage.BOUTON}{bouton_menu()}</div><div class="vague" aria-hidden="true"></div></header>'
 
-# ---------- Menu : panneau sous la barre (ordinateur), pleine page (téléphone) ; cinq blocs, puis Apparence, Newsletter, Langue ----------
+# ---------- Menu : panneau sous la barre (ordinateur), pleine page (téléphone) ; les trois entrées, la newsletter, puis Sources et À propos en simples liens. Apparence et langue : pied de page ----------
 MENU_CSS = '''.menu-o,.menu-x{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px;margin-left:auto;border-radius:999px;border:1px solid var(--ligne);background:var(--carte);color:var(--ink);font:600 15px/1 Roboto,"Helvetica Neue",Arial,sans-serif;cursor:pointer;pointer-events:auto;flex-shrink:0;transition:border-color .2s,color .2s}
 .menu-o:hover,.menu-x:hover{border-color:var(--cor);color:var(--acc)}.menu-o svg,.menu-x svg{width:20px;height:20px;flex-shrink:0}
 .menu-o path{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.menu-o:hover path:first-child{transform:translateX(2px)}.menu-o:hover path:last-child{transform:translateX(-2px)}
@@ -131,61 +131,73 @@ dialog.menu[open]{display:flex;flex-direction:column;clip-path:inset(0)}@startin
 dialog.menu::backdrop{background:rgba(20,15,12,0);transition:background .34s,overlay .34s allow-discrete,display .34s allow-discrete}dialog.menu[open]::backdrop{background:rgba(20,15,12,.55)}@starting-style{dialog.menu[open]::backdrop{background:rgba(20,15,12,0)}}
 .menu .barre-l{flex-shrink:0;transition:none}
 html[data-theme=sombre] dialog.menu{box-shadow:inset 0 -1px var(--ligne)}
-.menu .blocs{grid-template-columns:repeat(5,1fr);width:100%;max-width:1240px;margin:0 auto;padding:22px 22px 0}
+.menu .blocs{grid-template-columns:repeat(3,1fr);width:100%;max-width:1040px;margin:0 auto;padding:22px 22px 0}
 .menu .bloc:focus-visible{border-radius:16px}
-.menu-b{display:flex;align-items:center;gap:14px 40px;width:100%;max-width:1240px;margin:0 auto;padding:18px 22px 20px;box-sizing:border-box;flex-shrink:0;font:14px/1 Roboto,"Helvetica Neue",Arial,sans-serif}
-.menu-b>div{display:flex;align-items:center;gap:14px}.menu-b>div:last-child{margin-left:auto}.menu-b>div>span{color:var(--note)}
+.menu-b{display:flex;align-items:center;gap:14px 36px;width:100%;max-width:1040px;margin:0 auto;padding:14px 22px 22px;box-sizing:border-box;flex-shrink:0;font:15px/1.3 Roboto,"Helvetica Neue",Arial,sans-serif}
+.menu-s{display:flex;gap:4px 8px}.menu-s a{padding:12px 10px;color:var(--gris);text-decoration:none;white-space:nowrap}.menu-s a:hover,.menu-s a[aria-current]{color:var(--acc);text-decoration:underline;text-underline-offset:.25em}
 .seg{display:flex;padding:3px;border-radius:999px;background:var(--soft)}
 .seg>*{display:block;padding:10px 16px;border:0;border-radius:999px;background:none;color:var(--gris);font:600 14px/1 Roboto,"Helvetica Neue",Arial,sans-serif;text-decoration:none;cursor:pointer}
 .seg>*:hover{color:var(--ink)}.seg>:is([aria-pressed=true],[aria-current]){background:var(--carte);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 html[data-theme=sombre] .seg>:is([aria-pressed=true],[aria-current]){background:#51443a}
-.news-o{display:inline-flex;align-items:center;gap:10px;height:42px;margin:0 auto;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:var(--fond);font:600 14px/1 Roboto,"Helvetica Neue",Arial,sans-serif;cursor:pointer;transition:background .2s}
-.news-o svg{width:19px;height:19px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}@media(hover:hover){.news-o:hover{background:var(--acc)}.news-o:hover svg{transform:rotate(-8deg) scale(1.1)}}
-.menu .news-o+div{margin-left:0}
-dialog.news{width:440px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:22px;overflow:auto;background:var(--carte);color:var(--ink)}
+.news-o{flex:1;display:flex;align-items:center;gap:18px;min-width:0;height:76px;padding:0 18px 0 0;border:1px solid var(--ligne);border-radius:16px;overflow:hidden;background:var(--carte);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s}
+.news-i{align-self:stretch;position:relative;width:150px;flex-shrink:0;background:#d85a30;overflow:hidden}.news-i svg{position:absolute;inset:0;width:100%;height:100%}.news-i .env{transition:transform .5s cubic-bezier(.2,.9,.25,1.15)}
+.news-l{flex:1;min-width:0}.news-l b{display:block;font:700 19px/1.2 "Source Serif 4",Georgia,serif}.news-l span{display:block;margin-top:2px;font-size:14px;color:var(--note)}
+.news-s{flex-shrink:0;padding:11px 18px;border-radius:999px;background:var(--ink);color:var(--fond);font-weight:600;font-size:14px;line-height:1;transition:background .2s}
+@media(hover:hover){.news-o:hover{border-color:var(--cor)}.news-o:hover .news-s{background:var(--acc)}.news-o:hover .env{transform:translate(4px,4px) rotate(-3deg)}}
+.regl{display:flex;flex-wrap:wrap;gap:10px}.pied .regl .seg>*{padding:8px 13px;font-size:13px;font-weight:500}
+:root{--mini:0px}:root:has(.mini){--mini:36px}@media(max-height:560px){:root:has(.mini){--mini:30px}}
+.mini{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--mini);box-sizing:border-box;border-top:1px solid var(--ligne2);background:var(--fond);padding:0 22px}.mini .regl{height:100%;flex-wrap:nowrap;justify-content:space-between;align-items:center}
+.mini .seg{padding:0;background:none;gap:4px}.mini .seg>*{padding:9px 8px;font-size:12.5px;line-height:1;font-weight:500;color:var(--note)}html .mini .seg>:is([aria-pressed=true],[aria-current]){background:none;box-shadow:none;color:var(--ink);font-weight:700}.mini .seg>*:hover{color:var(--acc)}
+.mini :focus-visible{outline:2px solid var(--cor);outline-offset:-3px}@media(max-width:600px){.mini{padding:0 8px}}@media print{.mini{display:none}}
+dialog.news{width:440px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:22px;overflow:auto;background:#f4f4f4;color:#2a2420}
 dialog.news::backdrop{background:rgba(20,15,12,.66)}
 dialog.news[open]{animation:newsIn .4s cubic-bezier(.2,.8,.2,1)}dialog.news[open] .env{animation:newsEnv .7s .1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes newsIn{from{opacity:0;transform:translateY(24px)}}@keyframes newsEnv{from{transform:translate(-60px,40px) rotate(-10deg)}}
 .news-v{position:relative;background:#d85a30;overflow:hidden}.news-v>svg{display:block;width:100%;height:auto}
 .news-x{position:absolute;top:12px;right:12px;width:40px;height:40px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#2a2420;color:#fff6ea;cursor:pointer}.news-x:hover{background:#000}.news-x svg{width:17px;height:17px}
-.news-b{padding:24px 26px 26px}.news-b h2{margin:0 0 8px;padding:0;border:0;font:700 27px/1.15 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;color:var(--ink)}
-.news-b p{margin:0 0 20px;font:16px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--gris)}
-.news-b a{color:var(--acc)}
+.news-b{padding:22px 26px 14px;background:#f4f4f4;color:#2a2420}.news-b h2{margin:0 0 6px;padding:0;border:0;font:700 26px/1.15 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;color:inherit;text-wrap:balance}
+.news-b>p{margin:0 0 6px;font:15.5px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:#5c524a}.news-b .ns-c p{margin:0 0 4px}
+.news-b a{color:#a8431f}
 :is(.news-o,.news-x):focus-visible{outline:3px solid var(--cor);outline-offset:3px}.news-x:focus-visible{outline-color:#fff}
 @media(prefers-reduced-motion:reduce){dialog.news[open],dialog.news[open] .env{animation:none}}
-@media(max-width:820px){.menu-b{flex-wrap:wrap}.news-o{order:-1;flex:1 0 100%;justify-content:center}}
 @media(max-width:1000px){.menu .bloc i{display:none}.menu .petits .bloc b,.menu .bloc b{font-size:20px;left:14px}}
 @media(max-width:820px){dialog.menu{height:100dvh;border-radius:0}.menu .blocs{flex:1;min-height:0;grid-template-columns:1fr;grid-auto-rows:1fr;gap:0;padding:12px 0 0}.menu .bloc{height:auto;min-height:0;border-radius:0}.menu .bloc:focus-visible{border-radius:0;outline-offset:-8px;outline-color:var(--t)}.menu .bloc b{left:20px;bottom:18px;white-space:nowrap;font-size:clamp(21px,6.2vw,34px)}
-.menu-b{padding:12px;justify-content:space-between;gap:8px}.menu-b>div{flex-direction:column;align-items:flex-start;gap:7px}.menu-b>div>span{font-size:12px;padding-left:4px}.seg>*{padding:10px 11px;font-size:13px}}
+.menu-b{flex-direction:column;align-items:stretch;padding:14px 12px 10px;gap:4px}.news-o{flex:none}.menu-s{justify-content:center}}
+@media(max-width:480px){.news-o{gap:12px;padding-right:12px}.news-i{width:96px}.news-i svg{width:214px;left:-14px;right:auto}.news-l b{font-size:17px}.news-l span{font-size:13px}.news-s{padding:10px 13px;font-size:13px}.news-b{padding:20px 10px 12px}.news-b>:is(h2,p){margin-inline:8px}}@media(max-width:340px){.news-s{display:none}}
 @media(max-width:600px){.menu-o,.menu-x{height:40px;padding:0 14px;font-size:14px;gap:8px}}
 @media(prefers-reduced-motion:reduce){dialog.menu,dialog.menu::backdrop{transition:none}}
 @media(max-height:560px) and (min-width:560px){dialog.news{width:660px}.news-c{display:grid;grid-template-columns:200px 1fr}.news-v>svg{position:absolute;inset:0;height:100%}.news-b{padding:26px 26px 24px;align-self:center}.news-b h2{padding-right:40px;font-size:24px}
-dialog.menu{height:100dvh;border-radius:0}.menu .blocs{flex:1;min-height:0;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:8px;padding:12px 16px 0}.menu .bloc{height:auto;min-height:0;border-radius:12px}.menu .bloc>svg{left:0;right:auto;width:100%;top:8px;height:calc(100% - 50px)}.menu .bloc b{left:12px;bottom:12px;font-size:clamp(16px,2.3vw,20px)}
-.menu-b{flex-wrap:nowrap;gap:12px;padding:8px 16px}.menu-b>div>span{display:none}.news-o{order:0;flex:0 1 auto;margin:0 auto}}
+dialog.menu{height:100dvh;border-radius:0}.menu .blocs{flex:1;min-height:0;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:8px;padding:12px 16px 0}.menu .bloc{height:auto;min-height:0;border-radius:12px}.menu .bloc>svg{left:0;right:auto;width:100%;top:8px;height:calc(100% - 50px)}.menu .bloc b{left:12px;bottom:12px;font-size:clamp(16px,2.3vw,20px)}
+.menu-b{flex-direction:row;align-items:center;gap:16px;padding:8px 16px}.news-o{flex:1;height:52px}.news-l span{display:none}}
 '''
 FAVICON = '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
 def hreflang(chemin):
     b = 'https://etattentaculaire.lhumain.info/'
     return f'<link rel="alternate" hreflang="fr" href="{b}{chemin}"><link rel="alternate" hreflang="en" href="{b}en/{chemin}">'
-ICONE_LETTRE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>'
 # Fenêtre d'inscription : même texte et même lien que sur Europae Filius
 NEWS = ('<dialog class="news" id="news" aria-labelledby="news-t"><div class="news-c"><div class="news-v">' + entrees.LETTRE + '</div><button type="button" class="news-x" aria-label="Fermer">'
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'
-        '<div class="news-b"><h2 id="news-t">Recevez L’humain par e-mail</h2><p>Ce site est proposé par L’humain, journal indépendant 100 % numérique. L’inscription est gratuite.</p>' + inscription.FORM + '</div></div></dialog>')
+        '<div class="news-b"><h2 id="news-t">Recevez L’humain par e-mail</h2><p>Ce site est proposé par L’humain, journal libéral indépendant. L’inscription est gratuite.</p>' + inscription.FORM + '</div></div></dialog>')
 def bouton_menu():
     return ('<button type="button" class="menu-o" id="menu-o" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">'
             '<path d="M3 9q3-3.5 6 0t6 0 6 0"/><path d="M3 16q3-3.5 6 0t6 0 6 0"/></svg><span>Menu</span></button>')
 def langues(fr, en, actif):
     """Liens de langue. Réécrits par anglais.py dans la version anglaise."""
     cur = ' aria-current="true"'
-    return (f'<nav class="seg" aria-labelledby="menu-l"><a href="{fr}" lang="fr" hreflang="fr" data-lg="fr"{cur if actif == "fr" else ""}>Français</a>'
+    return (f'<nav class="seg" aria-label="Langue"><a href="{fr}" lang="fr" hreflang="fr" data-lg="fr"{cur if actif == "fr" else ""}>Français</a>'
             f'<a href="{en}" lang="en" hreflang="en" data-lg="en"{cur if actif == "en" else ""}>English</a></nav>')
+def reglages(prefixe, chemin):
+    """Apparence et langue : dans le pied de page, jamais dans le menu."""
+    return ('<div class="regl"><div class="seg" role="group" aria-label="Apparence"><button type="button" data-th="clair">Clair</button><button type="button" data-th="sombre">Sombre</button><button type="button" data-th="systeme">Système</button></div>'
+            + langues((prefixe or './') + chemin, prefixe + 'en/' + chemin, 'fr') + '</div>')
+def mini(prefixe, chemin):
+    """Pied de page réduit à une ligne, pour les organigrammes en plein écran."""
+    return f'<footer class="mini">{reglages(prefixe, chemin)}</footer>'
 def menu(prefixe, chemin):
-    actif = chemin.split('/')[0]
+    actif = chemin.split('/')[0]; ici = lambda k: ' aria-current="page"' if k == actif else ''
     return (f'<dialog class="menu" id="menu" aria-label="Menu"><div class="barre-l">{bloc(prefixe)}'
             '<button type="button" class="menu-x" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Fermer</button></div>'
             f'<nav class="blocs petits" aria-label="Sections du site">{entrees.blocs(prefixe, actif, entrees.NOMS, "page" if chemin == actif + "/" else "true")}</nav>'
-            '<div class="menu-b"><div><span id="menu-a">Apparence</span><div class="seg" role="group" aria-labelledby="menu-a"><button type="button" data-th="clair">Clair</button><button type="button" data-th="sombre">Sombre</button><button type="button" data-th="systeme">Système</button></div></div>'
-            f'<button type="button" class="news-o" aria-haspopup="dialog">{ICONE_LETTRE}<span>Newsletter de L’humain</span></button>'
-            f'<div><span id="menu-l">Langue</span>{langues((prefixe or "./") + chemin, prefixe + "en/" + chemin, "fr")}</div></div></dialog>' + NEWS + partage.fenetre(chemin))
-CSS = CSS + entrees.CSS + MENU_CSS + BARRE_CSS + partage.CSS + inscription.CSS + '.news-b .ns p{margin:8px 0 0;font-size:12.5px}@media(max-width:480px){.news-b{padding:20px 10px 16px}.news-b>:is(h2,p){margin-inline:8px}}'
+            f'<div class="menu-b"><button type="button" class="news-o" data-news aria-haspopup="dialog"><span class="news-i">{entrees.LETTRE}</span><span class="news-l"><b>Newsletter de L’humain</b><span>Gratuite, par e-mail</span></span><span class="news-s">S’inscrire</span></button>'
+            f'<nav class="menu-s" aria-label="À propos du site"><a href="{prefixe}sources/"{ici("sources")}>Sources</a><a href="{prefixe}a-propos/"{ici("a-propos")}>À propos</a></nav></div></dialog>' + NEWS + partage.fenetre(chemin))
+CSS = CSS + entrees.CSS + MENU_CSS + BARRE_CSS + partage.CSS + inscription.CSS

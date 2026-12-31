@@ -51,6 +51,7 @@ def run(propre):
     s = s.replace('og:description" content="Organigramme interactif de l’État français en forme de pieuvre."', 'og:description" content="Organigramme interactif des médias d’État, supranationaux et subventionnés."')
     s = s.replace('og:url" content="https://etattentaculaire.lhumain.info/taille/">', 'og:url" content="https://etattentaculaire.lhumain.info/medias/pieuvre/">')
     for old, new in ((marque.barre('../', 'taille/'), marque.barre('../../', 'medias/pieuvre/')),
+                     (marque.mini('../', 'taille/'), marque.mini('../../', 'medias/pieuvre/')),
                      (marque.menu('../', 'taille/'), marque.menu('../../', 'medias/pieuvre/'))):
         assert old in s, 'barre introuvable'
         s = s.replace(old, new)
@@ -70,7 +71,7 @@ def run(propre):
     css = '<style id="flt-css">' + pm.FB_CSS + '''
 #fam{position:fixed;left:50%;transform:translateX(-50%);top:106px;z-index:20;display:flex;gap:10px}.bas #fam{top:74px}@media(max-width:999px){#fam{display:none}}@media(min-width:1000px){html[data-theme] #outils #bf{display:none!important}}
 
-#flt{position:fixed;right:22px;bottom:70px;width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 190px);overflow:auto;z-index:60;background:var(--carte);color:var(--ink);border:1px solid var(--ligne);border-radius:16px;padding:14px 16px 16px;box-shadow:0 18px 50px rgba(0,0,0,.28);font:14px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif}
+#flt{position:fixed;right:22px;bottom:calc(66px + var(--mini));width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 190px);overflow:auto;z-index:60;background:var(--carte);color:var(--ink);border:1px solid var(--ligne);border-radius:16px;padding:14px 16px 16px;box-shadow:0 18px 50px rgba(0,0,0,.28);font:14px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif}
 #flt[hidden]{display:none}
 #flt .fh{display:flex;justify-content:space-between;align-items:center;font-size:16px}
 #flt .fx{border:0;background:var(--soft);color:var(--ink);width:30px;height:30px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
@@ -89,7 +90,7 @@ def run(propre):
 html[data-theme] #outils #bf{display:inline-flex;align-items:center;width:auto;height:42px;padding:0 16px;font-size:15px;font-weight:700;color:var(--ink);background:none;border:0;border-right:1px solid var(--ligne);border-radius:0;margin:0}
 html[data-theme] #outils #bf:hover{color:var(--ink)}
 #bf i{font-style:normal;margin-left:6px;background:var(--cor);color:#fff;border-radius:999px;padding:1px 7px;font-size:11px}
-@media(max-width:759px){#flt{right:12px;left:12px;width:auto;bottom:112px;max-height:calc(100vh - 260px)}}
+@media(max-width:759px){#flt{right:12px;left:12px;width:auto;bottom:calc(108px + var(--mini));max-height:calc(100vh - 260px)}}
 </style>'''
     js = '''
 /* Filtres : chaque nœud garde la liste complète de ses enfants (cc), c ne contient que les visibles */
@@ -116,7 +117,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!flt.hidden)flt.hid
     s = s[:k] + js + s[k:]
     fin = s.index('requestAnimationFrame(boucle);', k) + 30
     s = s[:fin] + INIT + s[fin:]
-    s = s.replace('+14),b:78', '+(innerWidth>=1000?74:14)),b:78')
+    s = s.replace('+14),b:74', '+(innerWidth>=1000?74:14)),b:74')
     s = s.replace('<div id="outils"><button id="tout">', '<div id="outils"><button id="bf">Filtres</button><button id="tout">', 1)
     s = s.replace('</head>', css + '</head>', 1)
     s = s.replace('<div id="outils">', fam + panneau + '<div id="outils">', 1)

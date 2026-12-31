@@ -12,6 +12,7 @@ CSS_LOCAL = '''
 html[data-theme] .n.p i,html[data-theme] #outils button:hover{background:var(--soft)}
 html[data-theme] #fil,html[data-theme] #outils{background:var(--carte)}
 html[data-theme] .n.o{color:var(--fond)}html[data-theme] .n.o span{color:var(--fond);opacity:.8}html[data-theme] .n.o i{background:var(--soft);color:var(--ink)}
+@media(min-width:760px){#fil,#outils{bottom:calc(14px + var(--mini))}}@media(max-width:759px){#fil{bottom:calc(62px + var(--mini))}#outils{bottom:calc(10px + var(--mini))}}
 html[data-theme] #fil button+button::before{color:var(--note)}
 '''
 h = re.sub(r'<meta (?:property="og:image|name="twitter:)[^>]*>', '', h)
@@ -20,8 +21,9 @@ h = re.sub(r'<style id="marque-css">.*?</style>', '', h, flags=re.S)
 h = re.sub(r'<link rel="alternate"[^>]*>', '', h)
 h = h.replace('</head>', marque.partage.meta('taille/')+marque.hreflang('taille/')+css+'</head>', 1)
 
-# 1. Barre du haut : marque + bouton Menu + vague
-h = re.sub(r'<header[^>]*>.*?</header>', lambda m: marque.barre('../', 'taille/'), h, count=1, flags=re.S)
+# 1. Barre du haut : marque + bouton Menu + vague ; en bas, une ligne avec apparence et langue
+h = re.sub(r'<footer class="mini">.*?</footer>', '', h, flags=re.S)
+h = re.sub(r'<header[^>]*>.*?</header>', lambda m: marque.barre('../', 'taille/') + marque.mini('../', 'taille/'), h, count=1, flags=re.S)
 
 # 2. Sources : ni bouton ni fenêtre ici, la liste est dans le pied de page de Coût (const SOURCES reste la donnée d'origine)
 h = re.sub(r'<dialog id="src">.*?</dialog>', '', h, flags=re.S)
@@ -35,7 +37,7 @@ h = re.sub(r'<button type="button" class="theme-btn"[^>]*id="th".*?</button>', '
 h = re.sub(r'<script id="theme-head">.*?</script>', '', h, flags=re.S)
 h = h.replace('<head>', '<head>'+marque.HEAD_JS.replace('<script>','<script id="theme-head">',1), 1)
 h = h.replace('<html lang="fr">','<html lang="fr" data-theme="clair">',1)
-h = re.sub(r'<script>\(function\(\)\{var H=\{380:366.*?</script>', '', h, flags=re.S)
+h = re.sub(r'<script>\(function\(\)\{var H=\{380:36.*?</script>', '', h, flags=re.S)
 for ident in ('toggle','splash','srcx','part-js','insc'):
     h = re.sub(r'<script id="%s">.*?</script>' % ident, '', h, flags=re.S)
 h = re.sub(r'<dialog class="(?:menu|news|part)".*?</dialog>', '', h, flags=re.S)
@@ -43,6 +45,6 @@ h = h.replace('</body>', marque.menu('../','taille/')+marque.TOGGLE_JS.replace('
 
 # 4. Le dessin laisse la place exacte de la barre du haut
 H = "(document.querySelector('header').offsetHeight+14)"
-h = re.sub(r'\{h:(?:\d+|\(document[^}]*?\+14\)),b:124,l:14\}:\{h:(?:\d+|\(document[^}]*?\+14\)),b:78,l:30\}',
-           '{h:%s,b:124,l:14}:{h:%s,b:78,l:30}' % (H, H), h)
+B = "document.querySelector('.mini').offsetHeight"
+h, n = re.subn(r'const marge=\(\)=>.*', lambda m: 'const marge=()=>etroit?{h:%s,b:120+%s,l:14}:{h:%s,b:74+%s,l:30};' % (H, B, H, B), h); assert n == 1
 P.write_text(h, encoding='utf8')

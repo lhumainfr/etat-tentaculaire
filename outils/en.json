@@ -995,7 +995,7 @@
 "Newsletter de L’humain": "L’humain newsletter",
 "Recevez L’humain par e-mail": "Get L’humain by email",
 "Ce site est proposé par L’humain, journal indépendant # % numérique. Inscrivez-vous pour recevoir les prochains articles.": "This site is published by L’humain, a #% digital independent journal. Subscribe to receive the next articles (in French).",
-"S’inscrire": "Subscribe",
+"S’inscrire": "Sign up",
 "Sources": "",
 "Sources · État tentaculaire": "",
 "Toutes les sources du site : ce que chacune contient et à quoi elle sert.": "All the site’s sources: what each one contains and what it is used for.",
@@ -1328,5 +1328,15 @@
 "Médias d’État. Audiovisuel public français, médias supranationaux, médias subventionnés.": "State media. French public broadcasting, supranational media, subsidised media.",
 "Audiovisuel public français, médias supranationaux, médias subventionnés.": "French public broadcasting, supranational media, subsidised media.",
 "Coût de l’État : # € de dépenses publiques par habitant et par jour en #": "Cost of the State: €# of public spending per person per day in France in #",
-"de dépenses publiques par habitant et par jour en #": "of public spending per person per day in France in #"
+"de dépenses publiques par habitant et par jour en #": "of public spending per person per day in France in #",
+"Journal libéral indépendant.": "Independent classical liberal journal (in French).",
+"En vous abonnant, vous acceptez les conditions": "By subscribing, you accept the terms",
+"Conditions d’utilisation de Substack": "Substack’s terms of use",
+"politique de confidentialité": "privacy policy",
+"avis de collecte d’informations": "notice of information collection",
+"Gratuite, par e-mail": "Free, by e-mail (in French)",
+"À propos du site": "About the site",
+"Ce site est proposé par L’humain, journal libéral indépendant. L’inscription est gratuite.": "This site is published by L’humain, an independent classical liberal journal (in French). Signing up is free.",
+"Non. Il ne mesure pas l’audience, et vos choix d’apparence, de langue et d’affichage restent dans votre navigateur. Seul le formulaire de la newsletter, chargé quand vous ouvrez la fenêtre d’inscription, vient de Substack, qui dépose ses propres cookies.": "No. It does not measure its audience, and your appearance, language and display choices stay in your browser. Only the newsletter form, loaded when you open the sign-up window, comes from Substack, which sets its own cookies.",
+"et": "and"
 }

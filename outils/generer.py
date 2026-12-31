@@ -34,7 +34,7 @@ footer{margin-top:44px;font:13px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;co
 
 
 HOME_CSS = """
-footer.pied{--pf:#2f2823;--ink:#fff6ea;--gris:#e3d8cb;--note:#b9ab9d;--ligne:#5d5047;--ligne2:#483d35;--carte:#3b322c;--acc:#f19a78;position:relative;margin-top:150px;padding:44px 18px 26px;background:var(--pf);font:14px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--note)}
+footer.pied{--pf:#2f2823;--ink:#fff6ea;--gris:#e3d8cb;--note:#b9ab9d;--ligne:#5d5047;--ligne2:#483d35;--carte:#3b322c;--acc:#f19a78;--soft:#241d18;position:relative;margin-top:150px;padding:44px 18px 26px;background:var(--pf);font:14px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--note)}
 html[data-theme=sombre] footer.pied{--pf:#33291f;--ligne:#65574a;--ligne2:#4d4136;--carte:#42362b}
 .pied-i{position:relative;max-width:1004px;margin:0 auto}
 footer.pied :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
@@ -49,7 +49,7 @@ footer.pied :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .pied-ef b{display:block;font:700 18px/1.25 "Source Serif 4",Georgia,serif}.pied-ef span span{display:block;margin-top:3px;font-size:14px;color:var(--note)}
 .pied-ef i{margin-left:auto;color:var(--note);flex-shrink:0}.pied-ef i svg{display:block;width:20px;height:20px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 @media(hover:hover){.pied-ef:hover{background:var(--ligne2)}.pied-ef:hover i{color:var(--acc)}.pied-ef:hover i svg{transform:translateX(3px)}}
-.pied-b{margin:34px 0 0;font-size:13px}
+.pied-b{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px;margin:34px 0 0;padding-top:22px;border-top:1px solid var(--ligne)}.pied .pied-b p{flex:1 1 260px;margin:0;max-width:36em;font-size:13px;color:var(--note)}
 @media(max-width:820px){.pied-a,.pied-j{grid-template-columns:1fr;gap:26px}.pied-j{margin-top:28px;padding-top:28px}}
 """
 CSS += HOME_CSS + inscription.PIED_CSS + pieuvre_pied.CSS + sources.CSS + accueil.CSS + medias.CSS + apropos.CSS
@@ -65,14 +65,14 @@ def sources_taille():
 
 LH = (R/'outils/lhumain.svg').read_text(encoding='utf8').strip().replace('<svg ', '<svg aria-hidden="true" ', 1)
 EF = (R/'outils/europae.svg').read_text(encoding='utf8').strip().replace('<svg ', '<svg aria-hidden="true" ', 1)
-def pied(p):
+def pied(p, canon):
     maj = datefr(CO['sources']['collecte']) if 'CO' in globals() else ''
     return f'''<footer class="pied">{pieuvre_pied.HTML}<div class="pied-i">{inscription.ENCART}
 <div class="pied-a"><div><a class="pied-t" href="{p or './'}">État tentaculaire</a><p>Combien coûte l’État ? Sa taille, ses médias et son coût, à partir de données publiques.</p></div>
 <nav class="pied-n" aria-label="Pages du site"><a href="{p or './'}">Accueil</a><a href="{p}sources/" id="sources">Sources</a><a href="{p}taille/">Taille de l’État</a><a href="{p}a-propos/">À propos</a><a href="{p}medias/">Médias d’État</a><a href="{p}a-propos/#faq">Questions fréquentes</a><a href="{p}cout/">Coût de l’État</a><a href="{p}a-propos/#mentions">Mentions légales</a></nav></div>
-<div class="pied-j"><div><span class="pied-de">Un projet de</span><a class="pied-lh" href="https://www.lhumain.info" target="_blank" rel="noopener" aria-label="L’humain">{LH}</a><p>Journal indépendant, numérique.</p><div class="pied-r"><span class="journal-socials">{marque.SOCIALS}</span><a href="https://www.lhumain.info" target="_blank" rel="noopener">www.lhumain.info</a></div></div>
+<div class="pied-j"><div><span class="pied-de">Un projet de</span><a class="pied-lh" href="https://www.lhumain.info" target="_blank" rel="noopener" aria-label="L’humain">{LH}</a><p>Journal libéral indépendant.</p><div class="pied-r"><span class="journal-socials">{marque.SOCIALS}</span><a href="https://www.lhumain.info" target="_blank" rel="noopener">www.lhumain.info</a></div></div>
 <a class="pied-ef" href="https://europaefilius.lhumain.info/" target="_blank" rel="noopener">{EF}<span><b>Consulter le projet Europae Filius</b><span>Atlas de la civilisation européenne</span></span>{entrees.FLECHE}</a></div>
-<div class="pied-b">Projet en construction : les données sont corrigées au fur et à mesure.{f" Dernière collecte : {maj}." if maj else ""}</div></div></footer>'''
+<div class="pied-b"><p>Projet en construction : les données sont corrigées au fur et à mesure.{f" Dernière collecte : {maj}." if maj else ""}</p>{marque.reglages(p, canon)}</div></div></footer>'''
 
 def page(titre, desc, corps, prefixe, canon):
     return f"""<!DOCTYPE html>
@@ -88,7 +88,7 @@ def page(titre, desc, corps, prefixe, canon):
 <main>
 {corps}
 {entrees.suite(prefixe, canon.strip('/')) if canon else ''}</main>
-{pied(prefixe)}{marque.menu(prefixe, canon)}{accordeon.JS}{pieuvre_pied.JS}{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
+{pied(prefixe, canon)}{marque.menu(prefixe, canon)}{accordeon.JS}{pieuvre_pied.JS}{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
 
 def src(k):
     t,u = SRC[k]; return f'<a href="{e(u)}" rel="noopener">{e(t)}</a>'
