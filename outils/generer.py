@@ -3,7 +3,7 @@
 Usage : python3 outils/generer.py  (depuis la racine du dépôt). La page taille/ est écrite à la main."""
 import json, html, pathlib, sys, re
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import marque, tableau, graphes, entrees, sources, accueil, medias, apropos, europe
+import marque, tableau, graphes, entrees, sources, accueil, medias, apropos, europe, pieuvre_pied
 R = pathlib.Path(__file__).resolve().parent.parent
 D = json.load(open(R/'data/argent.json', encoding='utf8'))
 e = html.escape
@@ -36,9 +36,7 @@ footer{margin-top:44px;font:13px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;co
 HOME_CSS = """
 footer.pied{--pf:#2f2823;--ink:#fff6ea;--gris:#e3d8cb;--note:#b9ab9d;--ligne:#5d5047;--ligne2:#483d35;--carte:#3b322c;--acc:#f19a78;position:relative;margin-top:150px;padding:44px 18px 26px;background:var(--pf);font:14px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--note)}
 html[data-theme=sombre] footer.pied{--pf:#33291f;--ligne:#65574a;--ligne2:#4d4136;--carte:#42362b}
-footer.pied::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:22px;background:var(--pf);-webkit-mask:var(--vg) repeat-x center bottom/88px 22px;mask:var(--vg) repeat-x center bottom/88px 22px;--vg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 22' preserveAspectRatio='none'%3E%3Cpath d='M0 22V11Q22-7 44 11T88 11V22Z'/%3E%3C/svg%3E")}
 .pied-i{position:relative;max-width:1004px;margin:0 auto}
-.pied-o{position:absolute;right:10px;bottom:calc(100% + 34px);width:104px;height:114px;z-index:-1;overflow:hidden}.pied-o svg{display:block;width:104px;height:auto}
 footer.pied :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .pied-a,.pied-j{display:grid;grid-template-columns:1fr 1fr;gap:30px 64px}
 .pied-t{color:var(--ink);font:700 25px/1.1 "Source Serif 4",Georgia,serif;text-decoration:none}.pied-t:hover{color:var(--acc)}
@@ -54,7 +52,7 @@ footer.pied :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .pied-b{margin:34px 0 0;font-size:13px}
 @media(max-width:820px){.pied-a,.pied-j{grid-template-columns:1fr;gap:26px}.pied-j{margin-top:28px;padding-top:28px}}
 """
-CSS += HOME_CSS + sources.CSS + accueil.CSS + medias.CSS + apropos.CSS
+CSS += HOME_CSS + pieuvre_pied.CSS + sources.CSS + accueil.CSS + medias.CSS + apropos.CSS
 def sources_de(corps):
     vus = {}
     for u, t in re.findall(r'<a href="(https?://[^"]+)" rel="noopener">(.*?)</a>', corps):
@@ -69,7 +67,7 @@ LH = (R/'outils/lhumain.svg').read_text(encoding='utf8').strip().replace('<svg '
 EF = (R/'outils/europae.svg').read_text(encoding='utf8').strip().replace('<svg ', '<svg aria-hidden="true" ', 1)
 def pied(p):
     maj = datefr(CO['sources']['collecte']) if 'CO' in globals() else ''
-    return f'''<footer class="pied"><div class="pied-i"><div class="pied-o" aria-hidden="true">{entrees.TETE}</div>
+    return f'''<footer class="pied">{pieuvre_pied.HTML}<div class="pied-i">
 <div class="pied-a"><div><a class="pied-t" href="{p or './'}">État tentaculaire</a><p>Combien coûte l’État ? Sa taille, ses médias et son coût, à partir de données publiques.</p></div>
 <nav class="pied-n" aria-label="Pages du site"><a href="{p or './'}">Accueil</a><a href="{p}sources/" id="sources">Sources</a><a href="{p}taille/">Taille de l’État</a><a href="{p}a-propos/">À propos</a><a href="{p}medias/">Médias d’État</a><a href="{p}a-propos/#faq">Questions fréquentes</a><a href="{p}cout/">Coût de l’État</a></nav></div>
 <div class="pied-j"><div><a class="pied-lh" href="https://www.lhumain.info" target="_blank" rel="noopener" aria-label="L’humain">{LH}</a><p>Journal indépendant, numérique.</p><div class="pied-r"><span class="journal-socials">{marque.SOCIALS}</span><a href="https://www.lhumain.info" target="_blank" rel="noopener">www.lhumain.info</a></div></div>
@@ -90,7 +88,7 @@ def page(titre, desc, corps, prefixe, canon):
 <main>
 {corps}
 {entrees.suite(prefixe, canon.strip('/')) if canon else ''}</main>
-{pied(prefixe)}{marque.menu(prefixe, canon)}{accordeon.JS}{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
+{pied(prefixe)}{marque.menu(prefixe, canon)}{accordeon.JS}{pieuvre_pied.JS}{marque.SPLASH}{marque.TOGGLE_JS}</body></html>"""
 
 def src(k):
     t,u = SRC[k]; return f'<a href="{e(u)}" rel="noopener">{e(t)}</a>'
