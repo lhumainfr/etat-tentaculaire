@@ -13,7 +13,19 @@ CSS = """
 .acc .ab{padding:2px 18px 18px;border-top:1px solid var(--ligne2)}
 .acc .ab>h2:first-child,.acc .ab>h3:first-child{margin-top:16px}
 .acc .acc{margin:12px 0;background:var(--fond)}.acc .acc .at{font-size:16px}
-.accbar{display:flex;gap:8px;margin:6px 0 0}.accbar button{font:600 13px Roboto,"Helvetica Neue",Arial,sans-serif;border:1px solid var(--ligne);background:var(--carte);color:var(--gris);border-radius:999px;padding:7px 13px;cursor:pointer}
+._ch span.tip{display:inline}
+._ch{margin:26px 0 18px}
+._ch+.avert{margin:0 0 26px}
+.sauts{margin:0 0 10px}
+.accbar{display:flex;gap:8px;margin:0 0 22px}
+.acc+.acc{margin-top:12px}
+.acc .ab>.gr:first-child{margin-top:16px}
+.acc .ab>p.i{margin:14px 0 12px}
+.acc .ab>.tbl,.acc .ab>.gr+.tbl{margin-top:6px}
+.acc .ab>h3{margin:26px 0 8px;font-size:18px}
+.acc .ab>.avert{margin:16px 0 4px}
+.acc .acc .ab>p.i:first-child{margin-top:14px}
+.acc .ab>.acc{margin:18px 0 4px}.accbar button{font:600 13px Roboto,"Helvetica Neue",Arial,sans-serif;border:1px solid var(--ligne);background:var(--carte);color:var(--gris);border-radius:999px;padding:7px 13px;cursor:pointer}
 .accbar button:hover{border-color:var(--cor);color:var(--acc)}
 .tip{cursor:help;white-space:normal}
 .tip .ti{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:6px;border:1.5px solid var(--note);border-radius:50%;color:var(--note);font:700 10px/1 Georgia,serif;font-style:italic;vertical-align:1px;transition:.15s}
