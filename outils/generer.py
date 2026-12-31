@@ -3,13 +3,13 @@
 Usage : python3 outils/generer.py  (depuis la racine du dépôt). La page taille/ est écrite à la main."""
 import json, html, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import marque, tableau
+import marque, tableau, graphes
 R = pathlib.Path(__file__).resolve().parent.parent
 D = json.load(open(R/'data/argent.json', encoding='utf8'))
 e = html.escape
 SRC = D['sources']
 
-CSS = marque.VARS + marque.CSS + marque.themed(tableau.CSS) + marque.themed("""*{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:#222;font:17px/1.5 "Source Serif 4",Georgia,serif}
+CSS = marque.VARS + marque.CSS + marque.themed(tableau.CSS) + marque.themed(graphes.CSS) + marque.themed("""*{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:#222;font:17px/1.5 "Source Serif 4",Georgia,serif}
 a{color:#a8431f}main{max-width:860px;margin:0 auto;padding:0 18px 64px}
 .top{display:flex;gap:14px;align-items:center;padding:16px 0 12px}
 h1{font-size:38px;line-height:1.15;margin:44px 0 8px}h2{font-size:22px;margin:40px 0 4px}p.i{color:#545454;margin:4px 0 14px}
@@ -117,10 +117,12 @@ def propre(t):
            'Le Progrès - les Depeches - la Tribune':'Le Progrès - Les Dépêches - La Tribune'}
     return e(FIX.get(r, r))
 arg.append(f'<h2 id="presse">Aides à la presse</h2><p class="i">Aides individuelles versées aux titres de presse par le ministère de la Culture, {e(sp["couverture"])}. Ce fichier recense les aides budgétaires individuelles : il n’inclut pas l’audiovisuel public ni les avantages fiscaux (taux réduit de TVA, par exemple). Source : {lien(sp["url"], sp["titre"])}, collecte du {datefr(sp["collecte"])}.</p>')
+arg.append(graphes.colonnes([(l['annee'][2:] and "’"+l['annee'][2:], l['euros'], fr(l['euros']/1e6,0), 'h' if l['annee']=='2023' else '') for l in PR['par_annee']], 'Aides à la presse par année, en millions d’euros'))
 arg.append(tableau.tableau([tableau.col('an','Année'), tableau.col('m','Total des aides','num'), tableau.col('n','Bénéficiaires','num')],
     [{'an': e(l['annee']), 'm': meur(l['euros']), 'n': str(l['beneficiaires'])} for l in PR['par_annee']]))
 arg.append('<p class="i">La somme double en 2023 (194 M€ contre 93 M€ en 2022) et le nombre de bénéficiaires passe de 446 à 809 : le fichier ne l’explique pas, la notice du ministère doit être consultée avant d’interpréter cette hausse. En 2023 s’ajoute une aide exceptionnelle papier de 29,4 M€.</p>')
 arg.append('<h3 style="margin:28px 0 4px">Les titres les plus aidés en 2023</h3>')
+arg.append(graphes.barres([(propre(l['titre']), l['euros'], meur(l['euros'])) for l in PR['top_2023'][:10]]))
 arg.append(tableau.tableau([tableau.col('t','Titre'), tableau.col('m','Aides 2023','num')],
     [{'t': propre(l['titre']), 'm': meur(l['euros'])} for l in PR['top_2023']]))
 arg.append('<h3 style="margin:28px 0 4px">Cumul 2015 à 2023</h3>')
@@ -141,11 +143,14 @@ def evol(a, b):
     if not a: return '—'
     p = (b - a) / a * 100
     return ('+' if p > 0 else '') + fr(p, 1) + ' %'
+_reste = OPS['total_lfi_2026'] - sum(l['lfi_2026'] for l in OPS['top'])
+arg.append(graphes.treemap([(l['operateur'].split(' - ')[0], l['lfi_2026'], mdeur(l['lfi_2026']) if l['lfi_2026']>=1e9 else meur2(l['lfi_2026'])) for l in OPS['top']] + [('Autres opérateurs', _reste, mdeur(_reste))], 'Subventions votées pour 2026 : surface proportionnelle au montant', 0.62))
 arg.append(tableau.tableau([tableau.col('o','Opérateur'), tableau.col('a','Voté 2026','num'), tableau.col('b','Prévu 2027','num'), tableau.col('v','Évolution','meta')],
     [{'o': e(l['operateur']), 'a': meur2(l['lfi_2026']), 'b': meur2(l['plf_2027']), 'v': evol(l['lfi_2026'], l['plf_2027'])} for l in OPS['top']]))
 arg.append('<p class="i">Quinze premiers opérateurs sur ' + str(OPS['nb_operateurs']) + '. Les universités représentent à elles seules la première ligne : une subvention à un opérateur n’est pas forcément un « cadeau », c’est souvent le budget de fonctionnement d’un service public.</p>')
 arg.append(f'<h2 id="associations">Subventions aux associations</h2><p class="i">L’annexe jaune du budget recense les sommes versées par l’État aux associations : {mdeur(ASS["total"])} sur {fr(ASS["lignes"],0)} lignes, dans les données 2023 publiées avec le projet de loi de finances pour 2025 (la plus récente disponible en données ouvertes). Source : {lien(sa["url"], sa["titre"])}, collecte du {datefr(sa["collecte"])}.</p>')
 arg.append('<h3 style="margin:22px 0 4px">Par programme budgétaire</h3>')
+arg.append(graphes.barres([(l['libelle'] or ('Programme ' + l['programme']), l['euros'], mdeur(l['euros']), 'Programme ' + l['programme']) for l in ASS['par_programme'][:10]]))
 arg.append(tableau.tableau([tableau.col('p','Programme'), tableau.col('m','Montant','num'), tableau.col('n','Lignes','meta')],
     [{'p': e(l['libelle'] or ('Programme ' + l['programme'])), 'note': 'Programme ' + l['programme'], 'm': mdeur(l['euros']), 'n': fr(l['lignes'],0) + ' lignes'} for l in ASS['par_programme'][:10]]))
 arg.append('<h3 style="margin:28px 0 4px">Les plus gros bénéficiaires</h3>')
@@ -174,8 +179,10 @@ cout = [f'<h1>Coût de l’État</h1><p class="i">Ce que coûtent les administra
  f'<h2>Où va l’argent, par fonction ({e(af)})</h2><p class="i">Classification internationale des fonctions des administrations publiques (COFOG). Les administrations publiques réunissent l’État, les collectivités et la Sécurité sociale : « Protection sociale » (retraites, famille, chômage) et « Santé » pèsent donc le plus. Source : {lien(cs["cofog"], "Eurostat, gov_10a_exp")}.</p>',
  tableau.tableau([tableau.col('f','Fonction'), tableau.col('m','Montant','num'), tableau.col('p','Part du total','meta'), tableau.col('h','Par habitant','meta')],
    [{'f': e(f['nom']), 'm': fr(f['meur']/1000,1)+' Md€', 'p': fr(f['meur']/tf*100,1)+' %', 'h': fr(f['meur']*1e6/hab,0)+' €'} for f in fonc_rows]),
+ graphes.empile([(f['nom'], f['meur'], fr(f['meur']*1e6/hab/365,1)+' € par jour · '+fr(f['meur']/tf*100,1)+' %') for f in fonc_rows], 'Les '+fr(tf*1e6/hab/365,0)+' € dépensés par habitant et par jour, par fonction ('+af+')', tf),
  f'<p class="i">Par habitant : montant {e(af)} divisé par la population {e(CO["annee_population"])}. « Services publics généraux » comprend la charge d’intérêt de la dette publique.</p>',
  f'<h2>Comparaison européenne ({e(CO["comparaison_pib"][0]["annee"])})</h2><p class="i">Dépenses publiques totales en part du PIB. Source : {lien(cs["eurostat"], "Eurostat, gov_10a_main")}.</p>',
+ graphes.barres([(NOMS.get(l['geo'], l['geo']), l['part'], fr(l['part'],1)+' % du PIB', None, 'env' if l['geo']=='EU27_2020' else ('fr' if l['geo']=='FR' else 'i2')) for l in CO['comparaison_pib']], 'Dépenses publiques, en % du PIB'),
  tableau.tableau([tableau.col('p','Pays'), tableau.col('v','Dépenses publiques, % du PIB','num')],
    [{'p': e(NOMS.get(l['geo'], l['geo'])), 'v': fr(l['part'],1)+' %', 'variante': 'env' if l['geo']=='EU27_2020' else None} for l in CO['comparaison_pib']]),
  '<p class="avert">Les dépenses publiques en part du PIB dépendent aussi de ce que chaque pays fait passer par l’État (retraites, santé) plutôt que par le privé : cet écart seul ne dit pas quel pays dépense « mieux ».</p>']
