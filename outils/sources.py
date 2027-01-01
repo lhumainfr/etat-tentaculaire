@@ -13,6 +13,7 @@ GROUPES = [
   ('statistiques/8997691', 'Le compte des administrations publiques en 2025', 'Insee Première n° 2106', 'Le montant de la dette en euros.'),
   ('le-budget-de-letat-en-2025', 'Le budget de l’État en 2025', 'Cour des comptes', 'Le déficit de l’État seul, et le suivi des avantages fiscaux.'),
   ('NEB-2026-Relations-collectivites', 'Relations avec les collectivités territoriales en 2025', 'Cour des comptes', 'Les transferts de l’État aux communes, départements et régions depuis 2021.'),
+  ('r24-808-1-syn', 'Aides publiques aux entreprises', 'Sénat, commission d’enquête', 'Les deux estimations du total des aides en 2023, au sens large et au sens strict.'),
   ('file-download/34655', 'Loi de finances pour 2027', 'Journal officiel', 'Les crédits votés pour chaque programme de l’État, l’audiovisuel public, la presse et les chaînes parlementaires.'),
   ('JORFTEXT000055402447', 'Décret n° 2026-1365 du 30 décembre 2026', 'Journal officiel', 'Le ministre qui dispose de chaque programme du budget général en 2027.'),
   ('file-download/34342', 'Avantages fiscaux', 'Ministères économiques et financiers', 'Annexe au projet de loi de finances pour 2027 : nombre et coût des dépenses fiscales.'),

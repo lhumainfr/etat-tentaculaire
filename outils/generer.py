@@ -52,7 +52,7 @@ footer.pied :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .pied-b{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px;margin:34px 0 0;padding-top:22px;border-top:1px solid var(--ligne)}.pied .pied-b p{flex:1 1 260px;margin:0;max-width:36em;font-size:13px;color:var(--note)}
 @media(max-width:820px){.pied-a,.pied-j{grid-template-columns:1fr;gap:26px}.pied-j{margin-top:28px;padding-top:28px}}
 """
-CSS += HOME_CSS + inscription.PIED_CSS + pieuvre_pied.CSS + sources.CSS + accueil.CSS + medias.CSS + apropos.CSS + liste.CSS
+CSS += HOME_CSS + inscription.PIED_CSS + complements.CSS + pieuvre_pied.CSS + sources.CSS + accueil.CSS + medias.CSS + apropos.CSS + liste.CSS
 def sources_de(corps):
     vus = {}
     for u, t in re.findall(r'<a href="(https?://[^"]+)" rel="noopener">(.*?)</a>', corps):
@@ -110,7 +110,7 @@ home = accueil.corps(_co, json.loads((R/'data/presse.json').read_text(encoding='
 
 # Argent
 arg = ['<h1>Dépenses de l’État</h1><p class="i">Par organisme, en millions d’euros, avec la source et l’année de chaque chiffre. Périmètre actuel : les médias de l’État et les subventions.</p>',
-       '<nav class="sauts" aria-label="Sur cette page"><a href="#medias">Audiovisuel et médias européens</a><a href="#presse">Aides à la presse</a><a href="#operateurs">Subventions aux opérateurs</a><a href="#associations">Subventions aux associations</a><a href="#autres">Autres subventions</a></nav>',
+       '<nav class="sauts" aria-label="Sur cette page"><a href="#medias">Audiovisuel et médias européens</a><a href="#presse">Aides à la presse</a><a href="#operateurs">Subventions aux opérateurs</a><a href="#associations">Subventions aux associations</a></nav>',
        f'<p class="avert">{e(D["avertissement"])}</p>']
 for g in D['groupes']:
     arg.append(f'<h2{" id=medias" if g["id"] == "fr" else ""}>{e(g["titre"])}</h2><p class="i">{e(g["intro"])}</p>')
@@ -196,8 +196,6 @@ arg.append('<h3 style="margin:28px 0 4px">Les plus gros bénéficiaires</h3>')
 arg.append(tableau.tableau([tableau.col('b','Bénéficiaire'), tableau.col('m','Montant','num'), tableau.col('n','Lignes','meta')],
     [{'b': e(l['nom'].title()), 'note': 'Programme ' + l['programme'] + (' : ' + l['libelle_programme'] if l['libelle_programme'] else ''), 'm': meur2(l['euros']), 'n': fr(l['lignes'],0) + (' ligne' if l['lignes']==1 else ' lignes')} for l in ASS['top_beneficiaires']]))
 arg.append('<p class="avert">L’annexe jaune classe sous « associations » tout organisme de statut associatif ou assimilé, y compris des structures qui servent de relais à des politiques publiques (aide juridictionnelle, formation professionnelle, hébergement d’urgence). Un gros montant n’est pas en soi une subvention de fonctionnement : le programme budgétaire indique à quoi sert l’argent. Les noms sont ceux du fichier officiel.</p>')
-arg.append('<h2 id="autres">Autres subventions : à documenter</h2><p class="i">Une famille manque encore, avec les sources publiques repérées :</p>')
-arg.append('<p class="i"><b>Aides aux entreprises.</b> Registre public des aides de minimis (plateforme aides d’État, ministères économiques et financiers, données ouvertes mises à jour fin 2026) et rapports de la Cour des comptes et du Sénat pour les estimations d’ensemble. Aucun total n’est repris tant qu’il n’est pas vérifié ligne par ligne.</p>')
 
 # --- Coût ---
 an = CO['annee']; hab = CO['population']
@@ -300,16 +298,15 @@ a_med = acc('medias', 'Médias de l’État', f'{n_med} lignes : audiovisuel pub
 a_presse = acc('presse', 'Médias subventionnés par le ministère de la Culture', f'{fr(PR["par_annee"][-1]["euros"]/1e6,0)} M€ en {PR["par_annee"][-1]["annee"]}', sans_h2(corps_g(grp[4])))
 a_ue = europe.accordeon()
 a_tot, a_autres, a_fisc = reperes.total_medias(hab), reperes.autres_chiffres(CO), reperes.avantages()
-a_min, a_col = complements.ministres(), complements.collectivites()
+a_min, a_col, a_ent = complements.ministres(), complements.collectivites(), complements.entreprises()
 a_ope = acc('operateurs', 'Subventions aux opérateurs de l’État', f'{mdeur(OPS["total_lfi_2026"])} votés pour 2026', sans_h2(corps_g(grp[5])))
 a_ass = acc('associations', 'Subventions aux associations', f'{mdeur(ASS["total"])} (données 2023)', sans_h2(corps_g(grp[6])))
-a_aut = acc('autres', 'Autres subventions : à documenter', 'entreprises', sans_h2(corps_g(grp[7])))
 
-SAUTS = '<nav class="sauts" aria-label="Sur cette page"><a href="#fonctions">Par fonction</a><a href="#nature">Par nature</a><a href="#secteurs">Qui dépense</a><a href="#ministres">Par ministre</a><a href="#collectivites">Transferts aux collectivités</a><a href="#evolution">Depuis 1995</a><a href="#autres-chiffres">Autres chiffres</a><a href="#avantages-fiscaux">Avantages fiscaux</a><a href="#total-medias">Total des médias</a><a href="#medias">Médias de l’État</a><a href="#presse">Médias subventionnés</a><a href="#europe-medias">Médias et Commission européenne</a><a href="#operateurs">Opérateurs</a><a href="#associations">Associations</a><a href="#autres">À documenter</a></nav>'
+SAUTS = '<nav class="sauts" aria-label="Sur cette page"><a href="#fonctions">Par fonction</a><a href="#nature">Par nature</a><a href="#secteurs">Qui dépense</a><a href="#ministres">Par ministre</a><a href="#collectivites">Transferts aux collectivités</a><a href="#evolution">Depuis 1995</a><a href="#autres-chiffres">Autres chiffres</a><a href="#avantages-fiscaux">Avantages fiscaux</a><a href="#aides-entreprises">Aides aux entreprises</a><a href="#total-medias">Total des médias</a><a href="#medias">Médias de l’État</a><a href="#presse">Médias subventionnés</a><a href="#europe-medias">Médias et Commission européenne</a><a href="#operateurs">Opérateurs</a><a href="#associations">Associations</a></nav>'
 cout_final = [cout[0].replace('Ce sont des dépenses, pas des impôts : la différence est le déficit.', 'Ce sont des dépenses, pas des impôts : la différence est le déficit. Tous les prix du site sont ici, avec la source et l’année de chaque chiffre. Les comptes de '+e(an)+' sont provisoires : l’Insee et Eurostat les réviseront.'),
               _ch, cout[2], SAUTS,
               '<div class="accbar"><button type="button" data-acc="ouvrir">Tout ouvrir</button><button type="button" data-acc="fermer">Tout fermer</button></div>',
-              a_fonc, a_nat, a_sec, a_min, a_col, a_evo, a_autres, a_fisc, a_tot, a_med, a_presse, a_ue, a_ope, a_ass, a_aut]
+              a_fonc, a_nat, a_sec, a_min, a_col, a_evo, a_autres, a_fisc, a_ent, a_tot, a_med, a_presse, a_ue, a_ope, a_ass]
 
 def ecrire(chemin, contenu):
     p = R/chemin; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(contenu, encoding='utf8')

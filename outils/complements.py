@@ -1,16 +1,19 @@
 """Sections de la page Coût tirées de data/complements.json : crédits 2027 par ministre, transferts aux collectivités, aides aux
 entreprises. Chiffres relevés dans la loi de finances, le décret de répartition, la Cour des comptes et le Sénat, et contrôlés le
 1er janvier 2027 contre ces documents (les 131 programmes, montants et ministres)."""
-import json, html, pathlib
+import json, html, pathlib, re
 import graphes, tableau, reperes
-from accordeon import acc
+import accordeon
 R = pathlib.Path(__file__).resolve().parent.parent
 C = json.loads((R/'data/complements.json').read_text(encoding='utf8'))
 e = lambda x: html.escape(x.replace("'", '’'), quote=True)
 def fr(x, d=1): return f'{x:,.{d}f}'.replace(',', '\u202f').replace('.', ',')
 LFI = reperes.lien('lfi_2027')
 def lien(k, t): return f'<a href="{html.escape(C["sources"][k]["url"])}" rel="noopener">{t}</a>'
+def acc(i, titre, resume, corps): return accordeon.acc(i, titre, resume, re.sub(r' ([:?;])(?= |<)', '\u00a0\\1', corps))
 def mde(x, d=2): return fr(x/1e9, d) + ' Md€'
+
+CSS = '._ch.ae-tot{grid-template-columns:1fr 1fr}._ch.ae-tot div:first-child{grid-column:auto}@media(max-width:600px){._ch.ae-tot{grid-template-columns:1fr}}'
 
 # --- Crédits 2027 par ministre ---
 COURT = {'action et des comptes': 'Action et comptes publics', 'économie': 'Économie, finances, industrie, énergie', 'éducation': 'Éducation nationale',
@@ -62,3 +65,28 @@ def collectivites():
               {'n': 'Crédits de la mission «\u00a0Relations avec les collectivités territoriales\u00a0»', 'm': mde(B['mission_relations_collectivites_cp_eur']), 'a': str(B['annee']), 's': LFI + ', état B'}])
          + '<p class="avert">Ces transferts ne s’ajoutent pas au total des dépenses publiques : les collectivités dépensent cet argent, et leurs dépenses sont déjà dans ce total. Les compter en plus reviendrait à compter deux fois la même somme.</p>')
     return acc('collectivites', 'Transferts de l’État aux collectivités', f'{fr(tot/1000)} Md€ en {an}, données provisoires', h)
+
+# --- Aides aux entreprises ---
+def entreprises():
+    A = C['aides_entreprises']; K = A['composition_sens_large']; L, S, an = A['sens_large_minimum'], A['sens_strict'], str(A['annee'])
+    assert sum(x['montant'] for x in K) == L
+    sen = lien('senat-aides', 'Sénat, synthèse de la commission d’enquête sur les aides publiques aux entreprises')
+    md = lambda x: fr(x, 0) + ' Md€'
+    NOTE = {'Dépenses': 'Impôts réduits ou supprimés pour les entreprises', 'Allègements': 'Cotisations en moins pour les employeurs',
+            'Interventions': 'Dont des prêts et des garanties', 'Subventions': 'Sommes versées directement'}
+    note = lambda n: next(v for k, v in NOTE.items() if n.startswith(k))
+    nom = lambda n: n.replace("'", '’')
+    K = sorted(K, key=lambda x: -x['montant'])
+    h = (f'<p class="i">Faute de total officiel à jour, une commission d’enquête du Sénat a estimé elle-même les aides publiques aux entreprises pour {an}, avec deux définitions. Elle parle elle-même d’un <b>ordre de grandeur</b>, car certaines informations manquent. Source : {sen}, pages 7 et 8.</p>'
+         + f'<div class="_ch ae-tot"><div><b>au moins {md(L)}</b><span>au sens large, en {an}</span></div><div><b>{md(S)}</b><span>au sens strict, en {an}</span></div></div>'
+         + f'<p class="i">Le sens strict retire trois choses : les interventions de Bpifrance, les avantages fiscaux que l’administration ne classe plus parmi les dépenses fiscales (dits « déclassés »), et les avantages fiscaux sur la TVA.</p>'
+         + graphes.barres([(nom(x['nom']), x['montant'], md(x['montant']), note(x['nom'])) for x in K], f'Les quatre composantes au sens large, en {an}')
+         + tableau.tableau([tableau.col('n', 'Composante'), tableau.col('m', 'Montant', 'num'), tableau.col('a', 'Année', 'meta'), tableau.col('s', 'Source', 'meta')],
+             [{'n': e(x['nom']), 'm': md(x['montant']), 'a': an, 's': lien('senat-aides', 'Sénat') + ', page 8'} for x in K]
+             + [{'n': 'Total au sens large', 'm': 'au moins ' + md(L), 'a': an, 's': lien('senat-aides', 'Sénat') + ', page 7', 'variante': 'env'},
+                {'n': 'Total au sens strict', 'm': md(S), 'a': an, 's': lien('senat-aides', 'Sénat') + ', page 8', 'variante': 'env'}])
+         + '<h3>Ce ne sont pas seulement des versements</h3><p class="i">Les exonérations fiscales et les allègements de cotisations sont des recettes en moins. Bpifrance accorde aussi des prêts, qui doivent être remboursés, et des garanties, qui ne coûtent que si l’entreprise ne paie pas. Les subventions, elles, sont de l’argent versé.</p>'
+         + '<h3>Ce que l’estimation ne compte pas</h3><p class="i">Les aides des régions, des communes et de leurs groupements, celles de l’Union européenne, et les sommes versées à des entreprises en échange d’un service public.</p>'
+         + '<h3>Une estimation du Sénat, pas un total vérifié</h3><p class="i">Ce site reprend ces chiffres en les attribuant au Sénat. Il n’a pas vérifié chaque aide ligne par ligne. Le registre des aides de minimis, tenu par les ministères économiques et financiers, ne recense qu’une partie des aides.</p>'
+         + '<p class="avert">Ces montants ne s’ajoutent pas aux dépenses publiques en haut de cette page : les subventions et les crédits d’impôt remboursables y sont déjà comptés, et les autres baisses d’impôts ou de cotisations sont des recettes en moins. Ils ne s’ajoutent pas non plus aux avantages fiscaux présentés plus haut, qui en recoupent une partie.</p>')
+    return acc('aides-entreprises', 'Aides publiques aux entreprises', f'{fr(S, 0)} ou {md(L)} en {an}, selon le Sénat', h)
