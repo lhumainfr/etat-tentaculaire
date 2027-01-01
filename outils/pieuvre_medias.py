@@ -56,6 +56,10 @@ def run(propre):
         assert old in s, 'barre introuvable'
         s = s.replace(old, new)
     s = s.replace('font-size="38" fill="#fff">L’État</text>', 'font-size="38" fill="#fff">Médias</text>').replace('font-size="17" fill="#fff">Pouvoir exécutif</text>', 'font-size="17" fill="#fff">de l’État</text>')
+    DT, DM = 'Organigramme interactif de l’État français en forme de pieuvre.', 'Organigramme interactif des médias d’État, supranationaux et subventionnés.'
+    for old, new in ((marque.tete(DT, 'taille/'), marque.tete(DM, 'medias/pieuvre/')), ('<a href="../taille/liste/">Le lire en liste</a>', '<a href="../../taille/liste/">Le lire en liste</a>')):
+        assert s.count(old) == 1, old
+        s = s.replace(old, new)
     assert marque.partage.meta('taille/') in s
     s = s.replace(marque.partage.meta('taille/'), marque.partage.meta('medias/pieuvre/'))
     s = s.replace(marque.hreflang('taille/'), marque.hreflang('medias/pieuvre/'))

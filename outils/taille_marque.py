@@ -19,7 +19,9 @@ h = re.sub(r'<meta (?:property="og:image|name="twitter:)[^>]*>', '', h)
 css = '<style id="marque-css">'+marque.VARS+marque.CSS+CSS_LOCAL+'</style>'
 h = re.sub(r'<style id="marque-css">.*?</style>', '', h, flags=re.S)
 h = re.sub(r'<link rel="alternate"[^>]*>', '', h)
-h = h.replace('</head>', marque.partage.meta('taille/')+marque.hreflang('taille/')+css+'</head>', 1)
+# description, type et langue pour les moteurs de recherche et les partages : même texte que og:description
+h = re.sub(r'<meta (?:name="(?:description|claude:search)"|property="og:(?:type|locale)")[^>]*>\n?|<link rel="canonical"[^>]*>', '', h)
+h = h.replace('</head>', marque.tete(re.search(r'og:description" content="([^"]*)"', h)[1], 'taille/')+marque.partage.meta('taille/')+marque.hreflang('taille/')+css+'</head>', 1)
 
 # 1. Barre du haut : marque + bouton Menu + vague ; en bas, une ligne avec apparence et langue
 h = re.sub(r'<footer class="mini">.*?</footer>', '', h, flags=re.S)

@@ -171,6 +171,10 @@ dialog.menu{height:100dvh;border-radius:0}.menu .blocs{flex:1;min-height:0;grid-
 .menu-b{flex-direction:row;align-items:center;gap:16px;padding:8px 16px}.news-o{flex:1;height:52px}.news-l span{display:none}}
 '''
 FAVICON = '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
+def tete(desc, chemin):
+    """Description, adresse de référence, type et langue des deux organigrammes dessinés (les autres pages les ont dans generer.page)."""
+    return (f'<meta name="description" content="{desc}"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">'
+            f'<link rel="canonical" href="https://etattentaculaire.lhumain.info/{chemin}">')
 def hreflang(chemin):
     b = 'https://etattentaculaire.lhumain.info/'
     return f'<link rel="alternate" hreflang="fr" href="{b}{chemin}"><link rel="alternate" hreflang="en" href="{b}en/{chemin}">'
