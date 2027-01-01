@@ -162,7 +162,7 @@ html[data-theme=sombre] .seg>:is([aria-pressed=true],[aria-current]){background:
 @media(hover:hover){.news-o:hover{border-color:var(--cor)}.news-o:hover .news-s{background:var(--acc)}.news-o:hover .env{transform:translate(4px,4px) rotate(-3deg)}}
 .regl{display:flex;flex-wrap:wrap;gap:10px}.pied .regl .seg>*{padding:8px 13px;font-size:13px;font-weight:500}
 :root{--mini:0px}:root:has(.mini){--mini:36px}@media(max-height:560px){:root:has(.mini){--mini:30px}}
-.mini{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--mini);box-sizing:border-box;border-top:1px solid var(--ligne2);background:var(--fond);padding:0 22px}.mini .regl{height:100%;flex-wrap:nowrap;justify-content:space-between;align-items:center}
+.mini{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--mini);box-sizing:border-box;border-top:1px solid var(--ligne2);background:var(--fond);padding:0 22px}.mini-l{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 8px;font:600 12.5px/1 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);white-space:nowrap}.mini-l:hover{color:var(--acc)}@media(max-width:759px){.mini-l{position:fixed;left:10px;top:auto;bottom:calc(10px + var(--mini));transform:none;padding:14px 11px;border:1px solid var(--ligne);border-radius:999px;background:var(--carte);text-decoration:none}}@media(max-width:359px){.mini-l{display:none}}.mini .regl{height:100%;flex-wrap:nowrap;justify-content:space-between;align-items:center}
 .mini .seg{padding:0;background:none;gap:4px}.mini .seg>*{padding:9px 8px;font-size:12.5px;line-height:1;font-weight:500;color:var(--note)}html .mini .seg>:is([aria-pressed=true],[aria-current]){background:none;box-shadow:none;color:var(--ink);font-weight:700}.mini .seg>*:hover{color:var(--acc)}
 .mini :focus-visible{outline:2px solid var(--cor);outline-offset:-3px}@media(max-width:600px){.mini{padding:0 8px}}@media print{.mini{display:none}}
 dialog.news{width:440px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:22px;overflow:auto;background:#f4f4f4;color:#2a2420}
@@ -271,7 +271,7 @@ html[data-theme] #outils #bf:hover{color:var(--ink)}
 #bf i{font-style:normal;margin-left:6px;background:var(--cor);color:#fff;border-radius:999px;padding:1px 7px;font-size:11px}
 @media(max-width:759px){#flt{right:12px;left:12px;width:auto;bottom:calc(108px + var(--mini));max-height:calc(100vh - 260px)}}
 </style></head><body>
-<main id="scene"><div id="monde"><svg id="liens" width="1" height="1" aria-hidden="true"></svg>
+<noscript><p style="position:fixed;left:0;right:0;top:40%;text-align:center;z-index:25">L’organigramme dessiné a besoin de JavaScript. <a href="../taille/liste/">Le lire en liste</a></p></noscript><main id="scene"><div id="monde"><svg id="liens" width="1" height="1" aria-hidden="true"></svg>
 <button id="corps" aria-label="L’État, vue d’ensemble"><svg viewBox="-130 -135 260 270">
 <path d="M0-128C68-128 104-82 102-28C101 6 84 24 88 52C92 84 64 104 0 104C-64 104-92 84-88 52C-84 24-101 6-102-28C-104-82-68-128 0-128Z" fill="#d85a30"/>
 <path d="M-70-62C-60-92-36-106-14-108" stroke="#f0997b" stroke-width="9" stroke-linecap="round" fill="none"/>
@@ -327,8 +327,8 @@ const TREE = [
          ""
         ],
         [
-         "franceinfo",
-         "Chaîne d’information, canal commun avec Radio France"
+         "franceinfo (télévision)",
+         "Chaîne d’information, avec Radio France"
         ]
        ]
       ],
@@ -360,7 +360,7 @@ const TREE = [
         ],
         [
          "franceinfo.fr",
-         ""
+         "Site commun à la télévision et à la radio"
         ],
         [
          "Slash",
@@ -413,8 +413,8 @@ const TREE = [
          ""
         ],
         [
-         "franceinfo",
-         ""
+         "franceinfo (radio)",
+         "Radio d’information"
         ],
         [
          "France Culture",
@@ -648,7 +648,7 @@ const TREE = [
       ],
       [
        "Actionnaires minoritaires",
-       "SNRT (Maroc), PBS (Malte), IMI (Abou Dhabi)"
+       "ADMIC (Abou Dhabi), SNRT (Maroc), PBS (Malte)"
       ],
       [
        "The New Europe",
@@ -871,7 +871,7 @@ const TREE = [
          ""
         ],
         [
-         "Le Progrès - Les Dépêches - La Tribune",
+         "Le Progrès, avec ses éditions Les Dépêches et La Tribune",
          ""
         ],
         [
@@ -1046,7 +1046,7 @@ const TREE = [
 ];
 const SOURCES = [
  ["Composition du gouvernement, info.gouv.fr","https://www.info.gouv.fr/composition-du-gouvernement"],
- ["Crédits 2026 de l’audiovisuel public, commission des finances du Sénat","https://www.senat.fr/rap/l26-156-319/l26-156-3191.pdf"],
+ ["Crédits de l’audiovisuel public et de la presse, commission des finances du Sénat","https://www.senat.fr/rap/l26-156-319/l26-156-3191.pdf"],
  ["Chaînes parlementaires, rapport du Sénat","https://www.senat.fr/rap/a26-162-10/a26-162-10_mono.html"],
  ["L’audiovisuel public en France, Arcom","https://www.arcom.fr/nous-connaitre/notre-institution/laudiovisuel-public-en-france"],
  ["Liste des autorités indépendantes, vie-publique.fr","https://www.vie-publique.fr/fiches/20238-autorites-administratives-independantes-aai-et-api"],
@@ -1055,7 +1055,7 @@ const SOURCES = [
  ["Appel paneuropéen 2026, Commission européenne","https://digital-strategy.ec.europa.eu/en/news/results-2026-call-proposals-pan-european-reporting"],
  ["ENTR et projets jeunesse, Commission européenne","https://digital-strategy.ec.europa.eu/en/news/four-media-consortia-selected-enrich-pan-european-debate-among-young-europeans"],
  ["Actions multimédias, Commission européenne","https://digital-strategy.ec.europa.eu/en/policies/multimedia-actions"],
- ["Actionnariat d’Euronews, Wikipédia","https://en.wikipedia.org/wiki/Euronews"]
+ ["Actionnariat d’Euronews, Euronews","https://www.euronews.com/about"]
 ];
 
 const $=s=>document.querySelector(s),scene=$('#scene'),monde=$('#monde'),svg=$('#liens'),corps=$('#corps'),pup=$('#pup');

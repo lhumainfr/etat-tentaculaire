@@ -6,17 +6,24 @@ e = lambda x: html.escape(x, quote=True)
 # (morceau d'adresse, titre, éditeur, à quoi elle sert)
 GROUPES = [
  ('cout', 'Dépenses publiques', [
-  ('gov_10a_main', 'Dépenses et recettes publiques', 'Eurostat', 'Le total des dépenses, le déficit, la nature des dépenses et la comparaison européenne.'),
-  ('gov_10a_exp', 'Dépenses publiques par fonction', 'Eurostat', 'La répartition entre protection sociale, santé, enseignement, défense, etc.'),
+  ('gov_10a_main', 'Dépenses et recettes publiques', 'Eurostat', 'Le total des dépenses, le déficit, et la nature des dépenses.'),
+  ('statistiques/8988847', 'Dépenses publiques par fonction', 'Insee', 'La répartition entre protection sociale, santé, enseignement, défense, etc.'),
+  ('statistiques/9164148', 'Les dépenses publiques par fonction en 2025', 'Insee Première n° 2140', 'Le total de 2025 et sa part du PIB, vérifiés à la source française.'),
+  ('credit_impot_B2020', 'Enregistrement des crédits d’impôt', 'Insee', 'Pourquoi l’Insee et le gouvernement ne donnent pas le même total.'),
+  ('statistiques/8997691', 'Le compte des administrations publiques en 2025', 'Insee Première n° 2106', 'Le montant de la dette en euros.'),
+  ('le-budget-de-letat-en-2025', 'Le budget de l’État en 2025', 'Cour des comptes', 'Le déficit de l’État seul, et le suivi des avantages fiscaux.'),
+  ('file-download/34655', 'Loi de finances pour 2027', 'Journal officiel', 'Les crédits votés pour l’audiovisuel public, la presse et les chaînes parlementaires.'),
+  ('file-download/34342', 'Avantages fiscaux', 'Ministères économiques et financiers', 'Annexe au projet de loi de finances pour 2027 : nombre et coût des dépenses fiscales.'),
   ('gov_10dd_edpt1', 'Dette publique', 'Eurostat', 'La courbe de la dette, en part du PIB.'),
   ('nama_10_gdp', 'Produit intérieur brut', 'Eurostat', 'Pour rapporter les dépenses à la richesse produite.'),
   ('demo_pjan', 'Population', 'Eurostat', 'Pour les montants par habitant et par jour.')]),
  ('cout', 'Subventions', [
   ('plf-2027-pap-operateurs', 'Subventions aux opérateurs de l’État', 'Ministères économiques et financiers', 'Projet de loi de finances pour 2027 : montants votés pour 2026 et prévus pour 2027.'),
   ('annexe-jaune-effort-financier', 'Subventions aux associations', 'Ministères économiques et financiers', 'Annexe jaune du projet de loi de finances pour 2025 : montants versés en 2023.'),
-  ('aides-a-la-presse', 'Aides à la presse', 'Ministère de la Culture', 'Les aides individuelles reçues par chaque titre de presse.')]),
+  ('aides-a-la-presse', 'Aides à la presse', 'Ministère de la Culture', 'Les aides individuelles reçues par chaque titre de presse.'),
+  ('tableaux-des-titres-de-presse-aides-2023', 'Titres de presse aidés en 2023', 'Ministère de la Culture', 'Ce qui change dans le calcul en 2023, et le total de 2022 avec l’avantage postal.')]),
  ('medias', 'Médias', [
-  ('l26-156-3191', 'Crédits 2026 de l’audiovisuel public', 'Sénat, commission des finances', 'Le budget de l’audiovisuel public, de l’AFP, de la presse et des radios associatives.'),
+  ('l26-156-3191', 'Crédits de l’audiovisuel public et de la presse', 'Sénat, commission des finances', 'L’évolution du budget de l’audiovisuel public, de l’AFP, de la presse et des radios associatives.'),
   ('AVISANR5L17B1990', 'Avis sur TV5 Monde', 'Assemblée nationale', 'La part de la France dans le budget de TV5 Monde.'),
   ('a26-162-10', 'Rapport sur les chaînes parlementaires', 'Sénat', 'Le budget de LCP et de Public Sénat.'),
   ('laudiovisuel-public-en-france', 'L’audiovisuel public en France', 'Arcom', 'L’organisation de l’audiovisuel public.'),
@@ -27,7 +34,7 @@ GROUPES = [
   ('financial-transparency-system', 'Système de transparence financière', 'Commission européenne', 'Les subventions reçues par chaque média depuis 2014 : Euronews, Arte, StreetPress, etc.'),
   ('rcr_euronews', 'Rapport sur Euronews', 'Cour des comptes européenne', 'Les sommes versées à Euronews de 2014 à 2018, pour vérifier le registre.'),
   ('eu-supports-two-media-consortia', 'Réseaux Sphera et ENTR', 'Commission européenne', 'La convention de 2022, avec StreetPress parmi les neuf médias.'),
-  ('wiki/Euronews', 'Actionnariat d’Euronews', 'Wikipédia', 'La liste des actionnaires. Source secondaire, à recouper.')]),
+  ('euronews.com/about', 'Actionnariat d’Euronews', 'Euronews', 'La liste des actionnaires et la part d’Alpac Capital.')]),
  ('taille', 'Organisation de l’État', [
   ('composition-du-gouvernement', 'Composition du gouvernement', 'info.gouv.fr', 'Les ministères et leurs titulaires.'),
   ('autorites-administratives-independantes', 'Autorités indépendantes', 'vie-publique.fr', 'La liste des autorités administratives et publiques indépendantes.')]),

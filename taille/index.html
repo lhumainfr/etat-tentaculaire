@@ -162,7 +162,7 @@ html[data-theme=sombre] .seg>:is([aria-pressed=true],[aria-current]){background:
 @media(hover:hover){.news-o:hover{border-color:var(--cor)}.news-o:hover .news-s{background:var(--acc)}.news-o:hover .env{transform:translate(4px,4px) rotate(-3deg)}}
 .regl{display:flex;flex-wrap:wrap;gap:10px}.pied .regl .seg>*{padding:8px 13px;font-size:13px;font-weight:500}
 :root{--mini:0px}:root:has(.mini){--mini:36px}@media(max-height:560px){:root:has(.mini){--mini:30px}}
-.mini{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--mini);box-sizing:border-box;border-top:1px solid var(--ligne2);background:var(--fond);padding:0 22px}.mini .regl{height:100%;flex-wrap:nowrap;justify-content:space-between;align-items:center}
+.mini{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--mini);box-sizing:border-box;border-top:1px solid var(--ligne2);background:var(--fond);padding:0 22px}.mini-l{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 8px;font:600 12.5px/1 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);white-space:nowrap}.mini-l:hover{color:var(--acc)}@media(max-width:759px){.mini-l{position:fixed;left:10px;top:auto;bottom:calc(10px + var(--mini));transform:none;padding:14px 11px;border:1px solid var(--ligne);border-radius:999px;background:var(--carte);text-decoration:none}}@media(max-width:359px){.mini-l{display:none}}.mini .regl{height:100%;flex-wrap:nowrap;justify-content:space-between;align-items:center}
 .mini .seg{padding:0;background:none;gap:4px}.mini .seg>*{padding:9px 8px;font-size:12.5px;line-height:1;font-weight:500;color:var(--note)}html .mini .seg>:is([aria-pressed=true],[aria-current]){background:none;box-shadow:none;color:var(--ink);font-weight:700}.mini .seg>*:hover{color:var(--acc)}
 .mini :focus-visible{outline:2px solid var(--cor);outline-offset:-3px}@media(max-width:600px){.mini{padding:0 8px}}@media print{.mini{display:none}}
 dialog.news{width:440px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:22px;overflow:auto;background:#f4f4f4;color:#2a2420}
@@ -242,7 +242,7 @@ html[data-theme] .n.o{color:var(--fond)}html[data-theme] .n.o span{color:var(--f
 @media(min-width:760px){#fil,#outils{bottom:calc(14px + var(--mini))}}@media(max-width:759px){#fil{bottom:calc(62px + var(--mini))}#outils{bottom:calc(10px + var(--mini))}}
 html[data-theme] #fil button+button::before{color:var(--note)}
 </style></head><body>
-<main id="scene"><div id="monde"><svg id="liens" width="1" height="1" aria-hidden="true"></svg>
+<noscript><p style="position:fixed;left:0;right:0;top:40%;text-align:center;z-index:25">L’organigramme dessiné a besoin de JavaScript. <a href="../taille/liste/">Le lire en liste</a></p></noscript><main id="scene"><div id="monde"><svg id="liens" width="1" height="1" aria-hidden="true"></svg>
 <button id="corps" aria-label="L’État, vue d’ensemble"><svg viewBox="-130 -135 260 270">
 <path d="M0-128C68-128 104-82 102-28C101 6 84 24 88 52C92 84 64 104 0 104C-64 104-92 84-88 52C-84 24-101 6-102-28C-104-82-68-128 0-128Z" fill="#d85a30"/>
 <path d="M-70-62C-60-92-36-106-14-108" stroke="#f0997b" stroke-width="9" stroke-linecap="round" fill="none"/>
@@ -258,7 +258,7 @@ html[data-theme] #fil button+button::before{color:var(--note)}
             <a href="https://t.me/LhumainInfo" target="_blank" rel="noopener noreferrer" class="soc-btn" title="Telegram · L’humain" aria-label="Telegram"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 4L3 11.5l6.5 2.4L19 6.5l-7.2 8.7V20l3.3-3.1 4.2 2.9z"/></svg></a>
             <a href="https://www.tiktok.com/@lhumaininfo" target="_blank" rel="noopener noreferrer" class="soc-btn" title="TikTok · L’humain" aria-label="TikTok"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v11a4 4 0 1 1-3-3.87"/><path d="M14 4a5 5 0 0 0 5 5"/></svg></a>
             <a href="https://www.lhumain.info" target="_blank" rel="noopener noreferrer" class="soc-btn" title="Newsletter · L’humain" aria-label="Newsletter"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></a>
-          </span></div></div></div><nav class="ici" aria-label="Vous êtes ici"><a href="../">Accueil</a><b aria-current="page">Taille de l’État</b></nav><button type="button" class="part-o" id="part-o" aria-label="Partager" title="Partager" aria-haspopup="dialog" aria-controls="partage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/></svg><span>Partager</span></button><button type="button" class="menu-o" id="menu-o" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 9q3-3.5 6 0t6 0 6 0"/><path d="M3 16q3-3.5 6 0t6 0 6 0"/></svg><span>Menu</span></button></div><div class="vague" aria-hidden="true"></div></header><footer class="mini"><div class="regl"><div class="seg" role="group" aria-label="Apparence"><button type="button" data-th="clair">Clair</button><button type="button" data-th="sombre">Sombre</button><button type="button" data-th="systeme">Système</button></div><nav class="seg" aria-label="Langue"><a href="../taille/" lang="fr" hreflang="fr" data-lg="fr" aria-current="true">Français</a><a href="../en/taille/" lang="en" hreflang="en" data-lg="en">English</a></nav></div></footer>
+          </span></div></div></div><nav class="ici" aria-label="Vous êtes ici"><a href="../">Accueil</a><b aria-current="page">Taille de l’État</b></nav><button type="button" class="part-o" id="part-o" aria-label="Partager" title="Partager" aria-haspopup="dialog" aria-controls="partage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/></svg><span>Partager</span></button><button type="button" class="menu-o" id="menu-o" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 9q3-3.5 6 0t6 0 6 0"/><path d="M3 16q3-3.5 6 0t6 0 6 0"/></svg><span>Menu</span></button></div><div class="vague" aria-hidden="true"></div></header><footer class="mini"><a class="mini-l" href="../taille/liste/">En liste</a><div class="regl"><div class="seg" role="group" aria-label="Apparence"><button type="button" data-th="clair">Clair</button><button type="button" data-th="sombre">Sombre</button><button type="button" data-th="systeme">Système</button></div><nav class="seg" aria-label="Langue"><a href="../taille/" lang="fr" hreflang="fr" data-lg="fr" aria-current="true">Français</a><a href="../en/taille/" lang="en" hreflang="en" data-lg="en">English</a></nav></div></footer>
 <nav id="fil" aria-label="Position dans l’organigramme"></nav>
 <div id="outils"><button id="tout">Tout déplier</button><button id="zm" aria-label="Dézoomer"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="zp" aria-label="Zoomer"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button id="zt" aria-label="Vue d’ensemble"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 
@@ -291,12 +291,12 @@ const TREE = ["L’État", "", [
  ]],
  ["Audiovisuel public", "Sociétés et organismes publics de télévision et de radio", [
   ["France Télévisions", "Présidente : Delphine Ernotte Cunci", [
-   ["Chaînes nationales","",[["France 2",""],["France 3",""],["France 4",""],["France 5",""],["franceinfo","Chaîne d’information, canal commun avec Radio France"]]],
+   ["Chaînes nationales","",[["France 2",""],["France 3",""],["France 4",""],["France 5",""],["franceinfo (télévision)","Chaîne d’information, avec Radio France"]]],
    ["Régions et outre-mer","",[["France 3 en région","24 antennes régionales"],["France 3 Corse ViaStella",""],["La 1ère","Neuf chaînes et neuf radios ultramarines"]]],
-   ["Numérique","",[["france.tv","La plateforme"],["franceinfo.fr",""],["Slash","Jeunes adultes"],["Okoo","Enfants"],["Lumni","Offre éducative"]]],
+   ["Numérique","",[["france.tv","La plateforme"],["franceinfo.fr","Site commun à la télévision et à la radio"],["Slash","Jeunes adultes"],["Okoo","Enfants"],["Lumni","Offre éducative"]]],
    ["Conseil d’administration","Quinze membres",[["Représentants de l’État","Cinq membres"],["Personnalités nommées par l’Arcom","Cinq membres, dont la présidence"],["Parlementaires","Un député, un sénateur"],["Représentants du personnel",""]]]]],
   ["Radio France", "Présidente : Sibyle Veil", [
-   ["Antennes nationales","",[["France Inter",""],["franceinfo",""],["France Culture",""],["France Musique",""],["Fip",""],["Mouv’",""]]],
+   ["Antennes nationales","",[["France Inter",""],["franceinfo (radio)","Radio d’information"],["France Culture",""],["France Musique",""],["Fip",""],["Mouv’",""]]],
    ["Ici","Ex-France Bleu, 44 stations locales"],
    ["Formations musicales","",[["Orchestre national de France",""],["Orchestre philharmonique de Radio France",""],["Chœur de Radio France",""],["Maîtrise de Radio France",""]]]]],
   ["France Médias Monde", "Présidente : Marie-Christine Saragosse", [["France 24","Information internationale en continu"],["RFI","Radio France internationale"],["Monte Carlo Doualiya","Radio en langue arabe"],["ENTR","Média pour les jeunes Européens, avec la Deutsche Welle"]]],
@@ -308,7 +308,7 @@ const TREE = ["L’État", "", [
  ]],
  ["Médias européens", "Financés par plusieurs États ou par Bruxelles", [
   ["Arte", "Groupement franco-allemand, Strasbourg. Présidente : Heike Hempel", [["Arte France","Paris"],["Arte Deutschland","Baden-Baden",[["ARD","Audiovisuel public allemand"],["ZDF","Audiovisuel public allemand"]]],["Ressources propres du groupement",""]]],
-  ["Euronews", "Société privée, subventionnée par la Commission européenne", [["Alpac Capital","Fonds portugais, actionnaire à 97,6 %"],["Actionnaires minoritaires","SNRT (Maroc), PBS (Malte), IMI (Abou Dhabi)"],["The New Europe","Financé par l’Union européenne"],["Services hongrois, polonais et grec","Financés par l’Union européenne"]]],
+  ["Euronews", "Société privée, subventionnée par la Commission européenne", [["Alpac Capital","Fonds portugais, actionnaire à 97,6 %"],["Actionnaires minoritaires","ADMIC (Abou Dhabi), SNRT (Maroc), PBS (Malte)"],["The New Europe","Financé par l’Union européenne"],["Services hongrois, polonais et grec","Financés par l’Union européenne"]]],
   ["ENTR", "Média numérique pour les jeunes, en dix langues, lancé en 2021", [["France Médias Monde","France, à l’origine du projet"],["Deutsche Welle","Allemagne, audiovisuel public extérieur"],["RTP","Portugal, audiovisuel public"],["RFI Romania et G4Media","Roumanie"],["Ringier Axel Springer Polska","Pologne"],["Dir.bg, Central Médiacsoport, Are We Europe","Autres partenaires"],["Union européenne","Projet retenu fin 2024"]]],
   ["Euranet Plus", "Réseau de radios financé par la Commission", [["Quinze stations","Au moins dix minutes par semaine sur les affaires européennes"],["Subvention de deux ans","2025 et 2026"]]],
   ["Presse paneuropéenne", "Projets subventionnés par la Commission", [["The European Correspondent","Projet retenu en novembre 2026"],["CEE EU-Bridge","Denník N, avec EUobserver"],["Eastern Flank EU Reporting","Neuf médias, projet retenu en 2025"]]],
@@ -357,7 +357,7 @@ const TREE = ["L’État", "", [
 ]];
 const SOURCES = [
  ["Composition du gouvernement, info.gouv.fr","https://www.info.gouv.fr/composition-du-gouvernement"],
- ["Crédits 2026 de l’audiovisuel public, commission des finances du Sénat","https://www.senat.fr/rap/l26-156-319/l26-156-3191.pdf"],
+ ["Crédits de l’audiovisuel public et de la presse, commission des finances du Sénat","https://www.senat.fr/rap/l26-156-319/l26-156-3191.pdf"],
  ["Chaînes parlementaires, rapport du Sénat","https://www.senat.fr/rap/a26-162-10/a26-162-10_mono.html"],
  ["L’audiovisuel public en France, Arcom","https://www.arcom.fr/nous-connaitre/notre-institution/laudiovisuel-public-en-france"],
  ["Liste des autorités indépendantes, vie-publique.fr","https://www.vie-publique.fr/fiches/20238-autorites-administratives-independantes-aai-et-api"],
@@ -366,7 +366,7 @@ const SOURCES = [
  ["Appel paneuropéen 2026, Commission européenne","https://digital-strategy.ec.europa.eu/en/news/results-2026-call-proposals-pan-european-reporting"],
  ["ENTR et projets jeunesse, Commission européenne","https://digital-strategy.ec.europa.eu/en/news/four-media-consortia-selected-enrich-pan-european-debate-among-young-europeans"],
  ["Actions multimédias, Commission européenne","https://digital-strategy.ec.europa.eu/en/policies/multimedia-actions"],
- ["Actionnariat d’Euronews, Wikipédia","https://en.wikipedia.org/wiki/Euronews"]
+ ["Actionnariat d’Euronews, Euronews","https://www.euronews.com/about"]
 ];
 
 const $=s=>document.querySelector(s),scene=$('#scene'),monde=$('#monde'),svg=$('#liens'),corps=$('#corps'),pup=$('#pup');

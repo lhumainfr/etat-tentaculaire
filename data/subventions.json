@@ -4,7 +4,7 @@
    "titre": "PLF 2027, PAP Opérateurs : subventions LFI N-1 et PLF N (ministères économiques et financiers)",
    "url": "https://data.economie.gouv.fr/explore/dataset/plf-2027-pap-operateurs-subventions-lfi-n-1-et-plf-n/",
    "maj": "2026-11-09T10:34:19+00:00",
-   "collecte": "2026-12-31",
+   "collecte": "2027-01-01",
    "licence": "Licence Ouverte v2.0 (Etalab)"
   },
   "perimetre": "crédits de paiement de l’État aux opérateurs : subvention pour charges de service public, dotations en fonds propres, subventions d’investissement et transferts",
@@ -94,7 +94,7 @@
    "titre": "PLF 2025, annexe jaune « Effort financier de l’État en faveur des associations » (ministères économiques et financiers)",
    "url": "https://data.economie.gouv.fr/explore/dataset/plf25-donnees-de-l-annexe-jaune-effort-financier-de-l-etat-en-faveur-des-associations/",
    "maj": "2024-12-23T18:05:29+00:00",
-   "collecte": "2026-12-31",
+   "collecte": "2027-01-01",
    "licence": "Licence Ouverte v2.0 (Etalab)",
    "programmes_libelles": "PLF 2025, dépenses du budget général selon destination et nature"
   },

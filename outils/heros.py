@@ -32,7 +32,7 @@ def corps(co, arbre, noms):
                  + f'<circle cx="{x}" cy="{y}" r="{max(r+6, 36):.0f}" fill="transparent"/></g>')
         dits += f'<li data-u="cout/#fonctions"><b>{e(noms[c][0])}</b><span>{fr(j(F[c]))} € par habitant et par jour : {e(noms[c][1])}.</span></li>'
     dette = co['dette_pib'][-1]
-    intro = (f'<li data-u="cout/"><b>Depuis que vous me regardez, j’ai dépensé <i class="cpt" data-s="{co["depenses_meur"]*1e6/365/86400:.2f}">0 €</i></b><span>C’est le rythme de {co["annee"]} : {fr(co["depenses_meur"]*1e6/365/86400, 0)} € par seconde.</span></li>')
+    intro = (f'<li data-u="cout/"><b>Depuis que vous me regardez, j’ai dépensé <i class="cpt" data-s="{co["depenses_meur"]*1e6/365/86400:.2f}">0 €</i></b><span>C’est une moyenne : les dépenses de {co["annee"]} réparties sur toute l’année, soit {fr(co["depenses_meur"]*1e6/365/86400, 0)} € par seconde.</span></li>')
     autres = (f'<li data-u="taille/"><b>Hé ! On ne touche pas à la tête.</b><span>J’ai {sum(n(b) for b in arbre[2])} cases. Vous voulez les compter ?</span></li>'
               f'<li data-u="medias/"><b>France 2, France Inter, RFI : c’est moi aussi.</b><span>Et je subventionne une partie des autres.</span></li>'
               f'<li data-u="cout/#evolution"><b>Je dépense {fr(co["part_pib"])} % du produit intérieur brut.</b><span>Sur la même année, {co["annee"]}, tous pouvoirs publics réunis.</span></li>'

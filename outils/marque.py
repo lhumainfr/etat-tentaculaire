@@ -108,7 +108,7 @@ BARRE_CSS = '''html{scroll-padding-top:84px}
 @media print{.barre{position:static}.page{padding-top:0}}
 '''
 # Où l'on est : adresse, puis les étapes depuis l'accueil
-CHEMINS = {'taille/': [('Taille de l’État', 'taille/')], 'medias/': [('Médias d’État', 'medias/')],
+CHEMINS = {'taille/': [('Taille de l’État', 'taille/')], 'taille/liste/': [('Taille de l’État', 'taille/'), ('En liste', 'taille/liste/')], 'medias/': [('Médias d’État', 'medias/')],
            'medias/pieuvre/': [('Médias d’État', 'medias/'), ('La pieuvre', 'medias/pieuvre/')],
            'cout/': [('Coût de l’État', 'cout/')], 'sources/': [('Sources', 'sources/')], 'a-propos/': [('À propos', 'a-propos/')]}
 def barre(prefixe, chemin):
@@ -146,7 +146,7 @@ html[data-theme=sombre] .seg>:is([aria-pressed=true],[aria-current]){background:
 @media(hover:hover){.news-o:hover{border-color:var(--cor)}.news-o:hover .news-s{background:var(--acc)}.news-o:hover .env{transform:translate(4px,4px) rotate(-3deg)}}
 .regl{display:flex;flex-wrap:wrap;gap:10px}.pied .regl .seg>*{padding:8px 13px;font-size:13px;font-weight:500}
 :root{--mini:0px}:root:has(.mini){--mini:36px}@media(max-height:560px){:root:has(.mini){--mini:30px}}
-.mini{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--mini);box-sizing:border-box;border-top:1px solid var(--ligne2);background:var(--fond);padding:0 22px}.mini .regl{height:100%;flex-wrap:nowrap;justify-content:space-between;align-items:center}
+.mini{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--mini);box-sizing:border-box;border-top:1px solid var(--ligne2);background:var(--fond);padding:0 22px}.mini-l{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 8px;font:600 12.5px/1 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);white-space:nowrap}.mini-l:hover{color:var(--acc)}@media(max-width:759px){.mini-l{position:fixed;left:10px;top:auto;bottom:calc(10px + var(--mini));transform:none;padding:14px 11px;border:1px solid var(--ligne);border-radius:999px;background:var(--carte);text-decoration:none}}@media(max-width:359px){.mini-l{display:none}}.mini .regl{height:100%;flex-wrap:nowrap;justify-content:space-between;align-items:center}
 .mini .seg{padding:0;background:none;gap:4px}.mini .seg>*{padding:9px 8px;font-size:12.5px;line-height:1;font-weight:500;color:var(--note)}html .mini .seg>:is([aria-pressed=true],[aria-current]){background:none;box-shadow:none;color:var(--ink);font-weight:700}.mini .seg>*:hover{color:var(--acc)}
 .mini :focus-visible{outline:2px solid var(--cor);outline-offset:-3px}@media(max-width:600px){.mini{padding:0 8px}}@media print{.mini{display:none}}
 dialog.news{width:440px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:22px;overflow:auto;background:#f4f4f4;color:#2a2420}
@@ -192,7 +192,8 @@ def reglages(prefixe, chemin):
             + langues((prefixe or './') + chemin, prefixe + 'en/' + chemin, 'fr') + '</div>')
 def mini(prefixe, chemin):
     """Pied de page réduit à une ligne, pour les organigrammes en plein écran."""
-    return f'<footer class="mini">{reglages(prefixe, chemin)}</footer>'
+    li = f'<a class="mini-l" href="{prefixe}taille/liste/">En liste</a>' if chemin == 'taille/' else ''
+    return f'<footer class="mini">{li}{reglages(prefixe, chemin)}</footer>'
 def menu(prefixe, chemin):
     actif = chemin.split('/')[0]; ici = lambda k: ' aria-current="page"' if k == actif else ''
     return (f'<dialog class="menu" id="menu" aria-label="Menu"><div class="barre-l">{bloc(prefixe)}'

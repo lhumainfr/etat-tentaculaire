@@ -1,7 +1,7 @@
 """Accueil : question, trois entrées, puis le contenu tiré des données (journée de dépense, cases, médias, évolution).
 Chaque section renvoie à la page qui détaille. Les médias restent sans montant."""
 import html
-import entrees, heros
+import entrees, heros, reperes
 e = html.escape
 def fr(x, d=1): return f'{x:,.{d}f}'.replace(',', ' ').replace('.', ',')
 def lien(h, t): return f'<a class="suite" href="{h}">{t}{entrees.FLECHE}</a>'
@@ -16,7 +16,6 @@ FONC = {'GF01': ('Services publics généraux', 'administration, affaires étran
         'GF08': ('Loisirs, culture et culte', 'sport, culture, audiovisuel public'),
         'GF09': ('Enseignement', 'de la maternelle à l’université'),
         'GF10': ('Protection sociale', 'retraites, famille, chômage, invalidité')}
-PAYS = {'FR': 'France', 'BE': 'Belgique', 'IT': 'Italie', 'DE': 'Allemagne', 'EU27_2020': 'Union européenne', 'SE': 'Suède', 'ES': 'Espagne', 'NL': 'Pays-Bas'}
 
 def jour(co):
     """Dix tentacules : la longueur est le montant par habitant et par jour."""
@@ -26,7 +25,7 @@ def jour(co):
     out = ''.join(f'<li><span class="jl"><b>{FONC[f["code"]][0]}</b><small>{FONC[f["code"]][1]}</small></span>'
                   f'<span class="jt"><span class="jb" style="--l:{f["meur"]/mx*100:.1f}%;--k:{i}"><svg aria-hidden="true" width="700" height="46"><use href="#bras"/></svg></span><em>{fr(j(f["meur"]), 1)} €</em></span></li>' for i, f in enumerate(L))
     return (f'<section class="ac jour" id="jour"><h2>{fr(j(co["total_fonctions_meur"]), 1)} € par habitant et par jour</h2>'
-            f'<p>État, collectivités et Sécurité sociale réunis, en {co["annee_fonctions"]}, dernière année détaillée par domaine. Source : Eurostat.</p>'
+            f'<p>État, collectivités et Sécurité sociale réunis : les dépenses de {co["annee"]}, divisées par le nombre d’habitants et par 365. Comptes provisoires. Source : Insee.</p>'
             f'<svg width="0" height="0" class="def" aria-hidden="true"><symbol id="bras" viewBox="0 0 700 46">{bras}</symbol></svg><ol>{out}</ol>{lien("cout/#fonctions", "Voir tous les postes")}</section>')
 
 def cases(arbre):
@@ -57,14 +56,15 @@ def evolution(co):
         (S[0]['annee'], 'g', S[0]['annee']), (bas, 'b', bas), ('2009', 'h', '2009'), ('2020', 'h', '2020'), (S[-1]['annee'], 'd', S[-1]['annee'])))
     hits = ''.join(f'<span class="pt" style="left:{x(i):.2f}%" data-tip="{s["annee"]} : {fr(s["part"], 1)} % du PIB"><i class="ti-a" style="top:{y(s["part"]):.2f}%"></i></span>' for i, s in enumerate(S))
     gr = ''.join(f'<span class="axe" style="top:{y(v):.2f}%"><i>{v} %</i></span>' for v in (52, 56, 60))
-    E = co['comparaison_pib']; mx = E[0]['part']
-    eu = ''.join(f'<li class="{"f" if l["geo"] == "FR" else "u" if l["geo"].startswith("EU") else ""}"><span>{PAYS[l["geo"]]}</span><i style="width:{l["part"]/mx*100:.1f}%"></i><b>{fr(l["part"], 1)} %</b></li>' for l in E)
-    return (f'<section class="ac evo" id="part"><h2>{fr(co["part_pib"], 1)} % du produit intérieur brut</h2>'
-            f'<p>Les dépenses publiques rapportées à la richesse produite dans l’année, en {co["annee"]}. Source : Eurostat.</p>'
-            f'<div class="eg"><figure><figcaption>France, depuis {S[0]["annee"]}</figcaption><div class="cb" role="img" aria-label="Dépenses publiques en part du PIB : {fr(S[0]["part"], 1)} % en {S[0]["annee"]}, {fr(an["2020"][1], 1)} % en 2020, {fr(S[-1]["part"], 1)} % en {S[-1]["annee"]}">{gr}'
+    DD = co['dette_pib']; de = DD[-1]; dm = reperes.D['insee_dette']['dette_fin_2025_mdeur']; assert de['annee'] == '2025'
+    ech = DD[::-2][::-1]; mx = max(l['part'] for l in ech)
+    eu = ''.join(f'<li class="{"f" if l is de else ""}"><span>{l["annee"]}</span><i style="width:{l["part"]/mx*100:.1f}%"></i><b>{fr(l["part"], 1)} %</b></li>' for l in ech)
+    return (f'<section class="ac evo" id="part"><h2>{fr(co["part_pib"], 1)} % du PIB dépensés, {fr(de["part"], 1)} % de dette</h2>'
+            f'<p>Le PIB est la richesse produite en un an. Les dépenses publiques en représentent plus de la moitié, et la dette la dépasse. Chiffres de {co["annee"]}. Sources : Insee, Eurostat.</p>'
+            f'<div class="eg"><figure><figcaption>Dépenses publiques depuis {S[0]["annee"]}, en part du PIB</figcaption><div class="cb" role="img" aria-label="Dépenses publiques en part du PIB : {fr(S[0]["part"], 1)} % en {S[0]["annee"]}, {fr(an["2020"][1], 1)} % en 2020, {fr(S[-1]["part"], 1)} % en {S[-1]["annee"]}">{gr}'
             f'<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ai" d="M0 100L{pts.replace(" ", " ", 1)}L100 100Z"/><path class="li" d="M{pts}"/></svg>{rep}{hits}</div>'
             f'<div class="cx" aria-hidden="true"><span>{S[0]["annee"]}</span><span>2005</span><span>2015</span><span>{S[-1]["annee"]}</span></div></figure>'
-            f'<figure><figcaption>En Europe, en {E[0]["annee"]}</figcaption><ul class="eu">{eu}</ul></figure></div>{lien("cout/#evolution", "Voir les dépenses et la dette")}</section>')
+            f'<figure><figcaption>Dette publique, en part du PIB</figcaption><ul class="eu">{eu}</ul><p class="dt">Fin {de["annee"]}, elle atteint <b>{fr(dm, 0)} milliards d’euros</b>, soit {fr(round(dm*1e9/co["population"], -2), 0)} € par habitant.</p></figure></div>{lien("cout/#evolution", "Voir les dépenses et la dette")}</section>')
 
 def corps(co, pr, arbre):
     h = f"""<section class="hero"><div class="hero-t"><h1>Combien coûte l’État ?</h1>
@@ -73,7 +73,7 @@ def corps(co, pr, arbre):
 {heros.corps(co, arbre, FONC)}</section>
 {entrees.HTML}
 {jour(co)}{cases(arbre)}{medias(pr)}{evolution(co)}
-<section class="ac fin"><h2>Chaque chiffre a sa source</h2><p>Eurostat, lois de finances, ministère de la Culture, Commission européenne : l’année et l’origine sont indiquées partout.</p>{lien("sources/", "Voir les sources")}</section>
+<section class="ac fin"><h2>Chaque chiffre a sa source</h2><p>Insee, Eurostat, lois de finances, ministère de la Culture, Commission européenne : l’année et l’origine sont indiquées partout.</p>{lien("sources/", "Voir les sources")}</section>
 """
     return h.replace(" :", "\u00a0:") + JS + heros.JS
 
@@ -128,6 +128,7 @@ CSS = heros.CSS + """
 .cx{display:flex;justify-content:space-between;padding:8px 0 0 44px;font:13px/1 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--note)}
 .eu li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font:15px/1.2 Roboto,"Helvetica Neue",Arial,sans-serif;padding-bottom:11px;color:var(--gris)}
 .eu i{grid-column:1/-1;grid-row:2;height:9px;border-radius:5px;background:var(--ligne);transition:width .9s cubic-bezier(.2,.8,.2,1)}.att .eu i{width:0!important}
+.dt{margin:10px 0 0;font:16px/1.45 Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--gris)}.dt b{color:var(--ink)}
 .eu b{font-variant-numeric:tabular-nums}.eu .f{color:var(--ink);font-weight:700}.eu .f i{background:var(--cor)}.eu .u{color:var(--ink)}.eu .u i{background:var(--ink)}
 .fin{margin-bottom:20px}.fin>p{margin-bottom:0}
 @media(max-width:820px){.ac{margin-top:64px}

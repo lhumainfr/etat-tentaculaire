@@ -1,0 +1,102 @@
+{
+ "lu_le": "2027-01-01",
+ "lfi_2027": {
+  "url": "https://www.budget.gouv.fr/documentation/file-download/34655",
+  "titre": "Loi de finances pour 2027, Journal officiel du 31 décembre 2026",
+  "ou": "article liminaire ; états B et D annexés",
+  "depense_2025_hors_credits_impot_mdeur": 1694,
+  "part_pib_2025_hors_credits_impot": 56.6,
+  "avances_audiovisuel_eur": 3821514211,
+  "programme_180_cp_eur": 361229698,
+  "chaine_parlementaire_eur": 35596900
+ },
+ "lfi_2026": {
+  "url": "https://www.senat.fr/rap/l26-156-319/l26-156-3191.pdf",
+  "avances_audiovisuel_meur": 3863.31
+ },
+ "insee_credits_impot": {
+  "url": "https://www.insee.fr/fr/statistiques/documentation/credit_impot_B2020_mars_20240322.pdf",
+  "titre": "Insee, enregistrement des crédits d’impôt"
+ },
+ "insee_dette": {
+  "url": "https://www.insee.fr/fr/statistiques/8997691",
+  "titre": "Insee Première n° 2106",
+  "dette_fin_2025_mdeur": 3460.5
+ },
+ "insee_fonctions": {
+  "url": "https://www.insee.fr/fr/statistiques/9164148",
+  "titre": "Insee Première n° 2140"
+ },
+ "cour_budget_2025": {
+  "url": "https://www.ccomptes.fr/fr/publications/le-budget-de-letat-en-2025-resultats-et-gestion",
+  "titre": "Cour des comptes, Le budget de l’État en 2025",
+  "deficit_budgetaire_mdeur": 124.2,
+  "deficit_comptabilite_nationale_mdeur": 128.1,
+  "depenses_fiscales_recensees": 474,
+  "sans_cout_pct": 13,
+  "beneficiaires_inconnus_pct": 42
+ },
+ "depenses_fiscales": {
+  "url": "https://www.budget.gouv.fr/documentation/file-download/34342",
+  "titre": "Évaluation des voies et moyens, tome 2, annexe au projet de loi de finances pour 2027",
+  "nombre": 459,
+  "total_meur": {
+   "2025": 91664,
+   "2026": 92454,
+   "2027": 91871
+  },
+  "presse_tva_210_meur": 63,
+  "television_tva_10_meur": 14,
+  "top_2027_meur": [
+   [
+    "Crédit d’impôt recherche",
+    7382
+   ],
+   [
+    "Crédit d’impôt pour l’emploi d’un salarié à domicile",
+    7117
+   ],
+   [
+    "Abattement de 10 % sur les pensions et retraites",
+    4715
+   ],
+   [
+    "Transmission d’entreprises familiales (pacte Dutreil)",
+    3800
+   ],
+   [
+    "Exonération des véhicules électriques ou à hydrogène",
+    3404
+   ],
+   [
+    "Participation, intéressement et épargne salariale",
+    3077
+   ],
+   [
+    "TVA à 10 % dans la restauration",
+    2510
+   ],
+   [
+    "TVA à 10 % pour les travaux dans les logements",
+    2470
+   ],
+   [
+    "Déduction des travaux par les propriétaires bailleurs",
+    2290
+   ],
+   [
+    "Exonération des heures supplémentaires",
+    2273
+   ]
+  ]
+ },
+ "presse_2022": {
+  "url": "https://www.culture.gouv.fr/thematiques/presse-ecrite/tableaux-des-titres-de-presse-aides-2023",
+  "titre": "Ministère de la Culture, titres de presse aidés en 2023",
+  "avantage_postal_2022_eur": 80206518,
+  "total_2022_avec_avantage_postal_eur": 172744748,
+  "aide_exemplaire_poste_2023_eur": 73326643,
+  "aide_papier_2023_eur": 29412569,
+  "titres_papier_sans_aide_en_2022": 307
+ }
+}

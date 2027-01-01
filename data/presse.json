@@ -3,7 +3,7 @@
   "titre": "Aides à la presse : classement des titres de presse aidés, ministère de la Culture",
   "url": "https://www.data.gouv.fr/datasets/aides-a-la-presse-classement-des-titres-de-presse-aides",
   "fichier": "https://static.data.gouv.fr/resources/aides-a-la-presse-classement-des-titres-de-presse-aides/20250827-130747/aides-a-la-presse-classement-des-titres-de-presse-aides.csv",
-  "collecte": "2026-12-31",
+  "collecte": "2027-01-01",
   "licence": "Licence Ouverte (Etalab)",
   "couverture": "2015 à 2023"
  },

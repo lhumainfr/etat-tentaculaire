@@ -43,6 +43,10 @@ for ident in ('toggle','splash','srcx','part-js','insc'):
 h = re.sub(r'<dialog class="(?:menu|news|part)".*?</dialog>', '', h, flags=re.S)
 h = h.replace('</body>', marque.menu('../','taille/')+marque.TOGGLE_JS.replace('<script>','<script id="toggle">',1)+marque.SPLASH.replace('<script>','<script id="splash">',1)+'</body>', 1)
 
+# Sans JavaScript (ou pour un moteur de recherche) : lien vers la version en liste
+h = re.sub(r'<noscript>.*?</noscript>', '', h, flags=re.S)
+h = h.replace('<main id="scene">', '<noscript><p style="position:fixed;left:0;right:0;top:40%;text-align:center;z-index:25">L’organigramme dessiné a besoin de JavaScript. <a href="../taille/liste/">Le lire en liste</a></p></noscript><main id="scene">', 1)
+
 # 4. Le dessin laisse la place exacte de la barre du haut
 H = "(document.querySelector('header').offsetHeight+14)"
 B = "document.querySelector('.mini').offsetHeight"

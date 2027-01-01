@@ -1,15 +1,14 @@
 {
  "sources": {
   "eurostat": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table",
-  "cofog": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table",
+  "cofog": "https://www.insee.fr/fr/statistiques/8988847",
   "pib": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table",
   "population": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table",
-  "collecte": "2026-12-31",
+  "collecte": "2027-01-01",
   "maj": {
    "gov_10a_main": "2026-10-21T11:00:00+0200",
    "nama_10_gdp": "2026-12-23T11:00:00+0100",
-   "demo_pjan": "2026-12-10T23:00:00+0100",
-   "gov_10a_exp": "2026-10-21T23:00:00+0200"
+   "demo_pjan": "2026-12-10T23:00:00+0100"
   }
  },
  "annee": "2025",
@@ -22,155 +21,113 @@
  "part_pib": 57.3,
  "par_habitant_eur": 24885,
  "par_jour_eur": 68.2,
- "annee_fonctions": "2024",
- "total_fonctions_meur": 1671793.8,
+ "annee_fonctions": "2025",
+ "total_fonctions_meur": 1714112.0,
  "fonctions": [
   {
    "code": "GF01",
    "nom": "Services publics généraux (dont charge de la dette)",
-   "meur": 181103.2
+   "meur": 187978.0
   },
   {
    "code": "GF02",
    "nom": "Défense",
-   "meur": 54199.0
+   "meur": 56659.0
   },
   {
    "code": "GF03",
    "nom": "Ordre et sécurité publics",
-   "meur": 52113.0
+   "meur": 53124.0
   },
   {
    "code": "GF04",
    "nom": "Affaires économiques",
-   "meur": 166072.8
+   "meur": 168806.0
   },
   {
    "code": "GF05",
    "nom": "Protection de l'environnement",
-   "meur": 30285.1
+   "meur": 29409.0
   },
   {
    "code": "GF06",
    "nom": "Logement et équipements collectifs",
-   "meur": 42128.6
+   "meur": 42368.0
   },
   {
    "code": "GF07",
    "nom": "Santé",
-   "meur": 261156.3
+   "meur": 267609.0
   },
   {
    "code": "GF08",
    "nom": "Loisirs, culture et culte",
-   "meur": 43067.6
+   "meur": 43577.0
   },
   {
    "code": "GF09",
    "nom": "Enseignement",
-   "meur": 148639.6
+   "meur": 149583.0
   },
   {
    "code": "GF10",
    "nom": "Protection sociale",
-   "meur": 693028.8
-  }
- ],
- "comparaison_pib": [
-  {
-   "geo": "FR",
-   "part": 57.3,
-   "annee": "2025"
-  },
-  {
-   "geo": "BE",
-   "part": 54.4,
-   "annee": "2025"
-  },
-  {
-   "geo": "IT",
-   "part": 51.1,
-   "annee": "2025"
-  },
-  {
-   "geo": "DE",
-   "part": 50.1,
-   "annee": "2025"
-  },
-  {
-   "geo": "EU27_2020",
-   "part": 49.4,
-   "annee": "2025"
-  },
-  {
-   "geo": "SE",
-   "part": 49.3,
-   "annee": "2025"
-  },
-  {
-   "geo": "ES",
-   "part": 45.3,
-   "annee": "2025"
-  },
-  {
-   "geo": "NL",
-   "part": 45.2,
-   "annee": "2025"
+   "meur": 714999.0
   }
  ],
  "nature": {
-  "annee": "2024",
-  "total_meur": 1672708.2,
+  "annee": "2025",
+  "total_meur": 1714111.7,
   "lignes": [
    {
     "cle": "prestations",
-    "meur": 747419.0
+    "meur": 771012.0
    },
    {
     "cle": "remuneration",
-    "meur": 363038.0
+    "meur": 370012.0
    },
    {
     "cle": "achats",
-    "meur": 162408.5
+    "meur": 163496.5
    },
    {
     "cle": "investissement",
-    "meur": 129487.9
+    "meur": 134783.1
    },
    {
     "cle": "interets",
-    "meur": 60214.9
+    "meur": 65809.9
    },
    {
     "cle": "subventions",
-    "meur": 57467.0
+    "meur": 56516.0
    },
    {
     "cle": "autres_transferts",
-    "meur": 93479.9
+    "meur": 93964.2
    },
    {
     "cle": "autres",
-    "meur": 59193.0
+    "meur": 58518.0
    }
   ],
   "source": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table?lang=en"
  },
  "secteurs": {
-  "annee": "2024",
+  "annee": "2025",
   "lignes": [
    {
     "cle": "S1311",
-    "meur": 671253.2
+    "meur": 681095.9
    },
    {
     "cle": "S1313",
-    "meur": 330484.0
+    "meur": 335481.8
    },
    {
     "cle": "S1314",
-    "meur": 777288.0
+    "meur": 803164.0
    }
   ]
  },
@@ -347,87 +304,87 @@
   }
  ],
  "sous_fonctions": {
-  "annee": "2024",
+  "annee": "2025",
   "lignes": [
    {
     "code": "GF1002",
-    "meur": 391954.3
+    "meur": 405893.0
    },
    {
     "code": "GF0703",
-    "meur": 109338.1
+    "meur": 111837.0
    },
    {
     "code": "GF0702",
-    "meur": 91789.0
+    "meur": 94286.0
    },
    {
     "code": "GF1001",
-    "meur": 83898.9
+    "meur": 90731.0
    },
    {
     "code": "GF1004",
-    "meur": 66711.4
-   },
-   {
-    "code": "GF0902",
-    "meur": 63778.9
-   },
-   {
-    "code": "GF0405",
-    "meur": 60688.9
+    "meur": 67543.0
    },
    {
     "code": "GF0107",
-    "meur": 58870.2
+    "meur": 65076.0
+   },
+   {
+    "code": "GF0405",
+    "meur": 64745.0
+   },
+   {
+    "code": "GF0902",
+    "meur": 62818.0
    },
    {
     "code": "GF0103",
-    "meur": 53780.4
-   },
-   {
-    "code": "GF1005",
-    "meur": 48520.9
+    "meur": 54220.0
    },
    {
     "code": "GF0201",
-    "meur": 47701.9
+    "meur": 50032.0
    },
    {
-    "code": "GF0401",
-    "meur": 45256.9
+    "code": "GF1005",
+    "meur": 48091.0
    },
    {
     "code": "GF0701",
-    "meur": 43714.6
-   },
-   {
-    "code": "GF0101",
-    "meur": 42818.4
+    "meur": 45450.0
    },
    {
     "code": "GF0901",
-    "meur": 42176.4
+    "meur": 42848.0
+   },
+   {
+    "code": "GF0101",
+    "meur": 42151.0
+   },
+   {
+    "code": "GF0401",
+    "meur": 41524.0
    },
    {
     "code": "GF1003",
-    "meur": 40608.3
+    "meur": 41490.0
    },
    {
     "code": "GF1007",
-    "meur": 36460.8
+    "meur": 36029.0
    },
    {
     "code": "GF0301",
-    "meur": 28896.2
+    "meur": 28817.0
    },
    {
     "code": "GF0602",
-    "meur": 27229.9
+    "meur": 26380.0
    },
    {
     "code": "GF0408",
-    "meur": 21428.7
+    "meur": 22139.0
    }
   ]
  }

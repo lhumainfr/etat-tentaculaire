@@ -16,7 +16,7 @@ def _textes():
     n = lambda x: 1 + sum(n(c) for c in (x[2] if len(x) > 2 else []))
     co = json.loads((R/'data/cout.json').read_text(encoding='utf8'))
     jour = co['total_fonctions_meur']*1e6/co['population']/365
-    return {'accueil': ('État tentaculaire', 'La taille de l’État, ses médias et son coût.', ''),
+    return {'accueil': (f'{fr(co["part_pib"])}\u00a0%', f'du PIB dépensés par l’État, les collectivités et la Sécurité sociale en {co["annee"]}', 'Combien coûte l’État ?'),
             'taille': (f'{sum(n(b) for b in arbre[2])} cases', 'dans l’organigramme de l’État', 'Taille de l’État'),
             'medias': ('Médias d’État', 'Audiovisuel public français, médias supranationaux, médias subventionnés.', ''),
             'cout': (f'{fr(jour)} €', f'de dépenses publiques par habitant et par jour en {co["annee_fonctions"]}', 'Coût de l’État')}
@@ -155,7 +155,7 @@ dialog.part::backdrop{background:rgba(20,15,12,.66)}dialog.part[open]{animation:
 '''
 
 # ---------- Aperçu du lien ----------
-APERCU_ALT = {k: f'{T[2] + " : " if T[2] else ""}{T[0]}{" " if T[2] else ". "}{T[1]}' for k, T in TEXTES.items()}
+APERCU_ALT = {k: f'{T[2] + (" " if T[2].endswith("?") else " : ") if T[2] else ""}{T[0]}{" " if T[2] else ". "}{T[1]}' for k, T in TEXTES.items()}
 def adresse(k, langue='fr'):
     f = R/f'apercu/{k}-{langue}.png'; v = hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else '0'
     return f'{BASE}apercu/{k}-{langue}.png?v={v}'

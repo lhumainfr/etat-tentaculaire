@@ -5,7 +5,7 @@ Clé = texte français, espaces normalisées, nombres remplacés par #, mois par
 import re, json, html, pathlib, sys
 R = pathlib.Path(__file__).resolve().parent.parent
 DICO = pathlib.Path(__file__).resolve().parent/'en.json'
-PAGES = ['', 'taille/', 'medias/', 'medias/pieuvre/', 'cout/', 'sources/', 'a-propos/']
+PAGES = ['', 'taille/', 'taille/liste/', 'medias/', 'medias/pieuvre/', 'cout/', 'sources/', 'a-propos/']
 MOIS = dict(zip('janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(),
                 'January February March April May June July August September October November December'.split()))
 NB = re.compile(r'\d+(?: \d{3})*(?:,\d+)?'); RM = re.compile(r'\b(' + '|'.join(MOIS) + r')\b')
@@ -17,7 +17,7 @@ class Trad:
         s.d = json.loads(DICO.read_text(encoding='utf8')) if DICO.exists() else {}; s.manque = {}
     def __call__(s, t, ou=''):
         m = re.match(r'(\s*)(.*?)(\s*)$', t, re.S); av, c, ap = m.groups()
-        c = ' '.join(c.split())
+        c = re.sub(r'\b1er (?=' + RM.pattern[2:] + ')', '1 ', ' '.join(c.split()))
         if not re.search(r'[A-Za-zÀ-ÿ€%]', c) and not re.search(r'\d[ ,]\d', c): return t
         # montants seuls : règle générale
         q = re.sub(r'(\d+(?: \d{3})*(?:,\d+)?)( Md€| M€| €| %)', lambda k: UNITE[k[2]].format(nombre(k[1])), c)

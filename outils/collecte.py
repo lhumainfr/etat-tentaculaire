@@ -2,7 +2,8 @@
 """Télécharge les données publiques officielles et écrit data/presse.json et data/cout.json (valeurs recalculées à la source).
 Sources : ministère de la Culture (data.gouv.fr) pour les aides à la presse ; Eurostat pour le coût des administrations publiques.
 Usage : python3 outils/collecte.py   (réseau requis). Chaque fichier garde l'URL, la date de collecte et la date de mise à jour de la source."""
-import csv, io, json, collections, datetime, urllib.request, pathlib
+import csv, io, json, re, zipfile, collections, datetime, urllib.request, pathlib
+import xml.etree.ElementTree as ET
 R = pathlib.Path(__file__).resolve().parent.parent
 AUJ = datetime.date.today().isoformat()
 def get(url):
@@ -53,9 +54,21 @@ def eurostat(dataset, params):
 upd1, main = eurostat('gov_10a_main', 'unit=MIO_EUR&sector=S13&na_item=TE&na_item=TR&na_item=B9&geo=FR&sinceTimePeriod=2023')
 upd2, gdp = eurostat('nama_10_gdp', 'unit=CP_MEUR&na_item=B1GQ&geo=FR&sinceTimePeriod=2023')
 upd3, pop = eurostat('demo_pjan', 'age=TOTAL&sex=T&geo=FR&sinceTimePeriod=2024')
-upd4, cof = eurostat('gov_10a_exp', 'unit=MIO_EUR&sector=S13&na_item=TE&geo=FR&sinceTimePeriod=2023&' + '&'.join('cofog99=' + c for c in ['TOTAL'] + ['GF%02d' % i for i in range(1, 11)]))
-pays = ['FR', 'DE', 'IT', 'ES', 'NL', 'SE', 'BE', 'EU27_2020']
-upd5, cmp_ = eurostat('gov_10a_main', 'unit=PC_GDP&sector=S13&na_item=TE&sinceTimePeriod=2025&' + '&'.join('geo=' + g for g in pays))
+# Fonctions (COFOG) : tableau 3.301 de l'Insee, qui paraît en décembre, avant Eurostat. Même total et même année que les dépenses ci-dessus.
+PAGE_COFOG = 'https://www.insee.fr/fr/statistiques/8988847'; XLSX_COFOG = 'https://www.insee.fr/fr/statistiques/fichier/8988847/T_3301_fr.xlsx'
+def feuille(data, i=0):
+    N = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'; z = zipfile.ZipFile(io.BytesIO(data))
+    ss = [''.join(t.text or '' for t in x.iter(N + 't')) for x in ET.fromstring(z.read('xl/sharedStrings.xml'))]
+    fs = sorted((n for n in z.namelist() if re.match(r'xl/worksheets/sheet\d+\.xml', n)), key=lambda n: int(re.findall(r'\d+', n)[0]))
+    for l in ET.fromstring(z.read(fs[i])).iter(N + 'row'):
+        d = {}
+        for c in l.iter(N + 'c'):
+            v = c.find(N + 'v')
+            if v is not None: d[re.match('[A-Z]+', c.get('r'))[0]] = ss[int(v.text)] if c.get('t') == 's' else v.text
+        yield d
+T = [l for l in feuille(get(XLSX_COFOG))]
+annees = next(l for l in T if '1995' in l.values()); col, an_f = max(((k, v) for k, v in annees.items() if re.fullmatch(r'\d{4}', str(v))), key=lambda x: x[1])
+COF = {l['C']: round(float(l[col]) * 1000, 1) for l in T if l.get('A') == 'OTE'}
 def val(lst, **kw):
     for c, v in lst:
         if all(c.get(k) == x for k, x in kw.items()): return v
@@ -64,16 +77,16 @@ te = val(main, na_item='TE', time=an); tr = val(main, na_item='TR', time=an); b9
 pib = val(gdp, time=an); pop_an = max(c['time'] for c, v in pop); habitants = val(pop, time=pop_an)
 fonc = ['Services publics généraux (dont charge de la dette)', 'Défense', 'Ordre et sécurité publics', 'Affaires économiques', "Protection de l'environnement",
         'Logement et équipements collectifs', 'Santé', 'Loisirs, culture et culte', 'Enseignement', 'Protection sociale']
-an_f = max(c['time'] for c, v in cof if c['cofog99'] == 'TOTAL'); tot_f = val(cof, cofog99='TOTAL', time=an_f)
+tot_f = COF['_Z']
+assert an_f == an and abs(tot_f - te) < 50, 'la ventilation par fonction et le total ne portent pas sur la même année'
 cout = {
- 'sources': {'eurostat': 'https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table', 'cofog': 'https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table',
+ 'sources': {'eurostat': 'https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table', 'cofog': PAGE_COFOG,
              'pib': 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table', 'population': 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table',
-             'collecte': AUJ, 'maj': {'gov_10a_main': upd1, 'nama_10_gdp': upd2, 'demo_pjan': upd3, 'gov_10a_exp': upd4}},
+             'collecte': AUJ, 'maj': {'gov_10a_main': upd1, 'nama_10_gdp': upd2, 'demo_pjan': upd3}},
  'annee': an, 'depenses_meur': te, 'recettes_meur': tr, 'solde_meur': b9, 'pib_meur': pib, 'population': habitants, 'annee_population': pop_an,
  'part_pib': round(te / pib * 100, 1), 'par_habitant_eur': round(te * 1e6 / habitants), 'par_jour_eur': round(te * 1e6 / habitants / 365, 1),
  'annee_fonctions': an_f, 'total_fonctions_meur': tot_f,
- 'fonctions': [{'code': 'GF%02d' % i, 'nom': fonc[i - 1], 'meur': val(cof, cofog99='GF%02d' % i, time=an_f)} for i in range(1, 11)],
- 'comparaison_pib': sorted([{'geo': c['geo'], 'part': v, 'annee': c['time']} for c, v in cmp_ if c['na_item'] == 'TE' and v is not None], key=lambda x: -x['part']),
+ 'fonctions': [{'code': 'GF%02d' % i, 'nom': fonc[i - 1], 'meur': COF['GF%02d' % i]} for i in range(1, 11)],
 }
 (R/'data/cout.json').write_text(json.dumps(cout, ensure_ascii=False, indent=1), encoding='utf8')
 print('presse:', presse['par_annee'][-1], '| cout:', an, round(te), cout['part_pib'], cout['par_habitant_eur'], cout['par_jour_eur'])
@@ -121,7 +134,7 @@ print('subventions: opérateurs', operateurs['nb_operateurs'], round(op_tot26/1e
 
 # ---------- Coût : détail par nature, sous-secteur, sous-fonction, séries (Eurostat) ----------
 CO = json.loads((R/'data/cout.json').read_text(encoding='utf8'))
-AN = '2024'
+AN = CO['annee']
 _, nat = eurostat('gov_10a_main', 'unit=MIO_EUR&sector=S13&geo=FR&time=' + AN)
 N = {c['na_item']: v for c, v in nat}
 te = N['TE']
@@ -136,8 +149,7 @@ _, ser = eurostat('gov_10a_main', 'unit=PC_GDP&sector=S13&na_item=TE&geo=FR&sinc
 CO['serie_depenses_pib'] = [{'annee': c['time'], 'part': v} for c, v in sorted(ser, key=lambda x: x[0]['time'])]
 _, det = eurostat('gov_10dd_edpt1', 'unit=PC_GDP&sector=S13&na_item=GD&geo=FR&sinceTimePeriod=2015')
 CO['dette_pib'] = [{'annee': c['time'], 'part': v} for c, v in sorted(det, key=lambda x: x[0]['time'])]
-_, sf = eurostat('gov_10a_exp', 'unit=MIO_EUR&sector=S13&na_item=TE&geo=FR&time=' + AN)
-sf2 = sorted([(c['cofog99'], v) for c, v in sf if len(c['cofog99']) == 6], key=lambda x: -x[1])
+sf2 = sorted([(k, v) for k, v in COF.items() if len(k) == 6], key=lambda x: -x[1])
 CO['sous_fonctions'] = {'annee': AN, 'lignes': [{'code': k, 'meur': v} for k, v in sf2[:20]]}
 (R/'data/cout.json').write_text(json.dumps(CO, ensure_ascii=False, indent=1), encoding='utf8')
 print('détail du coût ajouté')

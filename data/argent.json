@@ -1,7 +1,7 @@
 {
  "sources": {
   "senat-credits": [
-   "Crédits 2026 de l’audiovisuel public, commission des finances du Sénat",
+   "Crédits de l’audiovisuel public et de la presse, commission des finances du Sénat",
    "https://www.senat.fr/rap/l26-156-319/l26-156-3191.pdf"
   ],
   "senat-parl": [
@@ -35,68 +35,72 @@
   "fts": [
    "Système de transparence financière, Commission européenne",
    "https://ec.europa.eu/budget/financial-transparency-system/"
+  ],
+  "lfi-2027": [
+   "Loi de finances pour 2027, Journal officiel du 31 décembre 2026",
+   "https://www.budget.gouv.fr/documentation/file-download/34655"
   ]
  },
  "groupes": [
   {
    "id": "fr",
    "titre": "Audiovisuel public français",
-   "intro": "Crédits votés pour 2026. Chaque ligne est un organisme distinct.",
+   "intro": "Crédits votés pour 2027 : 3 821,5 M€ pour les six premiers organismes, soit 41,8 M€ de moins qu’en 2026, presque entièrement pris sur France Télévisions. S’y ajoutent 35,6 M€ pour les deux chaînes parlementaires.",
    "lignes": [
     {
      "nom": "France Télévisions",
-     "montant": "2 425,6",
-     "annee": "2026",
-     "source": "senat-credits",
+     "montant": "2 378,7",
+     "annee": "2027",
+     "source": "lfi-2027",
      "medias": "France 2, France 3, France 4, France 5, franceinfo, La 1ère, france.tv, Okoo, Lumni"
     },
     {
      "nom": "Radio France",
-     "montant": "648",
-     "annee": "2026",
-     "source": "senat-credits",
+     "montant": "645,6",
+     "annee": "2027",
+     "source": "lfi-2027",
      "medias": "France Inter, franceinfo, France Culture, France Musique, Fip, Mouv’, Ici"
     },
     {
      "nom": "France Médias Monde",
-     "montant": "303,9",
-     "annee": "2026",
-     "source": "senat-credits",
+     "montant": "312,0",
+     "annee": "2027",
+     "source": "lfi-2027",
      "medias": "France 24, RFI, Monte Carlo Doualiya"
     },
     {
      "nom": "Arte France",
      "montant": "298,1",
-     "annee": "2026",
-     "source": "senat-credits",
+     "annee": "2027",
+     "source": "lfi-2027",
      "medias": "Arte (programmes français)",
      "note": "Comprend la part versée au groupement Arte (voir plus bas) : ne pas additionner avec elle."
     },
     {
      "nom": "INA",
-     "montant": "103,5",
-     "annee": "2026",
-     "source": "senat-credits",
+     "montant": "102,9",
+     "annee": "2027",
+     "source": "lfi-2027",
      "medias": "Archives de la radio et de la télévision, dépôt légal"
     },
     {
      "nom": "TV5 Monde (part de la France)",
      "montant": "84,2",
-     "annee": "2026",
-     "source": "an-tv5",
+     "annee": "2027",
+     "source": "lfi-2027",
      "medias": "TV5 Monde"
     },
     {
      "nom": "LCP Assemblée nationale",
      "montant": "17,8",
-     "annee": "2026",
+     "annee": "2027",
      "source": "senat-parl",
      "medias": "LCP"
     },
     {
      "nom": "Public Sénat",
      "montant": "17,8",
-     "annee": "2026",
+     "annee": "2027",
      "source": "senat-parl",
      "medias": "Public Sénat"
     }
@@ -280,5 +284,5 @@
    ]
   }
  ],
- "avertissement": "Aucun total n’est affiché : les budgets se recoupent (Arte France verse au groupement Arte, les enveloppes européennes contiennent des projets) et les années diffèrent. Montants repris de l’organigramme V3, sources primaires à revérifier ligne par ligne."
+ "avertissement": "N’additionnez pas ces tableaux ligne à ligne : Arte France verse une partie de son budget au groupement Arte, les enveloppes européennes contiennent des projets, et les années diffèrent. Le total sans double compte est dans « Le total de l’argent public versé aux médias »."
 }

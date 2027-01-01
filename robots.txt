@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://etattentaculaire.lhumain.info/sitemap.xml
