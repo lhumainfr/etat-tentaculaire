@@ -14,6 +14,7 @@ Types de colonne :
   meta  : info courte (année, source), sans libellé sur mobile, deux au maximum, sur une ligne sous le titre
 Variantes de ligne : 'env' (enveloppe, fond teinté), 'sous' (ligne secondaire, légèrement atténuée).
 Les valeurs de cellule sont du HTML déjà échappé par l'appelant (liens possibles) ; 'note' est du texte brut.
+etiquettes=True : sur mobile, chaque chiffre garde le titre de sa colonne, l'un sous l'autre (plusieurs montants à ne pas confondre).
 Desktop : vrai <table> (en-tête, alignements, survol). Mobile (≤ 600 px) : une carte par ligne, sans défilement horizontal.
 """
 import html as _h
@@ -48,13 +49,17 @@ CSS = '''
 .tbl td.m1:last-child{grid-column:1/-1}
 .tbl td.x{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;font-size:14px}
 .tbl td.x::before{content:attr(data-l);color:var(--note);flex-shrink:0}
+.tbl.et td.t{grid-column:1/-1;margin-bottom:4px}
+.tbl.et td.num,.tbl.et td.num~td.num{grid-column:1/-1;grid-row:auto;display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:15px}
+.tbl.et td.num::before{content:attr(data-l);color:var(--note);font-weight:400;font-size:14px;line-height:1.3;white-space:normal;text-align:left}
+.tbl.et td.m1,.tbl.et td.m2{grid-row:auto}
 }
 '''
 
 def col(cle, titre, type='texte'):
     return {'k': cle, 'titre': titre, 'type': type}
 
-def tableau(colonnes, lignes, legende=None):
+def tableau(colonnes, lignes, legende=None, etiquettes=False):
     # rôles de colonne : t (titre), num, m1, m2 (meta), x (autres)
     roles, metas = [], 0
     for i, c in enumerate(colonnes):
@@ -67,7 +72,7 @@ def tableau(colonnes, lignes, legende=None):
         else: roles.append('x')
     cap = f'<caption>{_h.escape(legende)}</caption>' if legende else ''
     th = ''.join(f'<th scope="col"{" class=num" if r=="num" else ""}>{_h.escape(c["titre"])}</th>' for c, r in zip(colonnes, roles))
-    out = [f'<div class="tbl-wrap"><table class="tbl">{cap}<thead><tr>{th}</tr></thead><tbody>']
+    out = [f'<div class="tbl-wrap"><table class="tbl{" et" if etiquettes else ""}">{cap}<thead><tr>{th}</tr></thead><tbody>']
     for l in lignes:
         v = l.get('variante')
         out.append(f'<tr class="{v}">' if v else '<tr>')

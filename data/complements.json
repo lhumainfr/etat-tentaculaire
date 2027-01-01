@@ -1,0 +1,1412 @@
+{
+  "collecte": "2027-01-01",
+  "sources": {
+    "lfi-2027": {
+      "titre": "Loi n° 2026-1330 du 30 décembre 2026 de finances pour 2027, Journal officiel du 31 décembre 2026",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055398620"
+    },
+    "decret-2026-1365": {
+      "titre": "Décret n° 2026-1365 du 30 décembre 2026, annexe 1 : ministres disposant des crédits du budget général",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055402447"
+    },
+    "ccomptes-2025": {
+      "titre": "Cour des comptes, analyse de l’exécution budgétaire 2025, Relations avec les collectivités territoriales (avril 2026)",
+      "url": "https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Relations-collectivites-territoriales.pdf"
+    },
+    "senat-aides": {
+      "titre": "Sénat, synthèse du rapport de la commission d’enquête sur les aides publiques aux entreprises (2025)",
+      "url": "https://www.senat.fr/rap/r24-808-1/r24-808-1-syn.pdf"
+    }
+  },
+  "budget_ministres_2027": {
+    "annee": 2027,
+    "statut": "crédits ouverts par la loi de finances initiale, budget général uniquement",
+    "sources": [
+      "lfi-2027",
+      "decret-2026-1365"
+    ],
+    "total_cp_eur": 618098592122,
+    "total_ae_eur": 636019137917,
+    "ministres": [
+      {
+        "ministre": "Ministre de l'action et des comptes publics",
+        "ae_eur": 166055972094,
+        "cp_eur": 165926691205,
+        "nb_programmes": 22,
+        "credits_hors_remboursements_degrevements_cp_eur": 18721014088
+      },
+      {
+        "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+        "ae_eur": 92753431817,
+        "cp_eur": 92104501525,
+        "nb_programmes": 20,
+        "credits_hors_remboursements_degrevements_cp_eur": 92104501525
+      },
+      {
+        "ministre": "Ministre de l'éducation nationale",
+        "ae_eur": 89109429101,
+        "cp_eur": 89219436141,
+        "nb_programmes": 5,
+        "credits_hors_remboursements_degrevements_cp_eur": 89219436141
+      },
+      {
+        "ministre": "Ministre des armées et des anciens combattants",
+        "ae_eur": 89705506693,
+        "cp_eur": 74437695909,
+        "nb_programmes": 5,
+        "credits_hors_remboursements_degrevements_cp_eur": 74437695909
+      },
+      {
+        "ministre": "Ministre de l'intérieur",
+        "ae_eur": 36252691882,
+        "cp_eur": 34178677862,
+        "nb_programmes": 9,
+        "credits_hors_remboursements_degrevements_cp_eur": 34178677862
+      },
+      {
+        "ministre": "Ministre du travail et des solidarités",
+        "ae_eur": 33733759336,
+        "cp_eur": 33499174958,
+        "nb_programmes": 5,
+        "credits_hors_remboursements_degrevements_cp_eur": 33499174958
+      },
+      {
+        "ministre": "Ministre de l'enseignement supérieur, de la recherche et de l'espace",
+        "ae_eur": 29954532151,
+        "cp_eur": 29771792613,
+        "nb_programmes": 4,
+        "credits_hors_remboursements_degrevements_cp_eur": 29771792613
+      },
+      {
+        "ministre": "Ministre de la ville et du logement",
+        "ae_eur": 26577291059,
+        "cp_eur": 22542367850,
+        "nb_programmes": 4,
+        "credits_hors_remboursements_degrevements_cp_eur": 22542367850
+      },
+      {
+        "ministre": "Ministre de la santé, des familles, de l'autonomie et des personnes handicapées",
+        "ae_eur": 18957395784,
+        "cp_eur": 18957535831,
+        "nb_programmes": 4,
+        "credits_hors_remboursements_degrevements_cp_eur": 18957535831
+      },
+      {
+        "ministre": "Garde des sceaux, ministre de la justice",
+        "ae_eur": 12695237554,
+        "cp_eur": 13414698805,
+        "nb_programmes": 6,
+        "credits_hors_remboursements_degrevements_cp_eur": 13414698805
+      },
+      {
+        "ministre": "Ministre de la transition écologique, de la biodiversité et des négociations internationales sur le climat et la nature",
+        "ae_eur": 8898441041,
+        "cp_eur": 8281414767,
+        "nb_programmes": 8,
+        "credits_hors_remboursements_degrevements_cp_eur": 8281414767
+      },
+      {
+        "ministre": "Ministre de l'agriculture, de l'agro-alimentaire et de la souveraineté alimentaire",
+        "ae_eur": 6128352105,
+        "cp_eur": 6158058892,
+        "nb_programmes": 5,
+        "credits_hors_remboursements_degrevements_cp_eur": 6158058892
+      },
+      {
+        "ministre": "Premier ministre",
+        "ae_eur": 2016465185,
+        "cp_eur": 5814511688,
+        "nb_programmes": 12,
+        "credits_hors_remboursements_degrevements_cp_eur": 5814511688
+      },
+      {
+        "ministre": "Ministre de l'Europe et des affaires étrangères",
+        "ae_eur": 4833755473,
+        "cp_eur": 5204846943,
+        "nb_programmes": 6,
+        "credits_hors_remboursements_degrevements_cp_eur": 5204846943
+      },
+      {
+        "ministre": "Ministre des transports",
+        "ae_eur": 4521420211,
+        "cp_eur": 4824905550,
+        "nb_programmes": 1,
+        "credits_hors_remboursements_degrevements_cp_eur": 4824905550
+      },
+      {
+        "ministre": "Ministre de la culture",
+        "ae_eur": 4432226566,
+        "cp_eur": 4359972995,
+        "nb_programmes": 6,
+        "credits_hors_remboursements_degrevements_cp_eur": 4359972995
+      },
+      {
+        "ministre": "Ministre de l'aménagement du territoire et de la décentralisation",
+        "ae_eur": 4454295585,
+        "cp_eur": 4286974125,
+        "nb_programmes": 3,
+        "credits_hors_remboursements_degrevements_cp_eur": 4286974125
+      },
+      {
+        "ministre": "Ministre des outre-mer",
+        "ae_eur": 3757947012,
+        "cp_eur": 3873288972,
+        "nb_programmes": 3,
+        "credits_hors_remboursements_degrevements_cp_eur": 3873288972
+      },
+      {
+        "ministre": "Ministre des sports, de la jeunesse et de la vie associative",
+        "ae_eur": 1180987268,
+        "cp_eur": 1242045491,
+        "nb_programmes": 3,
+        "credits_hors_remboursements_degrevements_cp_eur": 1242045491
+      }
+    ],
+    "missions": [
+      {
+        "nom": "Action extérieure de l'Etat",
+        "programmes": [
+          {
+            "nom": "Action de la France en Europe et dans le monde",
+            "numero": "105",
+            "ministre": "Ministre de l'Europe et des affaires étrangères",
+            "ae_eur": 2651249076,
+            "cp_eur": 2661009457
+          },
+          {
+            "nom": "Diplomatie culturelle et d'influence",
+            "numero": "185",
+            "ministre": "Ministre de l'Europe et des affaires étrangères",
+            "ae_eur": 586126220,
+            "cp_eur": 586126220
+          },
+          {
+            "nom": "Français à l'étranger et affaires consulaires",
+            "numero": "151",
+            "ministre": "Ministre de l'Europe et des affaires étrangères",
+            "ae_eur": 162033620,
+            "cp_eur": 162244620
+          }
+        ],
+        "ae_eur": 3399408916,
+        "cp_eur": 3409380297
+      },
+      {
+        "nom": "Administration générale et territoriale de l'Etat",
+        "programmes": [
+          {
+            "nom": "Administration territoriale de l'Etat",
+            "numero": "354",
+            "ministre": "Ministre de l'intérieur",
+            "ae_eur": 2866343824,
+            "cp_eur": 2753602290
+          },
+          {
+            "nom": "Vie politique",
+            "numero": "232",
+            "ministre": "Ministre de l'intérieur",
+            "ae_eur": 655023619,
+            "cp_eur": 655980174
+          },
+          {
+            "nom": "Conduite et pilotage des politiques de l'intérieur",
+            "numero": "216",
+            "ministre": "Ministre de l'intérieur",
+            "ae_eur": 1728767371,
+            "cp_eur": 2134119829
+          }
+        ],
+        "ae_eur": 5250134814,
+        "cp_eur": 5543702293
+      },
+      {
+        "nom": "Agriculture et alimentation",
+        "programmes": [
+          {
+            "nom": "Compétitivité et durabilité de l'agriculture et de l'agroalimentaire",
+            "numero": "149",
+            "ministre": "Ministre de l'agriculture, de l'agro-alimentaire et de la souveraineté alimentaire",
+            "ae_eur": 2432356982,
+            "cp_eur": 2466539345
+          },
+          {
+            "nom": "Sécurité et qualité sanitaires de l'alimentation",
+            "numero": "206",
+            "ministre": "Ministre de l'agriculture, de l'agro-alimentaire et de la souveraineté alimentaire",
+            "ae_eur": 843819930,
+            "cp_eur": 840728385
+          },
+          {
+            "nom": "Conduite et pilotage des politiques de l'agriculture",
+            "numero": "215",
+            "ministre": "Ministre de l'agriculture, de l'agro-alimentaire et de la souveraineté alimentaire",
+            "ae_eur": 637589867,
+            "cp_eur": 653540810
+          }
+        ],
+        "ae_eur": 3913766779,
+        "cp_eur": 3960808540
+      },
+      {
+        "nom": "Aide publique au développement",
+        "programmes": [
+          {
+            "nom": "Aide économique et financière au développement",
+            "numero": "110",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 656308758,
+            "cp_eur": 1068813775
+          },
+          {
+            "nom": "Renforcement des fonds propres de l'Agence française de développement",
+            "numero": "365",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 115000000,
+            "cp_eur": 115000000
+          },
+          {
+            "nom": "Solidarité à l'égard des pays en développement",
+            "numero": "209",
+            "ministre": "Ministre de l'Europe et des affaires étrangères",
+            "ae_eur": 657094672,
+            "cp_eur": 1114766646
+          },
+          {
+            "nom": "Restitution des “biens mal acquis”",
+            "numero": "370",
+            "ministre": "Ministre de l'Europe et des affaires étrangères",
+            "ae_eur": 22000000,
+            "cp_eur": 0
+          },
+          {
+            "nom": "Fonds de solidarité pour le développement",
+            "numero": "384",
+            "ministre": "Ministre de l'Europe et des affaires étrangères",
+            "ae_eur": 755251885,
+            "cp_eur": 680700000
+          }
+        ],
+        "ae_eur": 2205655315,
+        "cp_eur": 2979280421
+      },
+      {
+        "nom": "Cohésion des territoires",
+        "programmes": [
+          {
+            "nom": "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
+            "numero": "177",
+            "ministre": "Ministre de la ville et du logement",
+            "ae_eur": 3255255007,
+            "cp_eur": 3261443368
+          },
+          {
+            "nom": "Aide à l'accès au logement",
+            "numero": "109",
+            "ministre": "Ministre de la ville et du logement",
+            "ae_eur": 16863517313,
+            "cp_eur": 16863517313
+          },
+          {
+            "nom": "Urbanisme, territoires et amélioration de l'habitat",
+            "numero": "135",
+            "ministre": "Ministre de la ville et du logement",
+            "ae_eur": 5841651779,
+            "cp_eur": 1800540209
+          },
+          {
+            "nom": "Impulsion et coordination de la politique d'aménagement du territoire",
+            "numero": "112",
+            "ministre": "Ministre de l'aménagement du territoire et de la décentralisation",
+            "ae_eur": 338071782,
+            "cp_eur": 301384139
+          },
+          {
+            "nom": "Politique de la ville",
+            "numero": "147",
+            "ministre": "Ministre de la ville et du logement",
+            "ae_eur": 616866960,
+            "cp_eur": 616866960
+          }
+        ],
+        "ae_eur": 26915362841,
+        "cp_eur": 22843751989
+      },
+      {
+        "nom": "Conseil et contrôle de l'Etat",
+        "programmes": [
+          {
+            "nom": "Conseil d'Etat et autres juridictions administratives",
+            "numero": "165",
+            "ministre": "Premier ministre",
+            "ae_eur": 567031730,
+            "cp_eur": 560765599
+          },
+          {
+            "nom": "Conseil économique, social et environnemental",
+            "numero": "126",
+            "ministre": "Premier ministre",
+            "ae_eur": 33956438,
+            "cp_eur": 34002566
+          },
+          {
+            "nom": "Cour des comptes et autres juridictions financières",
+            "numero": "164",
+            "ministre": "Premier ministre",
+            "ae_eur": 267149258,
+            "cp_eur": 263804959
+          }
+        ],
+        "ae_eur": 868137426,
+        "cp_eur": 858573124
+      },
+      {
+        "nom": "Crédits non répartis",
+        "programmes": [
+          {
+            "nom": "Provision relative aux rémunérations publiques",
+            "numero": "551",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 176000000,
+            "cp_eur": 176000000
+          },
+          {
+            "nom": "Dépenses accidentelles et imprévisibles",
+            "numero": "552",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 425000000,
+            "cp_eur": 125000000
+          }
+        ],
+        "ae_eur": 601000000,
+        "cp_eur": 301000000
+      },
+      {
+        "nom": "Culture",
+        "programmes": [
+          {
+            "nom": "Patrimoines",
+            "numero": "175",
+            "ministre": "Ministre de la culture",
+            "ae_eur": 1136408081,
+            "cp_eur": 1120868560
+          },
+          {
+            "nom": "Création",
+            "numero": "131",
+            "ministre": "Ministre de la culture",
+            "ae_eur": 1017031644,
+            "cp_eur": 960758529
+          },
+          {
+            "nom": "Transmission des savoirs et démocratisation de la culture",
+            "numero": "361",
+            "ministre": "Ministre de la culture",
+            "ae_eur": 719533265,
+            "cp_eur": 709639934
+          },
+          {
+            "nom": "Soutien aux politiques du ministère de la culture",
+            "numero": "224",
+            "ministre": "Ministre de la culture",
+            "ae_eur": 859019696,
+            "cp_eur": 857879871
+          }
+        ],
+        "ae_eur": 3731992686,
+        "cp_eur": 3649146894
+      },
+      {
+        "nom": "Défense",
+        "programmes": [
+          {
+            "nom": "Environnement et prospective de la politique de défense",
+            "numero": "144",
+            "ministre": "Ministre des armées et des anciens combattants",
+            "ae_eur": 2789721242,
+            "cp_eur": 2610211519
+          },
+          {
+            "nom": "Préparation et emploi des forces",
+            "numero": "178",
+            "ministre": "Ministre des armées et des anciens combattants",
+            "ae_eur": 18753071475,
+            "cp_eur": 17368123018
+          },
+          {
+            "nom": "Soutien de la politique de la défense",
+            "numero": "212",
+            "ministre": "Ministre des armées et des anciens combattants",
+            "ae_eur": 27154237167,
+            "cp_eur": 26098231408
+          },
+          {
+            "nom": "Equipement des forces",
+            "numero": "146",
+            "ministre": "Ministre des armées et des anciens combattants",
+            "ae_eur": 39474221697,
+            "cp_eur": 26826874852
+          }
+        ],
+        "ae_eur": 88171251581,
+        "cp_eur": 72903440797
+      },
+      {
+        "nom": "Direction de l'action du Gouvernement",
+        "programmes": [
+          {
+            "nom": "Coordination du travail gouvernemental",
+            "numero": "129",
+            "ministre": "Premier ministre",
+            "ae_eur": 820456761,
+            "cp_eur": 826756672
+          },
+          {
+            "nom": "Protection des droits et libertés",
+            "numero": "308",
+            "ministre": "Premier ministre",
+            "ae_eur": 137546803,
+            "cp_eur": 138987697
+          }
+        ],
+        "ae_eur": 958003564,
+        "cp_eur": 965744369
+      },
+      {
+        "nom": "Ecologie, développement et mobilité durables",
+        "programmes": [
+          {
+            "nom": "Infrastructures et services de transports",
+            "numero": "203",
+            "ministre": "Ministre des transports",
+            "ae_eur": 4521420211,
+            "cp_eur": 4824905550
+          },
+          {
+            "nom": "Mer, pêche et aquaculture",
+            "numero": "205",
+            "ministre": "Ministre de la transition écologique, de la biodiversité et des négociations internationales sur le climat et la nature",
+            "ae_eur": 332799766,
+            "cp_eur": 325880568
+          },
+          {
+            "nom": "Paysages, eau et biodiversité",
+            "numero": "113",
+            "ministre": "Ministre de la transition écologique, de la biodiversité et des négociations internationales sur le climat et la nature",
+            "ae_eur": 353839583,
+            "cp_eur": 372186306
+          },
+          {
+            "nom": "Expertise, information géographique et météorologie",
+            "numero": "159",
+            "ministre": "Ministre de la transition écologique, de la biodiversité et des négociations internationales sur le climat et la nature",
+            "ae_eur": 636551542,
+            "cp_eur": 636551542
+          },
+          {
+            "nom": "Prévention des risques",
+            "numero": "181",
+            "ministre": "Ministre de la transition écologique, de la biodiversité et des négociations internationales sur le climat et la nature",
+            "ae_eur": 2206128812,
+            "cp_eur": 1556399011
+          },
+          {
+            "nom": "Energie, climat et après-mines",
+            "numero": "174",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 1366221866,
+            "cp_eur": 1338380866
+          },
+          {
+            "nom": "Service public de l'énergie",
+            "numero": "345",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 7231607515,
+            "cp_eur": 5973607515
+          },
+          {
+            "nom": "Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables",
+            "numero": "217",
+            "ministre": "Ministre de la transition écologique, de la biodiversité et des négociations internationales sur le climat et la nature",
+            "ae_eur": 3153594027,
+            "cp_eur": 3189997989
+          },
+          {
+            "nom": "Fonds d'accélération de la transition écologique dans les territoires",
+            "numero": "380",
+            "ministre": "Ministre de la transition écologique, de la biodiversité et des négociations internationales sur le climat et la nature",
+            "ae_eur": 984600000,
+            "cp_eur": 981383852
+          },
+          {
+            "nom": "Sûreté nucléaire et radioprotection",
+            "numero": "235",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 360615633,
+            "cp_eur": 343225159
+          },
+          {
+            "nom": "Ecologie - mise en extinction du plan de relance",
+            "numero": "362",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 0,
+            "cp_eur": 0
+          },
+          {
+            "nom": "Forêt",
+            "numero": "386",
+            "ministre": "Ministre de la transition écologique, de la biodiversité et des négociations internationales sur le climat et la nature",
+            "ae_eur": 425843794,
+            "cp_eur": 413931982
+          }
+        ],
+        "ae_eur": 21573222749,
+        "cp_eur": 19956450340
+      },
+      {
+        "nom": "Economie",
+        "programmes": [
+          {
+            "nom": "Développement des entreprises et régulations",
+            "numero": "134",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 2538523611,
+            "cp_eur": 2374568666
+          },
+          {
+            "nom": "Plan “France très haut débit”",
+            "numero": "343",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 3135000,
+            "cp_eur": 189413496
+          },
+          {
+            "nom": "Statistiques et études économiques",
+            "numero": "220",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 493313338,
+            "cp_eur": 491080558
+          },
+          {
+            "nom": "Stratégies économiques",
+            "numero": "305",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 652608580,
+            "cp_eur": 654608759
+          },
+          {
+            "nom": "Financement des opérations patrimoniales en 2027 sur le compte d'affectation spéciale “Participations financières de l'Etat”",
+            "numero": "367",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 0,
+            "cp_eur": 0
+          }
+        ],
+        "ae_eur": 3687580529,
+        "cp_eur": 3709671479
+      },
+      {
+        "nom": "Engagements financiers de l'Etat",
+        "programmes": [
+          {
+            "nom": "Charge de la dette et trésorerie de l'Etat (crédits évaluatifs)",
+            "numero": "117",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 75361000000,
+            "cp_eur": 75361000000
+          },
+          {
+            "nom": "Charge de la dette de SNCF Réseau reprise par l'Etat (crédits évaluatifs)",
+            "numero": "355",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 561000000,
+            "cp_eur": 561000000
+          },
+          {
+            "nom": "Appels en garantie de l'Etat (crédits évaluatifs)",
+            "numero": "114",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 1120547282,
+            "cp_eur": 1120547282
+          },
+          {
+            "nom": "Epargne",
+            "numero": "145",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 84112341,
+            "cp_eur": 84112341
+          },
+          {
+            "nom": "Fonds de soutien relatif aux prêts et contrats financiers structurés à risque",
+            "numero": "344",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 0,
+            "cp_eur": 175490116
+          },
+          {
+            "nom": "Soutien financier au nouveau nucléaire français",
+            "numero": "387",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 137820000,
+            "cp_eur": 137820000
+          },
+          {
+            "nom": "Dotation du Mécanisme européen de stabilité",
+            "numero": "336",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 0,
+            "cp_eur": 0
+          },
+          {
+            "nom": "Augmentation de capital de la Banque européenne d'investissement",
+            "numero": "338",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 0,
+            "cp_eur": 0
+          }
+        ],
+        "ae_eur": 77264479623,
+        "cp_eur": 77439969739
+      },
+      {
+        "nom": "Enseignement scolaire",
+        "programmes": [
+          {
+            "nom": "Enseignement scolaire public du premier degré",
+            "numero": "140",
+            "ministre": "Ministre de l'éducation nationale",
+            "ae_eur": 28524973930,
+            "cp_eur": 28524973930
+          },
+          {
+            "nom": "Enseignement scolaire public du second degré",
+            "numero": "141",
+            "ministre": "Ministre de l'éducation nationale",
+            "ae_eur": 40427267283,
+            "cp_eur": 40427210718
+          },
+          {
+            "nom": "Vie de l'élève",
+            "numero": "230",
+            "ministre": "Ministre de l'éducation nationale",
+            "ae_eur": 8248440922,
+            "cp_eur": 8255780716
+          },
+          {
+            "nom": "Enseignement privé du premier et du second degrés",
+            "numero": "139",
+            "ministre": "Ministre de l'éducation nationale",
+            "ae_eur": 8936883705,
+            "cp_eur": 8936848669
+          },
+          {
+            "nom": "Conduite et soutien des politiques de l'enseignement, de la recherche, de la jeunesse, de la vie associative et des sports",
+            "numero": "214",
+            "ministre": "Ministre de l'éducation nationale",
+            "ae_eur": 2971863261,
+            "cp_eur": 3074622108
+          },
+          {
+            "nom": "Enseignement technique agricole",
+            "numero": "143",
+            "ministre": "Ministre de l'agriculture, de l'agro-alimentaire et de la souveraineté alimentaire",
+            "ae_eur": 1771543788,
+            "cp_eur": 1770759532
+          }
+        ],
+        "ae_eur": 90880972889,
+        "cp_eur": 90990195673
+      },
+      {
+        "nom": "Gestion des finances publiques et lutte contre les fraudes",
+        "programmes": [
+          {
+            "nom": "Gestion fiscale et financière de l'Etat et du secteur public local",
+            "numero": "156",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 8207808301,
+            "cp_eur": 8203334692
+          },
+          {
+            "nom": "Conduite et pilotage des politiques économiques et financières",
+            "numero": "218",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 1020423875,
+            "cp_eur": 1038594663
+          },
+          {
+            "nom": "Facilitation et sécurisation des échanges",
+            "numero": "302",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 1868068041,
+            "cp_eur": 1840441081
+          }
+        ],
+        "ae_eur": 11096300217,
+        "cp_eur": 11082370436
+      },
+      {
+        "nom": "Immigration, asile et intégration",
+        "programmes": [
+          {
+            "nom": "Immigration et asile",
+            "numero": "303",
+            "ministre": "Ministre de l'intérieur",
+            "ae_eur": 1870971865,
+            "cp_eur": 1696707422
+          },
+          {
+            "nom": "Intégration et accès à la nationalité française",
+            "numero": "104",
+            "ministre": "Ministre de l'intérieur",
+            "ae_eur": 302974858,
+            "cp_eur": 302889193
+          }
+        ],
+        "ae_eur": 2173946723,
+        "cp_eur": 1999596615
+      },
+      {
+        "nom": "Investir pour la France de 2030",
+        "programmes": [
+          {
+            "nom": "Soutien des progrès de l'enseignement et de la recherche",
+            "numero": "421",
+            "ministre": "Premier ministre",
+            "ae_eur": 0,
+            "cp_eur": 81000000
+          },
+          {
+            "nom": "Valorisation de la recherche",
+            "numero": "422",
+            "ministre": "Premier ministre",
+            "ae_eur": 0,
+            "cp_eur": 25200000
+          },
+          {
+            "nom": "Accélération de la modernisation des entreprises",
+            "numero": "423",
+            "ministre": "Premier ministre",
+            "ae_eur": 0,
+            "cp_eur": 0
+          },
+          {
+            "nom": "Financement des investissements stratégiques",
+            "numero": "424",
+            "ministre": "Premier ministre",
+            "ae_eur": 0,
+            "cp_eur": 3078670000
+          },
+          {
+            "nom": "Financement structurel des écosystèmes d'innovation",
+            "numero": "425",
+            "ministre": "Premier ministre",
+            "ae_eur": 0,
+            "cp_eur": 615000000
+          }
+        ],
+        "ae_eur": 0,
+        "cp_eur": 3799870000
+      },
+      {
+        "nom": "Justice",
+        "programmes": [
+          {
+            "nom": "Justice judiciaire",
+            "numero": "166",
+            "ministre": "Garde des sceaux, ministre de la justice",
+            "ae_eur": 4756966801,
+            "cp_eur": 4808506204
+          },
+          {
+            "nom": "Administration pénitentiaire",
+            "numero": "107",
+            "ministre": "Garde des sceaux, ministre de la justice",
+            "ae_eur": 5030867512,
+            "cp_eur": 5790230570
+          },
+          {
+            "nom": "Protection judiciaire de la jeunesse",
+            "numero": "182",
+            "ministre": "Garde des sceaux, ministre de la justice",
+            "ae_eur": 1194531764,
+            "cp_eur": 1172855630
+          },
+          {
+            "nom": "Accès au droit et à la justice",
+            "numero": "101",
+            "ministre": "Garde des sceaux, ministre de la justice",
+            "ae_eur": 830371821,
+            "cp_eur": 830451612
+          },
+          {
+            "nom": "Conduite et pilotage de la politique de la justice",
+            "numero": "310",
+            "ministre": "Garde des sceaux, ministre de la justice",
+            "ae_eur": 877058448,
+            "cp_eur": 806272013
+          },
+          {
+            "nom": "Conseil supérieur de la magistrature",
+            "numero": "335",
+            "ministre": "Garde des sceaux, ministre de la justice",
+            "ae_eur": 5441208,
+            "cp_eur": 6382776
+          }
+        ],
+        "ae_eur": 12695237554,
+        "cp_eur": 13414698805
+      },
+      {
+        "nom": "Médias, livre et industries culturelles",
+        "programmes": [
+          {
+            "nom": "Presse et médias",
+            "numero": "180",
+            "ministre": "Ministre de la culture",
+            "ae_eur": 362212610,
+            "cp_eur": 361229698
+          },
+          {
+            "nom": "Livre et industries culturelles",
+            "numero": "334",
+            "ministre": "Ministre de la culture",
+            "ae_eur": 338021270,
+            "cp_eur": 349596403
+          }
+        ],
+        "ae_eur": 700233880,
+        "cp_eur": 710826101
+      },
+      {
+        "nom": "Monde combattant, mémoire et liens avec la Nation",
+        "programmes": [
+          {
+            "nom": "Reconnaissance et réparation en faveur du monde combattant et liens avec la Nation",
+            "numero": "169",
+            "ministre": "Ministre des armées et des anciens combattants",
+            "ae_eur": 1534255112,
+            "cp_eur": 1534255112,
+            "note_rapprochement": "Intitulé dans le décret : « Reconnaissance et réparation en faveur du monde combattant, mémoire et liens avec la Nation »."
+          },
+          {
+            "nom": "Indemnisation des victimes des persécutions antisémites et des actes de barbarie pendant la seconde guerre mondiale",
+            "numero": "158",
+            "ministre": "Premier ministre",
+            "ae_eur": 74044710,
+            "cp_eur": 74044710
+          }
+        ],
+        "ae_eur": 1608299822,
+        "cp_eur": 1608299822
+      },
+      {
+        "nom": "Outre-mer",
+        "programmes": [
+          {
+            "nom": "Emploi outre-mer",
+            "numero": "138",
+            "ministre": "Ministre des outre-mer",
+            "ae_eur": 2368077387,
+            "cp_eur": 2348741612
+          },
+          {
+            "nom": "Conditions de vie outre-mer",
+            "numero": "123",
+            "ministre": "Ministre des outre-mer",
+            "ae_eur": 1047197822,
+            "cp_eur": 1229248579
+          },
+          {
+            "nom": "Interventions territoriales de l'Etat",
+            "numero": "162",
+            "ministre": "Ministre des outre-mer",
+            "ae_eur": 342671803,
+            "cp_eur": 295298781
+          }
+        ],
+        "ae_eur": 3757947012,
+        "cp_eur": 3873288972
+      },
+      {
+        "nom": "Pouvoirs publics",
+        "programmes": [
+          {
+            "nom": "Présidence de la République",
+            "numero": "501",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 122563852,
+            "cp_eur": 122563852
+          },
+          {
+            "nom": "Assemblée nationale",
+            "numero": "511",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 619800520,
+            "cp_eur": 619800520
+          },
+          {
+            "nom": "Sénat",
+            "numero": "521",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 360540300,
+            "cp_eur": 360540300
+          },
+          {
+            "nom": "La Chaîne parlementaire",
+            "numero": "541",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 35596900,
+            "cp_eur": 35596900
+          },
+          {
+            "nom": "Indemnités des représentants français au Parlement européen",
+            "numero": "542",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 0,
+            "cp_eur": 0
+          },
+          {
+            "nom": "Conseil constitutionnel",
+            "numero": "531",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 20000000,
+            "cp_eur": 20000000
+          },
+          {
+            "nom": "Haute Cour",
+            "numero": "532",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 0,
+            "cp_eur": 0
+          },
+          {
+            "nom": "Cour de justice de la République",
+            "numero": "533",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 5480000,
+            "cp_eur": 880000
+          }
+        ],
+        "ae_eur": 1163981572,
+        "cp_eur": 1159381572
+      },
+      {
+        "nom": "Recherche et enseignement supérieur",
+        "programmes": [
+          {
+            "nom": "Formations supérieures et recherche universitaire",
+            "numero": "150",
+            "ministre": "Ministre de l'enseignement supérieur, de la recherche et de l'espace",
+            "ae_eur": 15896993575,
+            "cp_eur": 15869954527
+          },
+          {
+            "nom": "Vie étudiante",
+            "numero": "231",
+            "ministre": "Ministre de l'enseignement supérieur, de la recherche et de l'espace",
+            "ae_eur": 3558627042,
+            "cp_eur": 3528127209
+          },
+          {
+            "nom": "Recherches scientifiques et technologiques pluridisciplinaires",
+            "numero": "172",
+            "ministre": "Ministre de l'enseignement supérieur, de la recherche et de l'espace",
+            "ae_eur": 8550490955,
+            "cp_eur": 8425290298
+          },
+          {
+            "nom": "Recherche spatiale",
+            "numero": "193",
+            "ministre": "Ministre de l'enseignement supérieur, de la recherche et de l'espace",
+            "ae_eur": 1948420579,
+            "cp_eur": 1948420579
+          },
+          {
+            "nom": "Recherche dans les domaines de l'énergie, du développement et de la mobilité durables",
+            "numero": "190",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 1491696157,
+            "cp_eur": 1535911256
+          },
+          {
+            "nom": "Recherche et enseignement supérieur en matière économique et industrielle",
+            "numero": "192",
+            "ministre": "Ministre de l'économie, des finances, et de la souveraineté industrielle, énergétique et numérique",
+            "ae_eur": 579921736,
+            "cp_eur": 579921736
+          },
+          {
+            "nom": "Enseignement supérieur et recherche agricoles",
+            "numero": "142",
+            "ministre": "Ministre de l'agriculture, de l'agro-alimentaire et de la souveraineté alimentaire",
+            "ae_eur": 443041538,
+            "cp_eur": 426490820
+          }
+        ],
+        "ae_eur": 32469191582,
+        "cp_eur": 32314116425
+      },
+      {
+        "nom": "Régimes sociaux et de retraite",
+        "programmes": [
+          {
+            "nom": "Régimes sociaux et de retraite des transports terrestres",
+            "numero": "198",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 3978963835,
+            "cp_eur": 3978963835
+          },
+          {
+            "nom": "Régimes de retraite et de sécurité sociale des marins",
+            "numero": "197",
+            "ministre": "Ministre de la transition écologique, de la biodiversité et des négociations internationales sur le climat et la nature",
+            "ae_eur": 805083517,
+            "cp_eur": 805083517
+          },
+          {
+            "nom": "Régimes de retraite des mines, de la SEITA, et divers",
+            "numero": "195",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 1018727039,
+            "cp_eur": 1018727039
+          },
+          {
+            "nom": "Compensation des exonérations relatives au taux de contribution employeur du CAS “Pensions”",
+            "numero": "196",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 630877815,
+            "cp_eur": 630877815
+          }
+        ],
+        "ae_eur": 6433652206,
+        "cp_eur": 6433652206
+      },
+      {
+        "nom": "Relations avec les collectivités territoriales",
+        "programmes": [
+          {
+            "nom": "Concours financiers aux collectivités territoriales et à leurs groupements",
+            "numero": "119",
+            "ministre": "Ministre de l'aménagement du territoire et de la décentralisation",
+            "ae_eur": 3667732542,
+            "cp_eur": 3547530339
+          },
+          {
+            "nom": "Concours spécifiques et administration",
+            "numero": "122",
+            "ministre": "Ministre de l'aménagement du territoire et de la décentralisation",
+            "ae_eur": 448491261,
+            "cp_eur": 438059647
+          }
+        ],
+        "ae_eur": 4116223803,
+        "cp_eur": 3985589986
+      },
+      {
+        "nom": "Remboursements et dégrèvements",
+        "programmes": [
+          {
+            "nom": "Remboursements et dégrèvements d'impôts d'Etat (crédits évaluatifs)",
+            "numero": "200",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 142893256451,
+            "cp_eur": 142893256451
+          },
+          {
+            "nom": "Remboursements et dégrèvements d'impôts locaux (crédits évaluatifs)",
+            "numero": "201",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 4312420666,
+            "cp_eur": 4312420666
+          }
+        ],
+        "ae_eur": 147205677117,
+        "cp_eur": 147205677117
+      },
+      {
+        "nom": "Santé",
+        "programmes": [
+          {
+            "nom": "Prévention, sécurité sanitaire et offre de soins",
+            "numero": "204",
+            "ministre": "Ministre de la santé, des familles, de l'autonomie et des personnes handicapées",
+            "ae_eur": 201833278,
+            "cp_eur": 203233258
+          },
+          {
+            "nom": "Protection maladie",
+            "numero": "183",
+            "ministre": "Ministre de la santé, des familles, de l'autonomie et des personnes handicapées",
+            "ae_eur": 1216300000,
+            "cp_eur": 1216300000
+          },
+          {
+            "nom": "Reversement à la sécurité sociale des recettes de la Facilité pour la relance et la résilience (FRR) européenne au titre du volet “Ségur investissement” du plan national de relance et de résilience (PNRR)",
+            "numero": "379",
+            "ministre": "Ministre de la santé, des familles, de l'autonomie et des personnes handicapées",
+            "ae_eur": 242000000,
+            "cp_eur": 242000000
+          }
+        ],
+        "ae_eur": 1660133278,
+        "cp_eur": 1661533258
+      },
+      {
+        "nom": "Sécurités",
+        "programmes": [
+          {
+            "nom": "Police nationale",
+            "numero": "176",
+            "ministre": "Ministre de l'intérieur",
+            "ae_eur": 14470360764,
+            "cp_eur": 14130443750
+          },
+          {
+            "nom": "Gendarmerie nationale",
+            "numero": "152",
+            "ministre": "Ministre de l'intérieur",
+            "ae_eur": 12442340379,
+            "cp_eur": 11362541261
+          },
+          {
+            "nom": "Sécurité et éducation routières",
+            "numero": "207",
+            "ministre": "Ministre de l'intérieur",
+            "ae_eur": 75622634,
+            "cp_eur": 74115152
+          },
+          {
+            "nom": "Sécurité civile",
+            "numero": "161",
+            "ministre": "Ministre de l'intérieur",
+            "ae_eur": 1840286568,
+            "cp_eur": 1068278791
+          }
+        ],
+        "ae_eur": 28828610345,
+        "cp_eur": 26635378954
+      },
+      {
+        "nom": "Solidarité, insertion et égalité des chances",
+        "programmes": [
+          {
+            "nom": "Inclusion sociale et protection des personnes",
+            "numero": "304",
+            "ministre": "Ministre du travail et des solidarités",
+            "ae_eur": 14780780574,
+            "cp_eur": 14781380574
+          },
+          {
+            "nom": "Handicap et dépendance",
+            "numero": "157",
+            "ministre": "Ministre de la santé, des familles, de l'autonomie et des personnes handicapées",
+            "ae_eur": 17297262506,
+            "cp_eur": 17296002573
+          },
+          {
+            "nom": "Egalité entre les femmes et les hommes",
+            "numero": "137",
+            "ministre": "Premier ministre",
+            "ae_eur": 116279485,
+            "cp_eur": 116279485
+          }
+        ],
+        "ae_eur": 32194322565,
+        "cp_eur": 32193662632
+      },
+      {
+        "nom": "Sport, jeunesse et vie associative",
+        "programmes": [
+          {
+            "nom": "Sport",
+            "numero": "219",
+            "ministre": "Ministre des sports, de la jeunesse et de la vie associative",
+            "ae_eur": 483548932,
+            "cp_eur": 493907155
+          },
+          {
+            "nom": "Jeunesse et vie associative",
+            "numero": "163",
+            "ministre": "Ministre des sports, de la jeunesse et de la vie associative",
+            "ae_eur": 636138336,
+            "cp_eur": 636138336
+          },
+          {
+            "nom": "Jeux Olympiques et Paralympiques d'hiver 2030",
+            "numero": "385",
+            "ministre": "Ministre des sports, de la jeunesse et de la vie associative",
+            "ae_eur": 61300000,
+            "cp_eur": 112000000
+          }
+        ],
+        "ae_eur": 1180987268,
+        "cp_eur": 1242045491
+      },
+      {
+        "nom": "Transformation et fonction publiques",
+        "programmes": [
+          {
+            "nom": "Performance et résilience des bâtiments de l'Etat et de ses opérateurs",
+            "numero": "348",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 51141756,
+            "cp_eur": 231026648
+          },
+          {
+            "nom": "Accès, qualité et transformation des services publics",
+            "numero": "349",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 44856031,
+            "cp_eur": 52519031
+          },
+          {
+            "nom": "Fonction publique",
+            "numero": "148",
+            "ministre": "Ministre de l'action et des comptes publics",
+            "ae_eur": 264446712,
+            "cp_eur": 266147712
+          }
+        ],
+        "ae_eur": 360444499,
+        "cp_eur": 549693391
+      },
+      {
+        "nom": "Travail, emploi et administration des ministères sociaux",
+        "programmes": [
+          {
+            "nom": "Accès et retour à l'emploi",
+            "numero": "102",
+            "ministre": "Ministre du travail et des solidarités",
+            "ae_eur": 6311723359,
+            "cp_eur": 6334147409
+          },
+          {
+            "nom": "Accompagnement des mutations économiques et développement de l'emploi",
+            "numero": "103",
+            "ministre": "Ministre du travail et des solidarités",
+            "ae_eur": 10546974752,
+            "cp_eur": 10244449879
+          },
+          {
+            "nom": "Amélioration de la qualité de l'emploi et des relations du travail",
+            "numero": "111",
+            "ministre": "Ministre du travail et des solidarités",
+            "ae_eur": 82663545,
+            "cp_eur": 82140463
+          },
+          {
+            "nom": "Soutien des ministères sociaux",
+            "numero": "155",
+            "ministre": "Ministre du travail et des solidarités",
+            "ae_eur": 2011617106,
+            "cp_eur": 2057056633
+          }
+        ],
+        "ae_eur": 18952978762,
+        "cp_eur": 18717794384
+      }
+    ]
+  },
+  "transferts_collectivites": {
+    "annee": 2025,
+    "statut": "exécution, données provisoires, crédits de paiement",
+    "source": "ccomptes-2025",
+    "unite": "millions_euros",
+    "serie": [
+      {
+        "annee": 2021,
+        "total_transferts_meur": 137743,
+        "tva_transferee_meur": 37412
+      },
+      {
+        "annee": 2022,
+        "total_transferts_meur": 142391,
+        "tva_transferee_meur": 40926
+      },
+      {
+        "annee": 2023,
+        "total_transferts_meur": 152194,
+        "tva_transferee_meur": 52085
+      },
+      {
+        "annee": 2024,
+        "total_transferts_meur": 151315,
+        "tva_transferee_meur": 52100
+      },
+      {
+        "annee": 2025,
+        "total_transferts_meur": 156868,
+        "tva_transferee_meur": 52716
+      }
+    ],
+    "tva_2025": [
+      {
+        "nom": "Compensation de la suppression de la taxe d’habitation sur les résidences principales",
+        "montant_meur": 25818
+      },
+      {
+        "nom": "Compensation liée à la cotisation sur la valeur ajoutée des entreprises",
+        "montant_meur": 21476
+      },
+      {
+        "nom": "TVA des régions en remplacement de la part régionale de la dotation globale de fonctionnement",
+        "montant_meur": 5172
+      },
+      {
+        "nom": "TVA des départements",
+        "montant_meur": 250
+      }
+    ],
+    "composition_2025_pct": [
+      {
+        "nom": "Concours financiers",
+        "part": 35.3
+      },
+      {
+        "nom": "Fiscalité transférée et financement de la formation professionnelle",
+        "part": 27.9
+      },
+      {
+        "nom": "Divers transferts financiers",
+        "part": 6.7
+      },
+      {
+        "nom": "Fractions de TVA de compensation (taxe d’habitation et cotisation sur la valeur ajoutée des entreprises)",
+        "part": 30.1
+      }
+    ],
+    "budget_2027_elements_partiels": {
+      "annee": 2027,
+      "source": "lfi-2027",
+      "prelevements_sur_recettes_collectivites_eur": 42947549729,
+      "mission_relations_collectivites_cp_eur": 3985589986,
+      "note": "Deux éléments seulement : leur somme ne constitue pas le total des transferts aux collectivités en 2027."
+    }
+  },
+  "aides_entreprises": {
+    "annee": 2023,
+    "statut": "estimation de la commission d’enquête du Sénat, ordre de grandeur",
+    "source": "senat-aides",
+    "unite": "milliards_euros",
+    "sens_large_minimum": 211,
+    "sens_strict": 108,
+    "composition_sens_large": [
+      {
+        "nom": "Dépenses fiscales (sens large)",
+        "montant": 88
+      },
+      {
+        "nom": "Allègements de cotisations sociales",
+        "montant": 75
+      },
+      {
+        "nom": "Interventions financières de Bpifrance",
+        "montant": 41
+      },
+      {
+        "nom": "Subventions aux entreprises (hors compensation pour charges de service public)",
+        "montant": 7
+      }
+    ]
+  }
+}
