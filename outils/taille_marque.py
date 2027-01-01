@@ -49,6 +49,10 @@ h = h.replace('</body>', marque.menu('../','taille/')+marque.TOGGLE_JS.replace('
 h = re.sub(r'<noscript>.*?</noscript>', '', h, flags=re.S)
 h = h.replace('<main id="scene">', '<noscript><p style="position:fixed;left:0;right:0;top:40%;text-align:center;z-index:25">L’organigramme dessiné a besoin de JavaScript. <a href="../taille/liste/">Le lire en liste</a></p></noscript><main id="scene">', 1)
 
+# Titre de la page pour les lecteurs d'écran (le dessin n'en affiche pas)
+h = re.sub(r'<h1 id="titre".*?</h1>', '', h)
+h = h.replace('<main id="scene">', marque.titre('La taille de l’État') + '<main id="scene">', 1)
+
 # 4. Le dessin laisse la place exacte de la barre du haut
 H = "(document.querySelector('header').offsetHeight+14)"
 B = "document.querySelector('.mini').offsetHeight"

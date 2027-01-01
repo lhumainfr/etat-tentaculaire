@@ -27,7 +27,7 @@ GROUPES = [
   ('tableaux-des-titres-de-presse-aides-2023', 'Titres de presse aidés en 2023', 'Ministère de la Culture', 'Ce qui change dans le calcul en 2023, et le total de 2022 avec l’avantage postal.')]),
  ('medias', 'Médias', [
   ('l26-156-3191', 'Crédits de l’audiovisuel public et de la presse', 'Sénat, commission des finances', 'L’évolution du budget de l’audiovisuel public, de l’AFP, de la presse et des radios associatives.'),
-  ('AVISANR5L17B1990', 'Avis sur TV5 Monde', 'Assemblée nationale', 'La part de la France dans le budget de TV5 Monde.'),
+  ('AVISANR5L17B1990', 'Avis sur TV5 Monde', 'Assemblée nationale', 'La part de la France dans le budget de TV5 Monde. Lien momentanément indisponible\u00a0: le site de l’Assemblée nationale ne répond pas (vérifié le 1er janvier 2027).'),
   ('a26-162-10', 'Rapport sur les chaînes parlementaires', 'Sénat', 'Le budget de LCP et de Public Sénat.'),
   ('laudiovisuel-public-en-france', 'L’audiovisuel public en France', 'Arcom', 'L’organisation de l’audiovisuel public.'),
   ('statemediamonitor', 'Arte France et groupement Arte', 'State Media Monitor', 'Le budget du groupement Arte et les versements français et allemand.'),

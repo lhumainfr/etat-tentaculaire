@@ -36,7 +36,7 @@ def corps(co, arbre, noms):
     autres = (f'<li data-u="taille/"><b>Hé ! On ne touche pas à la tête.</b><span>J’ai {sum(n(b) for b in arbre[2])} cases. Vous voulez les compter ?</span></li>'
               f'<li data-u="medias/"><b>France 2, France Inter, RFI : c’est moi aussi.</b><span>Et je subventionne une partie des autres.</span></li>'
               f'<li data-u="cout/#evolution"><b>Je dépense {fr(co["part_pib"])} % du produit intérieur brut.</b><span>Sur la même année, {co["annee"]}, tous pouvoirs publics réunis.</span></li>'
-              f'<li data-u="cout/#evolution"><b>Je dois {fr(float(dette["part"]), 0)} % du produit intérieur brut.</b><span>C’est la dette publique de {dette["annee"]}.</span></li>')
+              f'<li data-u="cout/#evolution"><b>Je dois {fr(float(dette["part"]))} % du produit intérieur brut.</b><span>C’est la dette publique de {dette["annee"]}.</span></li>')
     tete = (f'<g class="ht" role="button" tabindex="0" aria-label="Toucher la tête de la pieuvre"><g transform="translate(300 178) scale(1.02)"><path d="{entrees.CORPS}" fill="{entrees.CORAIL}"/>'
             '<path d="M-64-84C-40-108 0-112 22-104" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/>'
             '<g class="hy" fill="#fff"><ellipse cx="-37" cy="0" rx="25" ry="28"/><ellipse cx="37" cy="0" rx="25" ry="28"/></g>'

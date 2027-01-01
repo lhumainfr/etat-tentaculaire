@@ -36,7 +36,7 @@ def bloc(prefixe):
     return f'''<div class="marque"><a class="marque-ico" href="{prefixe or './'}" tabindex="-1" aria-hidden="true">{ICONE}</a><div class="marque-meta"><a class="marque-titre" href="{prefixe or './'}">État tentaculaire</a><div class="marque-pub"><span class="pp">Proposé par</span><a class="lh" href="https://www.lhumain.info" target="_blank" rel="noopener noreferrer">L’humain</a><span class="sep" aria-hidden="true"></span>{SOCIALS}</div></div></div>'''
 
 # Écran d'accueil animé : une fois par session, saute avec un clic, absent si mouvement réduit.
-SPLASH = '''<script>(function(){try{if(sessionStorage.etSplash||matchMedia('(prefers-reduced-motion:reduce)').matches)return;sessionStorage.etSplash=1}catch(e){return}var d=document.createElement('div');d.id='et-intro';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="carte-i"><div class="ico-i">'''+ICONE.replace("'","\\'")+'''</div><h1 class="t-i">État tentaculaire</h1></div>';document.body.appendChild(d);var f=function(){d.classList.add('fin');setTimeout(function(){d.remove()},700)};d.onclick=f;setTimeout(f,1800)})()</script>'''
+SPLASH = '''<script>(function(){try{if(sessionStorage.etSplash||matchMedia('(prefers-reduced-motion:reduce)').matches)return;sessionStorage.etSplash=1}catch(e){return}var d=document.createElement('div');d.id='et-intro';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="carte-i"><div class="ico-i">'''+ICONE.replace("'","\\'")+'''</div><p class="t-i">État tentaculaire</p></div>';document.body.appendChild(d);var f=function(){d.classList.add('fin');setTimeout(function(){d.remove()},700)};d.onclick=f;setTimeout(f,1800)})()</script>'''
 
 # ---------- Thèmes : « Papier » (clair, papier chaud) et « Encre » (sombre) ----------
 MAP = [('background:#fff','background:var(--carte)'),('#f4f4f4','var(--fond)'),('#222','var(--ink)'),('#545454','var(--gris)'),
@@ -175,6 +175,7 @@ def tete(desc, chemin):
     """Description, adresse de référence, type et langue des deux organigrammes dessinés (les autres pages les ont dans generer.page)."""
     return (f'<meta name="description" content="{desc}"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">'
             f'<link rel="canonical" href="https://etattentaculaire.lhumain.info/{chemin}">')
+def titre(t): return f'<h1 id="titre" style="position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap">{t}</h1>'
 def hreflang(chemin):
     b = 'https://etattentaculaire.lhumain.info/'
     return f'<link rel="alternate" hreflang="fr" href="{b}{chemin}"><link rel="alternate" hreflang="en" href="{b}en/{chemin}">'
