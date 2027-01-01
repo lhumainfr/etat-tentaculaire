@@ -7,7 +7,7 @@ from accordeon import acc
 R = pathlib.Path(__file__).resolve().parent.parent
 C = json.loads((R/'data/complements.json').read_text(encoding='utf8'))
 e = lambda x: html.escape(x.replace("'", '’'), quote=True)
-fr = reperes.fr
+def fr(x, d=1): return f'{x:,.{d}f}'.replace(',', '\u202f').replace('.', ',')
 LFI = reperes.lien('lfi_2027')
 def lien(k, t): return f'<a href="{html.escape(C["sources"][k]["url"])}" rel="noopener">{t}</a>'
 def mde(x, d=2): return fr(x/1e9, d) + ' Md€'
@@ -30,8 +30,35 @@ def ministres():
         + [{'n': 'Total du budget général', 'c': mde(B['total_cp_eur']), 'h': mde(hors), 'p': str(len(progs)), 'variante': 'env'}], etiquettes=True)
     h = (f'<p class="i">La loi de finances pour 2027 ouvre <b>{mde(B["total_cp_eur"])}</b> de crédits de paiement dans le budget général de l’État. Un décret désigne le ministre qui dispose de chaque programme. Ce sont des <b>crédits votés</b>, pas des dépenses réalisées : ils fixent ce que chaque ministre peut payer en 2027. Source : {src}.</p>'
          + graphes.barres([(court(m['ministre']), m[HORS], mde(m[HORS])) for m in sorted(M, key=lambda m: -m[HORS])[:10]], 'Les dix ministres aux crédits les plus élevés en 2027, hors remboursements et dégrèvements')
-         + f'<h3>Pourquoi deux colonnes ?</h3><p class="i">La mission « Remboursements et dégrèvements » compte {mde(rd)} en 2027. C’est l’impôt que l’État rend ou auquel il renonce : trop-perçus, remboursements de TVA aux entreprises, crédits d’impôt. Elle est confiée au ministre de l’action et des comptes publics, dont elle gonfle les crédits : {mde(acp["cp_eur"])} avec elle, {mde(acp[HORS])} sans elle.</p>'
+         + f'<h3>Pourquoi deux colonnes ?</h3><p class="i">La mission «\u00a0Remboursements et dégrèvements\u00a0» compte {mde(rd)} en 2027. C’est l’impôt que l’État rend ou auquel il renonce : trop-perçus, remboursements de TVA aux entreprises, crédits d’impôt. Elle est confiée au ministre de l’action et des comptes publics, dont elle gonfle les crédits : {mde(acp["cp_eur"])} avec elle, {mde(acp[HORS])} sans elle.</p>'
          + f'<p class="i">Chez le ministre de l’économie, {mde(progs[117]["cp_eur"])} sur {mde(eco["cp_eur"])} servent à la dette de l’État.</p>'
          + tab + f'<p class="i">Année : 2027. Source : {src}. Les totaux sont des additions faites à partir de ces deux textes. <a href="/data/budget-2027-programmes.csv" download>Télécharger le détail des {len(progs)} programmes (CSV)</a>.</p>'
          + '<p class="avert">Ce tableau couvre uniquement le budget général de l’État. Il ne contient ni la Sécurité sociale, ni les budgets annexes, ni les comptes spéciaux (dont l’audiovisuel public), ni les prélèvements sur recettes versés aux collectivités et à l’Union européenne. Il ne se compare donc pas au total des dépenses publiques en haut de cette page. La loi vote aussi des autorisations d’engagement, qui permettent de signer des dépenses payées plus tard : elles ne s’additionnent jamais aux crédits de paiement.</p>')
     return acc('ministres', 'Crédits 2027 par ministre', f'{mde(B["total_cp_eur"], 1)} votés, dont {mde(hors, 1)} hors remboursements d’impôts', h)
+
+# --- Transferts aux collectivités ---
+def mm(x): return fr(x, 0) + '\u00a0M€'
+def collectivites():
+    T = C['transferts_collectivites']; S = T['serie']; V = T['tva_2025']; P = T['composition_2025_pct']; B = T['budget_2027_elements_partiels']
+    der, pre, avant = S[-1], S[0], S[-2]; tot = der['total_transferts_meur']; tva = der['tva_transferee_meur']
+    assert sum(x['montant_meur'] for x in V) == tva and round(sum(x['part'] for x in P), 1) == 100
+    comp = V[0]['montant_meur'] + V[1]['montant_meur']; assert round(comp/tot*100, 1) == P[-1]['part']
+    cour = lien('ccomptes-2025', 'Cour des comptes, Relations avec les collectivités territoriales en 2025')
+    an = str(der['annee'])
+    h = (f'<p class="i">En {an}, l’État a transféré <b>{mm(tot)}</b> aux communes, aux départements, aux régions et à leurs groupements, soit {fr(tot/1000)} Md€. C’est {fr((tot/pre["total_transferts_meur"]-1)*100)} % de plus qu’en {pre["annee"]}, sans tenir compte de l’inflation. Les données de {an} sont provisoires. Source : {cour}, pages 60 à 62 et 66.</p>'
+         + graphes.colonnes([(str(l['annee']), l['total_transferts_meur'], fr(l['total_transferts_meur']/1000) + '\u00a0Md€') for l in S], f'Transferts de l’État aux collectivités, de {pre["annee"]} à {an}')
+         + tableau.tableau([tableau.col('a', 'Année'), tableau.col('t', 'Total des transferts', 'num'), tableau.col('v', 'Dont TVA transférée', 'num'), tableau.col('p', 'Part de la TVA', 'num')],
+             [{'a': str(l['annee']) + (' (provisoire)' if l is der else ''), 't': mm(l['total_transferts_meur']), 'v': mm(l['tva_transferee_meur']), 'p': fr(l['tva_transferee_meur']/l['total_transferts_meur']*100) + ' %'} for l in S], etiquettes=True)
+         + f'<p class="i">Source : {cour}, tableau n° 15, page 66. Montants en crédits de paiement.</p>'
+         + graphes.empile([(x['nom'], x['part'], fr(x['part']) + ' %') for x in P], f'De quoi se composent les transferts de {an}', 100)
+         + f'<p class="i">Les concours financiers sont surtout des dotations prélevées sur les recettes de l’État. La fiscalité transférée est faite d’impôts que l’État laisse aux collectivités, par exemple une part des taxes sur l’énergie. Source : {cour}, graphique n° 12, page 62.</p>'
+         + f'<h3>La TVA transférée en {an}</h3><p class="i">L’État a supprimé des impôts locaux et verse à la place une part de la TVA. Les deux premières lignes font ensemble {mm(comp)} : ce sont les {fr(P[-1]["part"])} % de fractions de TVA de compensation du graphique. Les deux autres y sont comptées dans les concours financiers.</p>'
+         + tableau.tableau([tableau.col('n', 'Fraction de TVA'), tableau.col('m', f'Montant {an}', 'num')],
+             [{'n': e(x['nom']), 'm': mm(x['montant_meur'])} for x in V] + [{'n': 'Total de la TVA transférée', 'm': mm(tva), 'variante': 'env'}])
+         + f'<p class="i">Source : {cour}, tableau n° 15, page 66, données provisoires.</p>'
+         + f'<h3>À part : ce que prévoit la loi de finances pour {B["annee"]}</h3><p class="i">Ces deux montants sont votés pour {B["annee"]}, et non constatés. Ils ne forment qu’une partie des transferts : ils ne se comparent pas au total de {an} et ne s’y ajoutent pas.</p>'
+         + tableau.tableau([tableau.col('n', 'Élément'), tableau.col('m', 'Montant', 'num'), tableau.col('a', 'Année', 'meta'), tableau.col('s', 'Source', 'meta')],
+             [{'n': 'Prélèvements sur les recettes de l’État au profit des collectivités', 'm': mde(B['prelevements_sur_recettes_collectivites_eur']), 'a': str(B['annee']), 's': LFI + ', état A'},
+              {'n': 'Crédits de la mission «\u00a0Relations avec les collectivités territoriales\u00a0»', 'm': mde(B['mission_relations_collectivites_cp_eur']), 'a': str(B['annee']), 's': LFI + ', état B'}])
+         + '<p class="avert">Ces transferts ne s’ajoutent pas au total des dépenses publiques : les collectivités dépensent cet argent, et leurs dépenses sont déjà dans ce total. Les compter en plus reviendrait à compter deux fois la même somme.</p>')
+    return acc('collectivites', 'Transferts de l’État aux collectivités', f'{fr(tot/1000)} Md€ en {an}, données provisoires', h)

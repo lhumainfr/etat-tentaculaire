@@ -52,6 +52,7 @@ CSS = '''
 .tbl.et td.t{grid-column:1/-1;margin-bottom:4px}
 .tbl.et td.num,.tbl.et td.num~td.num{grid-column:1/-1;grid-row:auto;display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:15px}
 .tbl.et td.num::before{content:attr(data-l);color:var(--note);font-weight:400;font-size:14px;line-height:1.3;white-space:normal;text-align:left}
+.tbl.et tr.env td.num{color:var(--acc)}
 .tbl.et td.m1,.tbl.et td.m2{grid-row:auto}
 }
 '''
