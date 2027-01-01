@@ -10,6 +10,7 @@ GROUPES = [
   ('statistiques/8988847', 'Dépenses publiques par fonction', 'Insee', 'La répartition entre protection sociale, santé, enseignement, défense, etc.'),
   ('statistiques/9164148', 'Les dépenses publiques par fonction en 2025', 'Insee Première n° 2140', 'Le total de 2025 et sa part du PIB, vérifiés à la source française.'),
   ('credit_impot_B2020', 'Enregistrement des crédits d’impôt', 'Insee', 'Pourquoi l’Insee et le gouvernement ne donnent pas le même total.'),
+  ('statistiques/8732435', 'L’emploi dans la fonction publique en 2024', 'Insee Première n° 2094', 'Le nombre d’agents de l’État, des collectivités et des hôpitaux.'),
   ('statistiques/8997691', 'Le compte des administrations publiques en 2025', 'Insee Première n° 2106', 'Le montant de la dette en euros.'),
   ('le-budget-de-letat-en-2025', 'Le budget de l’État en 2025', 'Cour des comptes', 'Le déficit de l’État seul, et le suivi des avantages fiscaux.'),
   ('NEB-2026-Relations-collectivites', 'Relations avec les collectivités territoriales en 2025', 'Cour des comptes', 'Les transferts de l’État aux communes, départements et régions depuis 2021.'),

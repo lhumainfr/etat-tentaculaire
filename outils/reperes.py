@@ -1,7 +1,7 @@
 """Sections de la page Coût tirées de data/reperes.json (chiffres relevés à la main dans des documents officiels) :
 total de l'argent public versé aux médias, autres chiffres qui circulent, avantages fiscaux."""
 import json, html, pathlib
-import graphes, europe
+import graphes, europe, tableau
 from accordeon import acc
 R = pathlib.Path(__file__).resolve().parent.parent
 D = json.loads((R/'data/reperes.json').read_text(encoding='utf8'))
@@ -49,3 +49,13 @@ def note_presse(pr):
     P = D['presse_2022']; A = {l['annee']: l for l in pr['par_annee']}; m = lambda x: fr(x/1e6, 1) + ' M€'
     return (f'<h3>Pourquoi le total double en 2023</h3><p class="i">Surtout parce que le ministère a changé ce qu’il compte. Jusqu’en 2022, le tarif postal réduit de la presse n’était pas dans ce tableau. En 2023, il est remplacé par une aide versée aux journaux, qui y figure : {m(P["aide_exemplaire_poste_2023_eur"])}. En ajoutant l’avantage postal à 2022, on obtient {m(P["total_2022_avec_avantage_postal_eur"])}, et non {m(A["2022"]["euros"])} : la hausse réelle est de {fr((A["2023"]["euros"]/P["total_2022_avec_avantage_postal_eur"]-1)*100, 0)} %. Elle vient d’une aide exceptionnelle de {m(P["aide_papier_2023_eur"])}, créée en 2023 face à la hausse du prix du papier : sans elle, le total aurait baissé.</p>'
             f'<p class="i">Le nombre de bénéficiaires passe de {A["2022"]["beneficiaires"]} à {A["2023"]["beneficiaires"]} pour les mêmes raisons : {P["titres_papier_sans_aide_en_2022"]} titres aidés pour le papier ne recevaient aucune aide directe en 2022. Source : <a href="{e(P["url"])}" rel="noopener">{e(P["titre"])}</a>.</p>')
+
+def agents(remuneration_meur, annee):
+    """Effectifs de la fonction publique, sous la rémunération des agents (section « nature »)."""
+    F = D['insee_effectifs']; T = F['total']; an = F['annee']; nb = lambda x: f'{x:,}'.replace(',', '\u202f')
+    assert sum(v[1] for v in F['versants']) == T
+    col = lambda v, n, x, note=None: {'v': e(v), 'note': note, 'n': nb(n), 'p': fr(n/T*100) + '\u00a0%', 'a': f'Fin {an}', 's': lien('insee_effectifs'), 'variante': x}
+    return (f'<h3 id="agents">Combien d’agents publics ?</h3><p class="i">Au 31 décembre {an}, la fonction publique emploie <b>{fr(T/1e6)} millions d’agents</b>, contrats aidés compris, en France hors Mayotte. Source : {lien("insee_effectifs")}, L’emploi dans la fonction publique en {an}.</p>'
+            + tableau.tableau([tableau.col('v', 'Fonction publique'), tableau.col('n', 'Agents', 'num'), tableau.col('p', 'Part', 'num'), tableau.col('a', 'Année', 'meta'), tableau.col('s', 'Source', 'meta')],
+                [col(v, n, None, note) for v, n, note in F['versants']] + [col('Ensemble de la fonction publique', T, 'env')], etiquettes=True)
+            + f'<p class="avert">Ces effectifs ne se divisent pas avec les {fr(remuneration_meur/1000)} Md€ de rémunération ci-dessus pour obtenir un salaire moyen : ce montant porte sur {annee}, comprend les cotisations de l’employeur et couvre toutes les administrations publiques, pas seulement la fonction publique.</p>')

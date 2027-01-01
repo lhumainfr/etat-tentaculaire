@@ -98,5 +98,29 @@
   "aide_exemplaire_poste_2023_eur": 73326643,
   "aide_papier_2023_eur": 29412569,
   "titres_papier_sans_aide_en_2022": 307
+ },
+ "insee_effectifs": {
+  "url": "https://www.insee.fr/fr/statistiques/8732435",
+  "titre": "Insee Première n° 2094",
+  "ou": "figure 1, y compris contrats aidés, France hors Mayotte",
+  "annee": 2024,
+  "total": 5876700,
+  "versants": [
+   [
+    "Fonction publique de l’État",
+    2587400,
+    "Ministères, enseignants, police, armées, universités"
+   ],
+   [
+    "Fonction publique territoriale",
+    2039400,
+    "Communes, départements, régions et leurs groupements"
+   ],
+   [
+    "Fonction publique hospitalière",
+    1249900,
+    "Hôpitaux publics et maisons de retraite publiques"
+   ]
+  ]
  }
 }

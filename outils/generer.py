@@ -262,7 +262,8 @@ nat_tab = tableau.tableau([tableau.col('n','Nature'), tableau.col('m','Montant',
    [{'n': tip(NAT[l['cle']][1], NAT[l['cle']][0]), 'm': md(l['meur']), 'p': fr(l['meur']/nt*100,1)+' %', 'h': fr(l['meur']*1e6/hab,0)+' €'} for l in nat_rows])
 a_nat = acc('nature', 'À quoi sert l’argent, par nature de dépense', f'{NAT[nat_rows[0]["cle"]][0]} {fr(nat_rows[0]["meur"]/nt*100,1)} %',
   f'<p class="i">Autre façon de découper le même total ({e(NA["annee"])}) : non pas pour quoi, mais sous quelle forme l’argent sort. Source : {lien(NA["source"], "Eurostat, gov_10a_main")}.</p>'
-  + graphes.empile([(NAT[l['cle']][0], l['meur'], md(l['meur'])) for l in nat_rows], None, nt) + nat_tab)
+  + graphes.empile([(NAT[l['cle']][0], l['meur'], md(l['meur'])) for l in nat_rows], None, nt) + nat_tab
+  + reperes.agents(next(l['meur'] for l in NA['lignes'] if l['cle'] == 'remuneration'), NA['annee']))
 
 # qui dépense
 SE = CO['secteurs']
