@@ -91,87 +91,89 @@
  },
  "associations": {
   "source": {
-   "titre": "PLF 2025, annexe jaune « Effort financier de l’État en faveur des associations » (ministères économiques et financiers)",
-   "url": "https://data.economie.gouv.fr/explore/dataset/plf25-donnees-de-l-annexe-jaune-effort-financier-de-l-etat-en-faveur-des-associations/",
-   "maj": "2024-12-23T18:05:29+00:00",
+   "titre": "Effort financier de l’État en faveur des associations pour 2025, data.gouv.fr",
+   "url": "https://www.data.gouv.fr/datasets/effort-financier-etat-en-faveur-des-associations-pour-2025",
+   "csv": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/effort-financier-etat-en-faveur-des-associations/exports/csv?use_labels=true",
+   "maj": "2026-12-09T21:35:46.754000+00:00",
    "collecte": "2027-01-01",
-   "licence": "Licence Ouverte v2.0 (Etalab)",
    "programmes_libelles": "PLF 2025, dépenses du budget général selon destination et nature"
   },
-  "total": 11765705476,
-  "lignes": 112722,
+  "annee": "2025",
+  "plf": "2027",
+  "total": 10504253355,
+  "lignes": 132660,
   "par_programme": [
    {
     "programme": "177",
     "libelle": "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
-    "euros": 2374916654,
-    "lignes": 2996
-   },
-   {
-    "programme": "110",
-    "libelle": "Aide économique et financière au développement",
-    "euros": 1004676933,
-    "lignes": 4
+    "euros": 2476535787,
+    "lignes": 6598
    },
    {
     "programme": "304",
     "libelle": "Inclusion sociale et protection des personnes",
-    "euros": 962873783,
-    "lignes": 4264
+    "euros": 976951495,
+    "lignes": 4120
    },
    {
     "programme": "303",
     "libelle": "Immigration et asile",
-    "euros": 810282424,
-    "lignes": 732
+    "euros": 858417258,
+    "lignes": 1056
    },
    {
     "programme": "139",
     "libelle": "Enseignement privé du premier et du second degrés",
-    "euros": 784724813,
-    "lignes": 5772
-   },
-   {
-    "programme": "102",
-    "libelle": "Accès et retour à l'emploi",
-    "euros": 673901128,
-    "lignes": 1349
+    "euros": 783785171,
+    "lignes": 8854
    },
    {
     "programme": "101",
     "libelle": "Accès au droit et à la justice",
-    "euros": 664210094,
-    "lignes": 868
+    "euros": 735882071,
+    "lignes": 851
+   },
+   {
+    "programme": "102",
+    "libelle": "Accès et retour à l'emploi",
+    "euros": 592436589,
+    "lignes": 1560
    },
    {
     "programme": "143",
     "libelle": "Enseignement technique agricole",
-    "euros": 410404411,
-    "lignes": 1309
-   },
-   {
-    "programme": "103",
-    "libelle": "Accompagnement des mutations économiques et développement de l'emploi",
-    "euros": 348710764,
-    "lignes": 1163
+    "euros": 430530717,
+    "lignes": 2785
    },
    {
     "programme": "131",
     "libelle": "Création",
-    "euros": 326018952,
-    "lignes": 3673
+    "euros": 328194013,
+    "lignes": 4251
    },
    {
-    "programme": "209",
-    "libelle": "Solidarité à l'égard des pays en développement",
-    "euros": 287585138,
-    "lignes": 309
+    "programme": "103",
+    "libelle": "Accompagnement des mutations économiques et développement de l'emploi",
+    "euros": 294312247,
+    "lignes": 1466
    },
    {
     "programme": "182",
     "libelle": "Protection judiciaire de la jeunesse",
-    "euros": 287137883,
-    "lignes": 2674
+    "euros": 291479965,
+    "lignes": 3434
+   },
+   {
+    "programme": "163",
+    "libelle": "Jeunesse et vie associative",
+    "euros": 217508054,
+    "lignes": 27776
+   },
+   {
+    "programme": "147",
+    "libelle": "Politique de la ville",
+    "euros": 206914212,
+    "lignes": 13124
    }
   ],
   "top_beneficiaires": [
@@ -180,15 +182,31 @@
     "nom": "UNION NATIONALE DES CARPA",
     "programme": "101",
     "libelle_programme": "Accès au droit et à la justice",
-    "euros": 596973638,
+    "euros": 658884200,
     "lignes": 2
+   },
+   {
+    "siren": "775680309",
+    "nom": "COALLIA",
+    "programme": "303",
+    "libelle_programme": "Immigration et asile",
+    "euros": 231499594,
+    "lignes": 357
+   },
+   {
+    "siren": "775672272",
+    "nom": "CROIX ROUGE FRANCAISE",
+    "programme": "177",
+    "libelle_programme": "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
+    "euros": 178192025,
+    "lignes": 835
    },
    {
     "siren": "417752805",
     "nom": "FONGECFA TRANSPORT",
     "programme": "203",
     "libelle_programme": "Infrastructures et services de transports",
-    "euros": 149663836,
+    "euros": 148000000,
     "lignes": 1
    },
    {
@@ -196,64 +214,48 @@
     "nom": "GROUPE SOS SOLIDARITES",
     "programme": "177",
     "libelle_programme": "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
-    "euros": 105160324,
-    "lignes": 150
+    "euros": 122013565,
+    "lignes": 219
+   },
+   {
+    "siren": "775684970",
+    "nom": "ASSOCIATION AURORE",
+    "programme": "177",
+    "libelle_programme": "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
+    "euros": 113221531,
+    "lignes": 120
    },
    {
     "siren": "431968601",
     "nom": "FONDATION DE L ARMEE DU SALUT",
     "programme": "177",
     "libelle_programme": "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
-    "euros": 89673809,
-    "lignes": 71
+    "euros": 89603920,
+    "lignes": 125
+   },
+   {
+    "siren": "784547507",
+    "nom": "FRANCE TERRE D ASILE",
+    "programme": "303",
+    "libelle_programme": "Immigration et asile",
+    "euros": 79482361,
+    "lignes": 89
+   },
+   {
+    "siren": "784308249",
+    "nom": "FONDATION NATIONALE SCIENCES POLITIQUES",
+    "programme": "150",
+    "libelle_programme": "Formations supérieures et recherche universitaire",
+    "euros": 78179191,
+    "lignes": 36
    },
    {
     "siren": "317236248",
     "nom": "EMMAUS SOLIDARITE",
     "programme": "177",
     "libelle_programme": "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
-    "euros": 78425857,
-    "lignes": 17
-   },
-   {
-    "siren": "353305238",
-    "nom": "CITES CARITAS",
-    "programme": "177",
-    "libelle_programme": "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
-    "euros": 64747742,
-    "lignes": 43
-   },
-   {
-    "siren": "318732161",
-    "nom": "CENTRE D ACTION SOCIALE PROTESTANT",
-    "programme": "177",
-    "libelle_programme": "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
-    "euros": 61676596,
-    "lignes": 24
-   },
-   {
-    "siren": "309065043",
-    "nom": "UNIFORMATION",
-    "programme": "103",
-    "libelle_programme": "Accompagnement des mutations économiques et développement de l'emploi",
-    "euros": 53300932,
-    "lignes": 15
-   },
-   {
-    "siren": "439808379",
-    "nom": "ENTRAIDE PIERRE VALDO",
-    "programme": "303",
-    "libelle_programme": "Immigration et asile",
-    "euros": 44512543,
-    "lignes": 39
-   },
-   {
-    "siren": "326922879",
-    "nom": "FORUM REFUGIES",
-    "programme": "303",
-    "libelle_programme": "Immigration et asile",
-    "euros": 35340171,
-    "lignes": 44
+    "euros": 76375141,
+    "lignes": 33
    }
   ]
  }

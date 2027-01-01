@@ -22,7 +22,7 @@ GROUPES = [
   ('demo_pjan', 'Population', 'Eurostat', 'Pour les montants par habitant et par jour.')]),
  ('cout', 'Subventions', [
   ('plf-2027-pap-operateurs', 'Subventions aux opérateurs de l’État', 'Ministères économiques et financiers', 'Projet de loi de finances pour 2027 : montants votés pour 2026 et prévus pour 2027.'),
-  ('annexe-jaune-effort-financier', 'Subventions aux associations', 'Ministères économiques et financiers', 'Annexe jaune du projet de loi de finances pour 2025 : montants versés en 2023.'),
+  ('effort-financier-etat-en-faveur-des-associations-pour-2025', 'Effort financier de l’État en faveur des associations', 'Ministère de l’Éducation nationale', 'Annexe jaune du projet de loi de finances pour 2027 : montants versés en 2025.'),
   ('aides-a-la-presse', 'Aides à la presse', 'Ministère de la Culture', 'Les aides individuelles reçues par chaque titre de presse.'),
   ('tableaux-des-titres-de-presse-aides-2023', 'Titres de presse aidés en 2023', 'Ministère de la Culture', 'Ce qui change dans le calcul en 2023, et le total de 2022 avec l’avantage postal.')]),
  ('medias', 'Médias', [

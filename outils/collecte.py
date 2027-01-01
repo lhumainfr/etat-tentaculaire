@@ -2,7 +2,7 @@
 """Télécharge les données publiques officielles et écrit data/presse.json et data/cout.json (valeurs recalculées à la source).
 Sources : ministère de la Culture (data.gouv.fr) pour les aides à la presse ; Eurostat pour le coût des administrations publiques.
 Usage : python3 outils/collecte.py   (réseau requis). Chaque fichier garde l'URL, la date de collecte et la date de mise à jour de la source."""
-import csv, io, json, re, zipfile, collections, datetime, urllib.request, pathlib
+import csv, io, json, re, sys, zipfile, collections, datetime, urllib.request, pathlib
 import xml.etree.ElementTree as ET
 R = pathlib.Path(__file__).resolve().parent.parent
 AUJ = datetime.date.today().isoformat()
@@ -91,7 +91,7 @@ cout = {
 (R/'data/cout.json').write_text(json.dumps(cout, ensure_ascii=False, indent=1), encoding='utf8')
 print('presse:', presse['par_annee'][-1], '| cout:', an, round(te), cout['part_pib'], cout['par_habitant_eur'], cout['par_jour_eur'])
 
-# ---------- Subventions : opérateurs de l'État (PLF 2027, subventions LFI 2026 et PLF 2027) et associations (jaune PLF 2025) ----------
+# ---------- Subventions : opérateurs de l'État (PLF 2027, subventions LFI 2026 et PLF 2027) et associations (outils/associations.py) ----------
 ODS = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/'
 def ods_meta(ds): return json.loads(get(ODS + ds))['metas']['default']
 def ods_records(ds, **params):
@@ -111,26 +111,11 @@ operateurs = {
  'nb_operateurs': len(agg), 'total_lfi_2026': round(op_tot26), 'total_plf_2027': round(op_tot27),
  'top': [{'operateur': k, 'lfi_2026': round(v[0]), 'plf_2027': round(v[1])} for k, v in sorted(agg.items(), key=lambda x: -x[1][0])[:15]],
 }
-DS_AS = 'plf25-donnees-de-l-annexe-jaune-effort-financier-de-l-etat-en-faveur-des-associations'
-DS_PROG = 'plf25-depenses-2025-du-bg-et-des-ba-selon-nomenclatures-destination-et-nature'
-progs = {str(int(float(r['programme']))): r['libelle_programme'] for r in ods_records(DS_PROG, select='programme,libelle_programme', group_by='programme,libelle_programme', limit=300) if r.get('programme') is not None}
-tot_as = ods_records(DS_AS, select='sum(montant) as total, count(*) as n', limit=1)[0]
-par_prog = ods_records(DS_AS, select='programme, sum(montant) as total, count(*) as n', group_by='programme', order_by='total desc', limit=12)
-par_siren = ods_records(DS_AS, select='siren, sum(montant) as total, count(*) as n', group_by='siren', order_by='total desc', limit=15)
-benef = []
-for r in par_siren:
-    if not r['siren'] or r['siren'].startswith('NR'): continue
-    d = ods_records(DS_AS, select='denomination, programme, sum(montant) as t', where=f"siren='{r['siren']}'", group_by='denomination,programme', order_by='t desc', limit=1)[0]
-    benef.append({'siren': r['siren'], 'nom': d['denomination'].replace('\xa0', ' ').strip(), 'programme': str(d['programme']), 'libelle_programme': progs.get(str(d['programme']), ''), 'euros': round(r['total']), 'lignes': r['n']})
-associations = {
- 'source': {'titre': 'PLF 2025, annexe jaune « Effort financier de l’État en faveur des associations » (ministères économiques et financiers)', 'url': 'https://data.economie.gouv.fr/explore/dataset/' + DS_AS + '/',
-            'maj': ods_meta(DS_AS)['modified'], 'collecte': AUJ, 'licence': 'Licence Ouverte v2.0 (Etalab)', 'programmes_libelles': 'PLF 2025, dépenses du budget général selon destination et nature'},
- 'total': round(tot_as['total']), 'lignes': tot_as['n'],
- 'par_programme': [{'programme': str(r['programme']), 'libelle': progs.get(str(r['programme']), ''), 'euros': round(r['total']), 'lignes': r['n']} for r in par_prog],
- 'top_beneficiaires': benef[:10],
-}
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import associations as _as
+associations = _as.collecte()
 (R/'data/subventions.json').write_text(json.dumps({'operateurs': operateurs, 'associations': associations}, ensure_ascii=False, indent=1), encoding='utf8')
-print('subventions: opérateurs', operateurs['nb_operateurs'], round(op_tot26/1e9, 1), '| associations', round(tot_as['total']/1e9, 2), tot_as['n'])
+print('subventions: opérateurs', operateurs['nb_operateurs'], round(op_tot26/1e9, 1), '| associations', round(associations['total']/1e9, 2), associations['lignes'])
 
 # ---------- Coût : détail par nature, sous-secteur, sous-fonction, séries (Eurostat) ----------
 CO = json.loads((R/'data/cout.json').read_text(encoding='utf8'))
