@@ -328,3 +328,4 @@ pieuvre_medias.run(propre)
 import anglais
 anglais.run()
 liste.plan_du_site(CO['sources']['collecte'])
+inscription.verifier()

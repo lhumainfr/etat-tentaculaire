@@ -230,7 +230,7 @@ dialog.part::backdrop{background:rgba(20,15,12,.66)}dialog.part[open]{animation:
 @media(max-height:560px) and (min-width:561px){dialog.part{width:760px}.par-v{--h:max(120px,calc(100dvh - 262px))}}
 @media(prefers-reduced-motion:reduce){dialog.part[open]{animation:none}.par-v canvas{transition:none}}
 
-.ns{width:380px;max-width:100%;margin:0 auto}.ns-f{position:relative;height:71px;overflow:hidden;overflow:clip;background:#f4f4f4}
+.ns{width:380px;max-width:100%;margin:0 auto}.ns-f{position:relative;height:76px;overflow:hidden;overflow:clip;background:#f4f4f4}
 .ns-f iframe{position:absolute;left:50%;border:0;height:600px;transform-origin:0 0;color-scheme:light}
 .ns-c{font:12px/1.5 Roboto,"Helvetica Neue",Arial,sans-serif;color:#6f655d;text-align:center}.ns-c summary{display:block;width:max-content;max-width:100%;margin:0 auto;padding:6px 8px;cursor:pointer;list-style:none;border-radius:8px}.ns-c summary::-webkit-details-marker{display:none}
 .ns-c summary::after{content:"";display:inline-block;width:5px;height:5px;margin:0 2px 2px 8px;border:solid currentColor;border-width:0 1.3px 1.3px 0;transform:rotate(45deg);transition:transform .2s}.ns-c[open] summary::after{transform:translateY(3px) rotate(225deg)}.ns-c summary:hover{color:#2a2420}
@@ -525,9 +525,12 @@ addEventListener('pageshow',function(e){if(e.persisted){if(m.open)m.close();them
 function barre(){var y=scrollY,c=h.classList;if(innerHeight<=560||y>70)c.add('bas');else if(y<20)c.remove('bas')}
 addEventListener('scroll',barre,{passive:true});addEventListener('resize',barre);barre();
 if(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){var s=document.createElement('script');s.type='speculationrules';s.textContent='{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}';document.head.append(s)}
-})()</script><script id="insc">(function(){var H={380:361,340:364};
+})()</script><script id="insc">(function(){var T=["🗞️ Journal libéral indépendant. Info factuelle & opinion réaliste 👇💌 Recevez la lettre gratuitement ou souscrivez à l’abonnement à L’humain Plus", "En vous abonnant, vous acceptez les Conditions d’utilisation de Substack, notre Politique de confidentialité et notre avis de collecte d’informations"];
+function champ(b,W){var d=document.createElement('div'),h;d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;visibility:hidden;left:0;top:0;text-align:center;letter-spacing:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"';
+h=T.map(function(t,i){var p=document.createElement('div');p.textContent=t;p.style.cssText=i?'font-size:12px;line-height:16px;width:'+Math.min(W-24,360)+'px':'font-size:18px;line-height:23px;width:'+Math.min(W-24,370)+'px';d.appendChild(p);return p});
+b.parentNode.appendChild(d);h=h.map(function(p){return p.offsetHeight});d.remove();return 352+(h[0]-h[1])/2}
 function pose(b){var c=b.clientWidth,W=c>=380?380:340,k=Math.min(1,c/W),i=b.firstChild;if(!c)return;if(!i){i=document.createElement('iframe');i.src='https://www.lhumain.info/embed';i.title=b.getAttribute('aria-label');b.appendChild(i)}
-i.style.width=W+'px';i.style.top=-H[W]*k+'px';i.style.transform='scale('+k+') translateX(-50%)';b.style.height=71*k+'px'}
+i.style.width=W+'px';i.style.top=(21-champ(b,W))*k+'px';i.style.transform='scale('+k+') translateX(-50%)';b.style.height=76*k+'px'}
 function tous(){document.querySelectorAll('.ns-f').forEach(function(b){if(b.firstChild)pose(b)})}
 addEventListener('resize',tous);
 var n=document.getElementById('news');if(n)new MutationObserver(function(){if(n.open)pose(n.querySelector('.ns-f'))}).observe(n,{attributes:true,attributeFilter:['open']});
