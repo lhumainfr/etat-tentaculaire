@@ -94,17 +94,18 @@ BARRE_CSS = '''html{scroll-padding-top:84px}
 .ici a{color:var(--gris);text-decoration:none;padding:10px 0}.ici a:hover{color:var(--acc);text-decoration:underline;text-underline-offset:.25em}.ici b{font-weight:600;color:var(--ink)}
 .ici>*+*::before{content:"";display:inline-block;width:5px;height:5px;margin:0 11px 2px 8px;border:solid var(--note);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
 .menu-o,.menu-x{min-width:116px;justify-content:center}@media(min-width:761px){.ici+.menu-o{margin-left:8px}}
-.bas .barre-l{height:52px;padding-top:8px}.bas .marque-ico{width:36px;height:36px;border-radius:10px}.bas .marque-titre{font-size:21px}
+.barre>.vague{transition:height .28s cubic-bezier(.2,.8,.2,1),opacity .18s}.bas .barre>.vague{height:0;opacity:0}.barre{transition:box-shadow .28s}.bas .barre{box-shadow:0 1px var(--ligne)}
+.bas .barre-l{height:58px;padding-top:8px}.bas .marque-ico{width:36px;height:36px;border-radius:10px}.bas .marque-titre{font-size:21px}
 .bas :is(.marque-sub,.marque-pub){opacity:0;visibility:hidden;height:0;margin:0;overflow:hidden}.bas .marque-meta{gap:0}
 :is(.barre,.menu) :is(a,button):focus-visible{outline:3px solid var(--cor);outline-offset:3px;border-radius:6px}:is(.barre,.menu) :is(.menu-o,.menu-x,.news-o,.seg>*):focus-visible{border-radius:999px}
 @media(max-width:760px){.ici{display:none}.bas .marque-ou,.marque-ou.haut{display:block}.marque-ou.haut::before{content:"";display:inline-block;width:6px;height:6px;margin:0 4px 1px 2px;border:solid currentColor;border-width:0 0 1.5px 1.5px;transform:rotate(45deg)}
 .marque-ou.haut{padding:3px 0;font-size:13px;color:var(--acc)}.marque-ou.haut~.marque-pub{display:none}}
 @media(max-width:600px){.page{padding-top:70px}.barre-l{height:58px;padding:9px 12px 0;gap:8px}.marque{gap:9px}.marque-ico{width:40px;height:40px;border-radius:11px}.marque-titre{font-size:19px}.marque-sub{display:none}.marque-pub{font-size:10.5px;gap:4px}.soc-btn{width:19px;height:19px}
-.bas .barre-l{height:50px;padding-top:7px}.bas .marque-titre{font-size:18px}}
+.bas .barre-l{height:56px;padding-top:7px}.bas .marque-titre{font-size:18px}}
 @media(max-width:480px){.menu-o svg,.menu-x svg{display:none}.menu-o,.menu-x{min-width:78px}}@media(max-width:400px){.marque-pub .pp{display:none}}
 @media(max-height:560px){.page{padding-top:64px}}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.22s}}
-@media(prefers-reduced-motion:reduce){.barre-l,.marque-ico,.marque-titre,.marque-sub,.marque-pub{transition:none}}
+@media(prefers-reduced-motion:reduce){.barre,.barre>.vague,.barre-l,.marque-ico,.marque-titre,.marque-sub,.marque-pub{transition:none}}
 @media print{.barre{position:static}.page{padding-top:0}}
 '''
 # Où l'on est : adresse, puis les étapes depuis l'accueil
